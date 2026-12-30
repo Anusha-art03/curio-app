@@ -1,0 +1,753 @@
+/* ========================================
+   CURIO — HERO 2.0
+   ======================================== */
+
+.hero {
+  --curio-accent: #c8f36a;
+  --curio-white: #f5f5f2;
+  --curio-muted: #929292;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 680px;
+  margin: 0 auto;
+  padding: 85px 7%;
+
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: 40px;
+
+  background: #101010;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* LEFT SIDE */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 740px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  animation: curio-enter 0.8s ease both;
+}
+
+/* EDITORIAL LABEL */
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #969696;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-tag span {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  background: var(--curio-accent);
+  box-shadow: 0 0 16px #c8f36a90;
+
+  animation: curio-pulse 2.5s infinite;
+}
+
+/* TYPOGRAPHY */
+
+.hero h1 {
+  position: relative;
+  margin: 32px 0 26px;
+
+  color: var(--curio-white);
+  font-size: clamp(82px, 10vw, 150px);
+  font-weight: 850;
+  line-height: 0.86;
+  letter-spacing: -0.085em;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--curio-accent);
+}
+
+.hero-description,
+.hero-content > p {
+  max-width: 460px;
+  margin: 0 0 36px;
+
+  color: var(--curio-muted);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: -0.25px;
+}
+
+/* BUTTON CONTAINER */
+
+.hero-actions,
+.hero-buttons,
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+/* PRIMARY BUTTON */
+
+.surprise-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 45px;
+
+  min-height: 58px;
+  padding: 0 22px;
+
+  border: 1px solid var(--curio-accent);
+  border-radius: 5px;
+
+  background: var(--curio-accent);
+  color: #101010;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.surprise-btn span {
+  font-size: 23px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.surprise-btn:hover {
+  background: #ddff96;
+  box-shadow: 0 8px 30px #c8f36a30;
+  transform: translateY(-4px);
+}
+
+.surprise-btn:hover span {
+  transform: translate(4px, -4px);
+}
+
+/* MYSTERY BUTTON */
+
+.hero-mystery-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 58px;
+  padding: 0 22px;
+
+  border: 1px solid #353535;
+  border-radius: 5px;
+
+  background: #161616;
+  color: var(--curio-white);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.hero-mystery-btn span {
+  color: var(--curio-accent);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.hero-mystery-btn:hover {
+  background: #20251a;
+  border-color: var(--curio-accent);
+  color: var(--curio-accent);
+  transform: translateY(-4px);
+}
+
+/* Fallback if buttons are direct children */
+
+.hero-content > .surprise-btn {
+  margin-bottom: 14px;
+}
+
+/* ACCESSIBILITY */
+
+.hero button:focus-visible {
+  outline: 2px solid var(--curio-accent);
+  outline-offset: 5px;
+}
+
+/* STATS */
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 55px;
+}
+
+.hero-stats > div:not(.stats-divider) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-stats strong {
+  color: var(--curio-white);
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.hero-stats span {
+  color: #797979;
+  font-size: 12px;
+}
+
+.stats-divider {
+  width: 1px;
+  height: 36px;
+  background: #303030;
+}
+
+/* ========================================
+   RIGHT SIDE — ORBITAL ART
+   ======================================== */
+
+.hero-visual {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-height: 510px;
+  overflow: hidden;
+
+  animation: curio-enter 1s 0.15s ease both;
+}
+
+/* Subtle grid */
+
+.hero-visual::before {
+ 
+  position: absolute;
+  inset: 5%;
+
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+
+  background-size: 48px 48px;
+
+  mask-image: radial-gradient(
+    ellipse,
+    #000 10%,
+    transparent 75%
+  );
+
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Lime glow */
+
+.hero-visual::after {
+  content: "";
+  position: absolute;
+
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #c8f36a16,
+    #c8f36a06 35%,
+    transparent 70%
+  );
+
+  z-index: -1;
+  pointer-events: none;
+
+  animation: curio-glow 5s ease-in-out infinite;
+}
+
+/* ORBITS */
+
+.orbit {
+  position: absolute;
+  width: min(82%, 420px);
+  aspect-ratio: 1;
+
+  border: 1px solid #3a3a35;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  transform: rotateX(58deg) rotateZ(30deg);
+}
+
+.orbit-two {
+  border-color: #454b36;
+  transform: rotateX(58deg) rotateZ(90deg);
+}
+
+.orbit-three {
+  transform: rotateX(58deg) rotateZ(150deg);
+}
+
+/* QUESTION MARK */
+
+.orbit-center {
+  position: relative;
+  z-index: 2;
+
+  color: var(--curio-accent);
+  font-size: clamp(145px, 17vw, 220px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.07em;
+
+  text-shadow: 0 0 90px #c8f36a40;
+
+  animation: curio-float 4s ease-in-out infinite;
+}
+
+/* FLOATING STARS */
+
+.orbit-star {
+  position: absolute;
+  z-index: 3;
+  color: var(--curio-accent);
+  line-height: 1;
+}
+
+.star-one {
+  top: 18%;
+  right: 18%;
+  font-size: 38px;
+  animation: curio-star 4s ease-in-out infinite;
+}
+
+.star-two {
+  bottom: 19%;
+  left: 17%;
+  font-size: 25px;
+  animation: curio-star 4s 1s ease-in-out infinite;
+}
+
+.star-three {
+  top: 27%;
+  left: 21%;
+  color: #777;
+  font-size: 20px;
+  animation: curio-star 5s 0.5s ease-in-out infinite;
+}
+
+/* EDITORIAL DETAILS */
+
+.visual-index,
+.visual-caption {
+  position: absolute;
+  color: #777;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.visual-index {
+  top: 28px;
+  left: 20px;
+}
+
+.visual-caption {
+  right: 20px;
+  bottom: 28px;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes curio-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes curio-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes curio-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 12px #c8f36a80;
+  }
+
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 22px #c8f36a;
+  }
+}
+
+@keyframes curio-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes curio-star {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1100px) {
+  .hero {
+    padding: 75px 6%;
+    gap: 30px;
+  }
+
+  .hero h1 {
+    font-size: clamp(75px, 10vw, 120px);
+  }
+
+  .hero-visual {
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 75px 6% 50px;
+    gap: 35px;
+  }
+
+  .hero h1 {
+    font-size: clamp(75px, 13vw, 120px);
+  }
+
+  .hero-visual {
+    min-height: 390px;
+  }
+
+  .orbit-center {
+    font-size: 165px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 55px 6% 35px;
+    gap: 30px;
+  }
+
+  .hero-tag {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+  }
+
+  .hero h1 {
+    margin: 27px 0 23px;
+    font-size: clamp(58px, 14vw, 80px);
+    letter-spacing: -0.075em;
+  }
+
+  .hero-description,
+  .hero-content > p {
+    margin-bottom: 28px;
+    font-size: 16px;
+  }
+
+  .hero-actions,
+  .hero-buttons,
+  .hero-btns {
+    gap: 10px;
+  }
+
+  .surprise-btn,
+  .hero-mystery-btn {
+    min-height: 50px;
+    padding: 0 15px;
+    font-size: 12px;
+  }
+
+  .surprise-btn {
+    gap: 20px;
+  }
+
+  .hero-stats {
+    gap: 18px;
+    margin-top: 40px;
+  }
+
+  .hero-stats strong {
+    font-size: 22px;
+  }
+
+  .hero-stats span {
+    font-size: 10px;
+  }
+
+  .hero-visual {
+    min-height: 310px;
+  }
+
+  .orbit-center {
+    font-size: 130px;
+  }
+
+  .star-one {
+    font-size: 28px;
+  }
+
+  .star-two {
+    font-size: 20px;
+  }
+
+  .visual-index,
+  .visual-caption {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::before,
+  .hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========================================
+   CURIO — HERO MOBILE OPTIMIZED
+   ======================================== */
+
+@media (max-width: 600px) {
+  .hero {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: auto;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    padding: 42px 20px 28px;
+    gap: 24px;
+
+    box-sizing: border-box;
+  }
+
+  .hero-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-tag {
+    max-width: 100%;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+
+  .hero h1 {
+    max-width: 100%;
+    margin: 24px 0 20px;
+
+    font-size: clamp(44px, 11vw, 66px);
+    line-height: 0.95;
+    letter-spacing: -0.065em;
+
+    overflow-wrap: anywhere;
+  }
+
+  .hero-description,
+  .hero-content > p {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 24px;
+
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Buttons fit the screen */
+
+  .hero-actions,
+  .hero-buttons,
+  .hero-btns {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .surprise-btn,
+  .hero-mystery-btn {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 16px;
+
+    box-sizing: border-box;
+    font-size: 13px;
+  }
+
+  .surprise-btn {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* Stats */
+
+  .hero-stats {
+    width: 100%;
+    min-width: 0;
+    gap: 14px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stats strong {
+    font-size: 21px;
+  }
+
+  .hero-stats span {
+    font-size: 10px;
+  }
+
+  /* Orbital artwork */
+
+  .hero-visual {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 260px;
+    overflow: hidden;
+  }
+
+  .orbit {
+    width: min(82%, 260px);
+  }
+
+  .orbit-center {
+    font-size: 115px;
+  }
+
+  .star-one {
+    font-size: 26px;
+  }
+
+  .star-two {
+    font-size: 19px;
+  }
+
+  .star-three {
+    font-size: 15px;
+  }
+
+  .visual-index,
+  .visual-caption {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Extra small phones */
+
+@media (max-width: 360px) {
+  .hero {
+    padding: 34px 14px 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 48px);
+  }
+
+  .hero-stats {
+    gap: 10px;
+  }
+
+  .hero-visual {
+    min-height: 220px;
+  }
+
+  .orbit-center {
+    font-size: 95px;
+  }
+}

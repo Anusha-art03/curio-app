@@ -1,0 +1,81 @@
+import type { Category } from "../types/topic";
+
+export const categories: Category[] = [
+  {
+    id: "psychology",
+    name: "Mind & Psychology",
+    description: "Understand the invisible patterns behind human behaviour.",
+    color: "#C4B5FD",
+    icon: "brain",
+  },
+  {
+    id: "thinking",
+    name: "Thinking & Mental Models",
+    description: "Discover powerful ways to think differently.",
+    color: "#FDE68A",
+    icon: "lightbulb",
+  },
+  {
+    id: "career",
+    name: "Career & Professional Intelligence",
+    description: "Understand how careers and workplaces really work.",
+    color: "#93C5FD",
+    icon: "briefcase",
+  },
+  {
+    id: "business",
+    name: "Business & Entrepreneurship",
+    description: "Explore the hidden mechanics of building businesses.",
+    color: "#FDBA74",
+    icon: "rocket",
+  },
+  {
+    id: "money",
+    name: "Money & Financial Intelligence",
+    description: "Discover the principles behind money and value.",
+    color: "#86EFAC",
+    icon: "wallet",
+  },
+  {
+    id: "communication",
+    name: "Communication & Social Intelligence",
+    description: "Decode conversations and social dynamics.",
+    color: "#F9A8D4",
+    icon: "messages",
+  },
+  {
+    id: "learning",
+    name: "Learning & Cognitive Science",
+    description: "Understand how knowledge actually sticks.",
+    color: "#67E8F9",
+    icon: "book",
+  },
+  {
+    id: "technology",
+    name: "Technology & AI",
+    description: "Explore the ideas shaping the digital future.",
+    color: "#A5B4FC",
+    icon: "cpu",
+  },
+  {
+    id: "strategy",
+    name: "Decision Making & Strategy",
+    description: "Learn how complex choices and strategies work.",
+    color: "#FCA5A5",
+    icon: "target",
+  },
+  {
+    id: "systems",
+    name: "Hidden Laws, Economics & Systems",
+    description: "Uncover the systems operating behind everyday life.",
+    color: "#D9F99D",
+    icon: "network",
+  },
+  {
+    id: "development",
+    name: "Personal Development & Life Skills",
+    description: "Discover practical concepts for navigating life.",
+    color: "#FCD34D",
+    icon: "compass",
+  },
+];

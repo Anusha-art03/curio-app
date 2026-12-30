@@ -1,0 +1,418 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: rgba(16, 16, 16, 0.88);
+  border-bottom: 1px solid #ffffff0c;
+  backdrop-filter: blur(20px);
+}
+
+.navbar-inner {
+  max-width: 1440px;
+  height: 76px;
+  margin: auto;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  cursor: pointer;
+}
+
+.navbar-logo span {
+  color: #c8f36a;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: #8b8b8b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #c8f36a;
+}
+
+.nav-library {
+  position: relative;
+  padding: 20px 0;
+}
+
+.nav-library-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-count {
+  color: #c8f36a;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.nav-chevron {
+  transition: transform 0.25s ease;
+}
+
+.nav-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* DROPDOWN */
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 300px;
+  padding: 12px;
+  background: #191b17;
+  border: 1px solid #34392b;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px #0009;
+  transform-origin: top right;
+  animation: libraryDropIn 0.25s ease both;
+}
+
+.nav-dropdown[hidden] {
+  display: none;
+}
+
+@keyframes libraryDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dropdown-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  color: #797d70;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dropdown-heading-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c8f36a;
+  box-shadow: 0 0 12px #c8f36a;
+}
+
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
+  background: #c8f36a0c;
+  border-color: #c8f36a30;
+  transform: translateX(3px);
+}
+
+.dropdown-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #c8f36a;
+  background: #c8f36a12;
+}
+
+.dropdown-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dropdown-title {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.dropdown-description {
+  color: #777b70;
+  font-size: 11px;
+}
+
+.dropdown-count {
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #ffffff08;
+  color: #a3a697;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dropdown-item:hover .dropdown-count {
+  background: #c8f36a;
+  color: #101010;
+}
+
+.dropdown-footer {
+  margin-top: 8px;
+  padding: 12px 10px 5px;
+  border-top: 1px solid #ffffff0a;
+  color: #55594e;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.navbar button:focus-visible {
+  outline: 2px solid #c8f36a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .navbar-inner {
+    height: 64px;
+    padding: 0 20px;
+  }
+
+  .navbar-logo {
+    font-size: 24px;
+  }
+
+  .navbar-links {
+    gap: 18px;
+  }
+
+  .nav-dropdown {
+    width: min(300px, calc(100vw - 40px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dropdown {
+    animation: none;
+  }
+
+  .nav-dropdown *,
+  .nav-chevron {
+    transition: none;
+  }
+}
+
+/* ===========================
+   CURIO — PROFILE NAV BUTTON
+=========================== */
+
+.navbar .nav-profile {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #353535;
+  border-radius: 50%;
+
+  background: #1a1a1a;
+  color: #eeeeee;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Hover */
+
+.navbar .nav-profile:hover {
+  background: #c8f36a;
+  border-color: #c8f36a;
+  color: #101010;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 4px 14px rgba(200, 243, 106, 0.25);
+}
+
+/* Click */
+
+.navbar .nav-profile:active {
+  transform: scale(0.92);
+}
+
+/* Profile page active */
+
+.navbar .nav-profile.active {
+  background: #c8f36a;
+  border-color: #c8f36a;
+  color: #101010;
+}
+
+/* Keyboard focus */
+
+.navbar .nav-profile:focus-visible {
+  outline: 2px solid #c8f36a;
+  outline-offset: 4px;
+}
+
+/* Icon */
+
+.navbar .nav-profile svg {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-profile {
+    transition: none;
+  }
+
+  .navbar .nav-profile:hover {
+    transform: none;
+  }
+}
+
+/* ===========================
+   CURIO — MOBILE NAVBAR
+=========================== */
+
+@media (max-width: 600px) {
+  .navbar-inner {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .navbar-logo {
+    font-size: 23px;
+    letter-spacing: -1.5px;
+    flex-shrink: 0;
+  }
+
+  .navbar-links {
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+  }
+
+  .nav-library {
+    padding: 16px 0;
+  }
+
+  .nav-library-trigger {
+    gap: 4px;
+  }
+
+  .navbar .nav-profile {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .navbar .nav-profile svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav-dropdown {
+    width: min(280px, calc(100vw - 32px));
+  }
+
+  /* Mobile tap feedback */
+  .navbar .nav-profile:active {
+    transform: scale(0.92);
+    background: #c8f36a;
+    color: #101010;
+  }
+}
+
+/* Extra small phones */
+
+@media (max-width: 360px) {
+  .navbar-inner {
+    padding: 0 12px;
+  }
+
+  .navbar-links {
+    gap: 10px;
+  }
+
+  .navbar-logo {
+    font-size: 21px;
+  }
+
+  .nav-link {
+    font-size: 11px;
+  }
+}
+
+/* MOBILE — NO HORIZONTAL SCROLL */
+@media screen and (max-width: 768px) {
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden !important;
+  }
+
+  #root {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}

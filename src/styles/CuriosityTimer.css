@@ -1,0 +1,610 @@
+/* =====================================
+   CURIO — TIME TO EXPLORE
+===================================== */
+
+.curio-timer {
+  --timer-accent: #c8f36a;
+  --timer-muted: #a0a093;
+  --timer-border: #34382c;
+
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  padding: 22px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  color: #f5f5ef;
+
+  background:
+    radial-gradient(
+      circle at 12% 100%,
+      rgba(200, 243, 106, 0.09),
+      transparent 55%
+    ),
+    #1a1b17;
+
+  border: 1px solid var(--timer-border);
+  border-radius: 20px;
+}
+
+/* HEADER */
+
+.curio-timer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.curio-timer-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--timer-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.curio-timer-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.curio-timer-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--timer-muted);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.9px;
+}
+
+.curio-status-dot {
+  width: 6px;
+  height: 6px;
+
+  background: #77796b;
+  border-radius: 50%;
+}
+
+.curio-timer-status.is-running,
+.curio-timer-status.is-finished {
+  color: var(--timer-accent);
+}
+
+.curio-timer-status.is-running .curio-status-dot,
+.curio-timer-status.is-finished .curio-status-dot {
+  background: var(--timer-accent);
+  box-shadow: 0 0 9px rgba(200, 243, 106, 0.6);
+}
+
+/* CLOCK + CONTROLS */
+
+.curio-timer-main {
+  display: grid;
+  grid-template-columns:
+    132px minmax(0, 1fr);
+
+  align-items: center;
+  gap: 22px;
+}
+
+.curio-clock {
+  position: relative;
+
+  width: 132px;
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #22251b 0%,
+      #1a1b17 65%,
+      transparent 66%
+    );
+}
+
+.curio-clock-svg {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.curio-clock-track,
+.curio-clock-progress {
+  fill: none;
+  stroke-width: 4;
+}
+
+.curio-clock-track {
+  stroke: #363a2d;
+}
+
+.curio-clock-progress {
+  stroke: var(--timer-accent);
+  stroke-linecap: round;
+
+  transition: stroke-dashoffset 0.2s linear;
+
+  filter: drop-shadow(
+    0 0 4px rgba(200, 243, 106, 0.35)
+  );
+}
+
+.curio-clock-content {
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.curio-clock-content strong {
+  color: #f5f5ef;
+
+  font-size: 30px;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -1.6px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.curio-clock-content > span {
+  color: var(--timer-muted);
+
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* RIGHT SIDE */
+
+.curio-timer-right {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* TIME MODES */
+
+.curio-timer-modes {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr))
+    minmax(38px, 0.65fr);
+
+  gap: 6px;
+}
+
+.curio-time-mode {
+  min-width: 0;
+  min-height: 40px;
+  padding: 5px 2px;
+
+  display: grid;
+  place-items: center;
+
+  color: #aaa99c;
+  background: #22241d;
+
+  border: 1px solid #383b30;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.curio-time-mode:hover {
+  color: var(--timer-accent);
+  border-color: var(--timer-accent);
+  transform: translateY(-2px);
+}
+
+.curio-time-mode.active {
+  color: #15170f;
+  background: var(--timer-accent);
+  border-color: var(--timer-accent);
+
+  box-shadow: 0 0 16px
+    rgba(200, 243, 106, 0.12);
+}
+
+/* START / PAUSE / RESET */
+
+.curio-timer-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.curio-timer-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+
+  color: #15180e;
+  background: var(--timer-accent);
+
+  border: 1px solid var(--timer-accent);
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 850;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.curio-timer-play:hover {
+  background: #ddff9d;
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 20px
+    rgba(200, 243, 106, 0.22);
+}
+
+.curio-timer-play:active {
+  transform: scale(0.97);
+}
+
+.curio-timer-reset {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+
+  color: #aaa99c;
+  background: #22241d;
+
+  border: 1px solid #383b30;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 22px;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.curio-timer-reset:hover {
+  color: var(--timer-accent);
+  border-color: var(--timer-accent);
+  transform: rotate(-25deg);
+}
+
+/* FINISH UNLIMITED SESSION */
+
+.curio-finish-session {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+  padding: 8px 12px;
+
+  color: var(--timer-accent);
+  background: transparent;
+
+  border: 1px solid #718646;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.curio-finish-session:hover {
+  color: #15180e;
+  background: var(--timer-accent);
+  border-color: var(--timer-accent);
+}
+
+/* COMPLETED MESSAGE */
+
+.curio-timer-finished {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--timer-accent);
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  animation: timerMessageIn 0.3s ease both;
+}
+
+@keyframes timerMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* KEYBOARD */
+
+.curio-timer button:focus-visible {
+  outline: 2px solid var(--timer-accent);
+  outline-offset: 3px;
+}
+
+/* SMALL DESKTOP */
+
+@media (max-width: 1100px) {
+  .curio-timer {
+    padding: 18px;
+  }
+
+  .curio-timer-main {
+    grid-template-columns:
+      108px minmax(0, 1fr);
+
+    gap: 15px;
+  }
+
+  .curio-clock {
+    width: 108px;
+  }
+
+  .curio-clock-content strong {
+    font-size: 25px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .curio-timer {
+    padding: 15px;
+    gap: 16px;
+    border-radius: 15px;
+  }
+
+  .curio-timer-main {
+    grid-template-columns:
+      86px minmax(0, 1fr);
+
+    gap: 12px;
+  }
+
+  .curio-clock {
+    width: 86px;
+  }
+
+  .curio-clock-content {
+    gap: 4px;
+  }
+
+  .curio-clock-content strong {
+    font-size: 20px;
+    letter-spacing: -0.8px;
+  }
+
+  .curio-clock-content > span {
+    font-size: 7px;
+  }
+
+  .curio-timer-right {
+    gap: 8px;
+  }
+
+  .curio-timer-modes {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr)) 30px;
+
+    gap: 4px;
+  }
+
+  .curio-time-mode {
+    min-height: 34px;
+    font-size: 8px;
+  }
+
+  .curio-timer-play {
+    font-size: 11px;
+  }
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 350px) {
+  .curio-timer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .curio-clock {
+    width: 120px;
+    justify-self: center;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .curio-timer *,
+  .curio-timer *::before,
+  .curio-timer *::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* =====================================
+   CURIO — TIMER MOBILE OPTIMIZED
+===================================== */
+
+@media (max-width: 600px) {
+  .curio-timer {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 18px;
+    gap: 18px;
+    border-radius: 16px;
+    box-sizing: border-box;
+  }
+
+  .curio-timer-top {
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .curio-timer-heading {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .curio-timer-status {
+    font-size: 9px;
+  }
+
+  /* Clock above controls */
+
+  .curio-timer-main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .curio-clock {
+    width: 120px;
+    justify-self: center;
+  }
+
+  .curio-clock-content {
+    gap: 6px;
+  }
+
+  .curio-clock-content strong {
+    font-size: 28px;
+    letter-spacing: -1px;
+  }
+
+  .curio-clock-content > span {
+    font-size: 8px;
+  }
+
+  /* Full-width controls */
+
+  .curio-timer-right {
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .curio-timer-modes {
+    width: 100%;
+    grid-template-columns:
+      repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .curio-time-mode {
+    min-width: 0;
+    min-height: 44px;
+    font-size: 10px;
+  }
+
+  .curio-timer-controls {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .curio-timer-play {
+    min-height: 46px;
+    font-size: 12px;
+  }
+
+  .curio-timer-reset {
+    width: 46px;
+    min-height: 46px;
+  }
+
+  .curio-finish-session {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .curio-timer-finished {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Extra small phones */
+
+@media (max-width: 360px) {
+  .curio-timer {
+    padding: 14px;
+  }
+
+  .curio-clock {
+    width: 110px;
+  }
+
+  .curio-timer-modes {
+    gap: 4px;
+  }
+
+  .curio-time-mode {
+    font-size: 9px;
+  }
+}

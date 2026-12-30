@@ -1,0 +1,585 @@
+/* ========================================
+   CURIO — CATEGORY CARDS 2.0
+   ======================================== */
+
+.category-card {
+  --category-color: #c8f36a;
+
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 340px;
+
+  padding: 28px;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  background: #151515;
+  color: #f5f5f2;
+
+  border: 1px solid #292929;
+  border-radius: 8px;
+
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    transform 350ms cubic-bezier(.2,.8,.2,1),
+    border-color 350ms ease,
+    background 350ms ease,
+    box-shadow 350ms ease;
+}
+
+/* ========================================
+   BACKGROUND GLOW
+   ======================================== */
+
+.category-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  top: -100px;
+  right: -100px;
+
+  width: 280px;
+  height: 280px;
+
+  border-radius: 50%;
+  background: var(--category-color);
+
+  filter: blur(100px);
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+}
+
+/* Animated bottom line */
+
+.category-card::after {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: var(--category-color);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 400ms ease;
+}
+
+/* ========================================
+   LARGE BACKGROUND NUMBER
+   ======================================== */
+
+.category-watermark {
+  position: absolute;
+  z-index: -1;
+
+  top: 52px;
+  right: 8px;
+
+  color: #242424;
+
+  font-size: clamp(110px, 13vw, 175px);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.09em;
+
+  opacity: 0.65;
+  pointer-events: none;
+  user-select: none;
+
+  transition:
+    color 400ms ease,
+    opacity 400ms ease,
+    transform 500ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* Small grid decoration */
+
+.category-decoration {
+  position: absolute;
+  z-index: -1;
+
+  top: 88px;
+  right: 24px;
+
+  width: 85px;
+  height: 85px;
+
+  background-image: radial-gradient(
+    #ffffff40 1px,
+    transparent 1px
+  );
+
+  background-size: 9px 9px;
+
+  opacity: 0.18;
+  pointer-events: none;
+
+  mask-image: radial-gradient(
+    circle,
+    black,
+    transparent 75%
+  );
+}
+
+/* ========================================
+   TOP ROW
+   ======================================== */
+
+.category-card-top {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  width: 100%;
+  margin-bottom: 48px;
+}
+
+.category-index-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: var(--category-color);
+
+  box-shadow: 0 0 12px
+    color-mix(
+      in srgb,
+      var(--category-color) 60%,
+      transparent
+    );
+}
+
+.category-index {
+  color: var(--category-color);
+
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 2px;
+}
+
+/* Circular arrow */
+
+.category-arrow {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  color: #d8d8d8;
+  background: #202020;
+
+  border: 1px solid #343434;
+  border-radius: 50%;
+
+  font-size: 22px;
+  line-height: 1;
+
+  transition:
+    color 300ms ease,
+    background 300ms ease,
+    border-color 300ms ease,
+    transform 350ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* ========================================
+   CONTENT
+   ======================================== */
+
+.category-card-content {
+  position: relative;
+  z-index: 1;
+
+  margin-bottom: 32px;
+}
+
+.category-label {
+  display: block;
+  margin-bottom: 10px;
+
+  color: #777;
+
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
+}
+
+.category-card-content h3 {
+  max-width: 320px;
+  margin: 0 0 13px;
+
+  color: #f5f5f2;
+
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -1px;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    color 300ms ease,
+    transform 350ms ease;
+}
+
+.category-card-content p {
+  max-width: 270px;
+  margin: 0;
+
+  color: #858585;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+
+  transition: color 300ms ease;
+}
+
+/* ========================================
+   BOTTOM ROW
+   ======================================== */
+
+.category-card-bottom {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  margin-top: auto;
+  padding-top: 20px;
+
+  border-top: 1px solid #292929;
+
+  transition: border-color 300ms ease;
+}
+
+.category-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #858585;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.category-count-dot {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background: #666;
+
+  transition: background 300ms ease;
+}
+
+.category-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #aaa;
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+
+  white-space: nowrap;
+
+  transition:
+    color 300ms ease,
+    letter-spacing 300ms ease;
+}
+
+.category-explore span {
+  display: inline-block;
+  font-size: 14px;
+
+  transition: transform 300ms ease;
+}
+
+/* ========================================
+   HOVER EXPERIENCE
+   ======================================== */
+
+.category-card:hover {
+  background: #191919;
+  border-color: var(--category-color);
+
+  transform: translateY(-7px);
+
+  box-shadow:
+    0 16px 40px #00000035;
+}
+
+.category-card:hover::before {
+  opacity: 0.13;
+  transform: scale(1.2);
+}
+
+.category-card:hover::after {
+  transform: scaleX(1);
+}
+
+.category-card:hover .category-watermark {
+  color: var(--category-color);
+  opacity: 0.10;
+
+  transform: translate(-8px, 5px)
+    scale(1.08);
+}
+
+.category-card:hover .category-arrow {
+  color: #101010;
+  background: var(--category-color);
+  border-color: var(--category-color);
+
+  transform: rotate(8deg);
+}
+
+.category-card:hover
+.category-card-content h3 {
+  transform: translateX(4px);
+}
+
+.category-card:hover
+.category-card-content p {
+  color: #aaa;
+}
+
+.category-card:hover
+.category-card-bottom {
+  border-color: #404040;
+}
+
+.category-card:hover
+.category-count-dot {
+  background: var(--category-color);
+}
+
+.category-card:hover
+.category-explore {
+  color: var(--category-color);
+  letter-spacing: 2px;
+}
+
+.category-card:hover
+.category-explore span {
+  transform: translateX(4px);
+}
+
+/* Active */
+
+.category-card:active {
+  transform: translateY(-2px);
+}
+
+/* Keyboard accessibility */
+
+.category-card:focus-visible {
+  outline: 2px solid var(--category-color);
+  outline-offset: 5px;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1000px) {
+  .category-card {
+    min-height: 310px;
+    padding: 24px;
+  }
+
+  .category-card-top {
+    margin-bottom: 38px;
+  }
+
+  .category-watermark {
+    font-size: 135px;
+  }
+}
+
+@media (max-width: 650px) {
+  .category-card {
+    min-height: 270px;
+    padding: 22px;
+  }
+
+  .category-card-top {
+    margin-bottom: 30px;
+  }
+
+  .category-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .category-card-content {
+    margin-bottom: 24px;
+  }
+
+  .category-card-content h3 {
+    font-size: 26px;
+  }
+
+  .category-card-content p {
+    font-size: 13px;
+  }
+
+  .category-watermark {
+    top: 45px;
+    font-size: 115px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card,
+  .category-card *,
+  .category-card::before,
+  .category-card::after {
+    transition: none !important;
+  }
+
+  .category-card:hover,
+  .category-card:active {
+    transform: none;
+  }
+}
+
+.category-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+/* ========================================
+   CURIO — CATEGORY CARD MOBILE OPTIMIZED
+   ======================================== */
+
+@media (max-width: 600px) {
+  .category-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 250px;
+    padding: 20px;
+    border-radius: 10px;
+    box-sizing: border-box;
+  }
+
+  .category-card-top {
+    margin-bottom: 28px;
+  }
+
+  .category-index {
+    font-size: 11px;
+  }
+
+  .category-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .category-card-content {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 22px;
+  }
+
+  .category-card-content h3 {
+    max-width: 100%;
+    font-size: 24px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .category-card-content p {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .category-watermark {
+    top: 40px;
+    right: 8px;
+    font-size: 105px;
+  }
+
+  .category-decoration {
+    width: 65px;
+    height: 65px;
+  }
+
+  .category-card-bottom {
+    width: 100%;
+    min-width: 0;
+    padding-top: 16px;
+  }
+
+  .category-explore {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+
+  /* Touch devices don't need hover movement */
+  .category-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .category-card:active {
+    border-color: var(--category-color);
+    transform: scale(0.99);
+  }
+}
+
+@media (max-width: 360px) {
+  .category-card {
+    padding: 16px;
+    min-height: 235px;
+  }
+
+  .category-card-content h3 {
+    font-size: 22px;
+  }
+
+  .category-watermark {
+    font-size: 90px;
+  }
+}
