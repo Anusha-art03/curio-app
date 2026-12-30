@@ -1,6 +1,10 @@
 import { useRef } from "react";
-import type { PointerEvent, MouseEvent } from "react";
+import type {
+  PointerEvent,
+  MouseEvent,
+} from "react";
 
+import { playSound } from "../utils/sounds";
 import "../styles/Hero.css";
 
 type HeroProps = {
@@ -28,40 +32,68 @@ function Hero({
 
   const hasDragged = useRef(false);
 
+  /* ===================================
+     SOUND ACTIONS
+  =================================== */
 
-   const updateDot = (
-  event: PointerEvent<HTMLButtonElement>
-) => {
-  const portal = event.currentTarget;
-  const bounds = portal.getBoundingClientRect();
+  const handleSurpriseSound = () => {
+    playSound("surprise");
+    onSurprise();
+  };
 
-  let x =
-    event.clientX - pointerStart.current.x;
+  const handleMysterySound = () => {
+    playSound("mystery");
+    onMystery();
+  };
 
-  let y =
-    event.clientY - pointerStart.current.y;
+  const handlePortalSound = () => {
+    playSound("portal");
+    onSurprise();
+  };
 
-  const maxDistance = bounds.width * 0.38;
+  /* ===================================
+     PORTAL INTERACTION
+  =================================== */
 
-  const distance = Math.hypot(x, y);
+  const updateDot = (
+    event: PointerEvent<HTMLButtonElement>
+  ) => {
+    const portal = event.currentTarget;
 
-  if (distance > maxDistance) {
-    const ratio = maxDistance / distance;
+    const bounds =
+      portal.getBoundingClientRect();
 
-    x *= ratio;
-    y *= ratio;
-  }
+    let x =
+      event.clientX -
+      pointerStart.current.x;
 
-  portal.style.setProperty(
-    "--dot-x",
-    `${x}px`
-  );
+    let y =
+      event.clientY -
+      pointerStart.current.y;
 
-  portal.style.setProperty(
-    "--dot-y",
-    `${y}px`
-  );
-};
+    const maxDistance =
+      bounds.width * 0.38;
+
+    const distance = Math.hypot(x, y);
+
+    if (distance > maxDistance) {
+      const ratio =
+        maxDistance / distance;
+
+      x *= ratio;
+      y *= ratio;
+    }
+
+    portal.style.setProperty(
+      "--dot-x",
+      `${x}px`
+    );
+
+    portal.style.setProperty(
+      "--dot-y",
+      `${y}px`
+    );
+  };
 
   const centerDot = (
     portal: HTMLButtonElement
@@ -76,45 +108,50 @@ function Hero({
       "0px"
     );
   };
-const handlePointerDown = (
-  event: PointerEvent<HTMLButtonElement>
-) => {
-  if (event.button !== 0) return;
 
-  pointerStart.current = {
-    x: event.clientX,
-    y: event.clientY,
+  const handlePointerDown = (
+    event: PointerEvent<HTMLButtonElement>
+  ) => {
+    if (event.button !== 0) return;
+
+    pointerStart.current = {
+      x: event.clientX,
+      y: event.clientY,
+    };
+
+    isPressed.current = true;
+    hasDragged.current = false;
+
+    event.currentTarget.setPointerCapture(
+      event.pointerId
+    );
   };
 
-  isPressed.current = true;
-  hasDragged.current = false;
+  const handlePointerMove = (
+    event: PointerEvent<HTMLButtonElement>
+  ) => {
+    // No movement on normal hover.
 
-  event.currentTarget.setPointerCapture(
-    event.pointerId
-  );
-};
+    if (!isPressed.current) return;
 
-const handlePointerMove = (
-  event: PointerEvent<HTMLButtonElement>
-) => {
-  // Never move on normal hover
-  if (!isPressed.current) return;
+    const dx =
+      event.clientX -
+      pointerStart.current.x;
 
-  const dx =
-    event.clientX - pointerStart.current.x;
+    const dy =
+      event.clientY -
+      pointerStart.current.y;
 
-  const dy =
-    event.clientY - pointerStart.current.y;
+    // Ignore accidental tiny movements.
 
-  // Ignore tiny accidental movements
-  if (!hasDragged.current) {
-    if (Math.hypot(dx, dy) < 8) return;
+    if (!hasDragged.current) {
+      if (Math.hypot(dx, dy) < 8) return;
 
-    hasDragged.current = true;
-  }
+      hasDragged.current = true;
+    }
 
-  updateDot(event);
-};
+    updateDot(event);
+  };
 
   const handlePointerUp = (
     event: PointerEvent<HTMLButtonElement>
@@ -160,19 +197,21 @@ const handlePointerMove = (
   const handlePortalClick = (
     event: MouseEvent<HTMLButtonElement>
   ) => {
-    // detail === 0 means keyboard activation
+    // Keyboard activation.
 
     if (event.detail === 0) {
-      onSurprise();
+      handlePortalSound();
       return;
     }
+
+    // Drag should not open a topic.
 
     if (hasDragged.current) {
       hasDragged.current = false;
       return;
     }
 
-    onSurprise();
+    handlePortalSound();
   };
 
   return (
@@ -183,6 +222,7 @@ const handlePointerMove = (
       {/* LEFT SIDE */}
 
       <div className="hero-content">
+
         <div className="hero-tag">
           <span />
 
@@ -200,11 +240,14 @@ const handlePointerMove = (
           worth discovering.
         </p>
 
+        {/* ACTIONS */}
+
         <div className="hero-actions">
+
           <button
             type="button"
             className="surprise-btn"
-            onClick={onSurprise}
+            onClick={handleSurpriseSound}
           >
             Surprise me
 
@@ -216,7 +259,7 @@ const handlePointerMove = (
           <button
             type="button"
             className="hero-mystery-btn"
-            onClick={onMystery}
+            onClick={handleMysterySound}
           >
             <span aria-hidden="true">
               ?
@@ -226,7 +269,10 @@ const handlePointerMove = (
           </button>
         </div>
 
+        {/* STATS */}
+
         <div className="hero-stats">
+
           <div>
             <strong>
               {String(topicCount).padStart(
@@ -286,17 +332,11 @@ const handlePointerMove = (
           onClick={handlePortalClick}
         >
           <span className="rabbit-ring ring-1" />
-
           <span className="rabbit-ring ring-2" />
-
           <span className="rabbit-ring ring-3" />
-
           <span className="rabbit-ring ring-4" />
-
           <span className="rabbit-ring ring-5" />
-
           <span className="rabbit-ring ring-6" />
-
           <span className="rabbit-ring ring-7" />
 
           <span className="rabbit-core" />

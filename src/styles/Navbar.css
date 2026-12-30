@@ -1,50 +1,143 @@
+/* ===================================
+   CURIO — NAVBAR
+=================================== */
+
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
+
   width: 100%;
+
   background: rgba(16, 16, 16, 0.88);
+
   border-bottom: 1px solid #ffffff0c;
+
   backdrop-filter: blur(20px);
 }
 
 .navbar-inner {
   max-width: 1440px;
+  width: 100%;
   height: 76px;
-  margin: auto;
-  padding: 0 5%;
+
+  margin-inline: auto;
+  padding-inline: 5%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  box-sizing: border-box;
 }
 
+/* ===================================
+   BRAND
+=================================== */
+
 .navbar-logo {
-  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 10px;
+
+  padding: 0;
+  margin: 0;
+
+  flex-shrink: 0;
+
+  background: transparent;
   border: none;
-  color: #fff;
+
+  color: #ffffff;
+
   font-size: 28px;
   font-weight: 900;
   letter-spacing: -2px;
+  line-height: 1;
+
+  white-space: nowrap;
+
   cursor: pointer;
 }
 
-.navbar-logo span {
+.curio-logo {
+  width: 36px;
+  height: 36px;
+
+  flex: 0 0 36px;
+
+  display: block;
+
+  transition:
+    filter 0.3s ease,
+    transform 0.3s ease;
+}
+
+.logo-text {
+  display: inline-block;
+  color: #ffffff;
+}
+
+.logo-text span {
   color: #c8f36a;
 }
+
+.navbar-logo:hover .curio-logo {
+  filter: drop-shadow(
+    0 0 6px rgba(200, 243, 106, 0.7)
+  );
+}
+
+/* ===================================
+   RIGHT SIDE
+=================================== */
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 32px;
+
+  margin-left: auto;
+}
+
+/* ===================================
+   NAVIGATION
+=================================== */
 
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 36px;
+
+  gap: 32px;
+
+  flex-shrink: 0;
 }
 
 .nav-link {
-  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
   border: none;
+
   color: #8b8b8b;
+
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.2;
+
+  white-space: nowrap;
+
   cursor: pointer;
+
   transition: color 0.25s ease;
 }
 
@@ -53,24 +146,40 @@
   color: #c8f36a;
 }
 
+/* ===================================
+   LIBRARY
+=================================== */
+
 .nav-library {
   position: relative;
-  padding: 20px 0;
+
+  display: flex;
+  align-items: center;
+
+  padding-block: 20px;
 }
 
 .nav-library-trigger {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+
   gap: 8px;
 }
 
 .nav-count {
   color: #c8f36a;
+
   font-size: 10px;
+  font-weight: 600;
+
   opacity: 0.7;
+
+  font-variant-numeric: tabular-nums;
 }
 
 .nav-chevron {
+  flex-shrink: 0;
+
   transition: transform 0.25s ease;
 }
 
@@ -78,19 +187,31 @@
   transform: rotate(180deg);
 }
 
-/* DROPDOWN */
+/* ===================================
+   LIBRARY DROPDOWN
+=================================== */
 
 .nav-dropdown {
   position: absolute;
+
   top: 100%;
   right: 0;
+
   width: 300px;
+
   padding: 12px;
+
+  box-sizing: border-box;
+
   background: #191b17;
+
   border: 1px solid #34392b;
   border-radius: 18px;
+
   box-shadow: 0 20px 60px #0009;
+
   transform-origin: top right;
+
   animation: libraryDropIn 0.25s ease both;
 }
 
@@ -101,12 +222,16 @@
 @keyframes libraryDropIn {
   from {
     opacity: 0;
-    transform: translateY(-8px) scale(0.97);
+    transform:
+      translateY(-8px)
+      scale(0.97);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform:
+      translateY(0)
+      scale(1);
   }
 }
 
@@ -114,8 +239,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   padding: 12px;
+
   color: #797d70;
+
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -124,23 +252,35 @@
 .dropdown-heading-dot {
   width: 7px;
   height: 7px;
+
   border-radius: 50%;
+
   background: #c8f36a;
+
   box-shadow: 0 0 12px #c8f36a;
 }
 
 .dropdown-item {
   width: 100%;
+
   display: flex;
   align-items: center;
+
   gap: 12px;
+
   padding: 12px 10px;
+
   border: 1px solid transparent;
   border-radius: 11px;
+
   background: transparent;
-  color: #fff;
+
+  color: #ffffff;
+
   text-align: left;
+
   cursor: pointer;
+
   transition:
     background 0.25s,
     border-color 0.25s,
@@ -151,17 +291,23 @@
 .dropdown-item:focus-visible {
   background: #c8f36a0c;
   border-color: #c8f36a30;
+
   transform: translateX(3px);
 }
 
 .dropdown-icon {
   width: 42px;
   height: 42px;
+
   flex-shrink: 0;
+
   display: grid;
   place-items: center;
+
   border-radius: 10px;
+
   color: #c8f36a;
+
   background: #c8f36a12;
 }
 
@@ -169,6 +315,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+
   gap: 4px;
 }
 
@@ -179,19 +326,26 @@
 
 .dropdown-description {
   color: #777b70;
+
   font-size: 11px;
 }
 
 .dropdown-count {
   min-width: 28px;
   height: 28px;
+
   display: grid;
   place-items: center;
+
   border-radius: 8px;
+
   background: #ffffff08;
+
   color: #a3a697;
+
   font-size: 12px;
   font-weight: 700;
+
   font-variant-numeric: tabular-nums;
 }
 
@@ -202,66 +356,90 @@
 
 .dropdown-footer {
   margin-top: 8px;
+
   padding: 12px 10px 5px;
+
   border-top: 1px solid #ffffff0a;
+
   color: #55594e;
+
   font-size: 9px;
   letter-spacing: 3px;
 }
 
-.navbar button:focus-visible {
-  outline: 2px solid #c8f36a;
-  outline-offset: 3px;
+/* ===================================
+   UTILITY BUTTONS
+=================================== */
+
+.navbar-utilities {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  flex-shrink: 0;
 }
 
-@media (max-width: 600px) {
-  .navbar-inner {
-    height: 64px;
-    padding: 0 20px;
-  }
+/* SOUND */
 
-  .navbar-logo {
-    font-size: 24px;
-  }
+.navbar .nav-sound {
+  width: 40px;
+  height: 40px;
 
-  .navbar-links {
-    gap: 18px;
-  }
+  padding: 0;
+  margin: 0;
 
-  .nav-dropdown {
-    width: min(300px, calc(100vw - 40px));
-  }
+  display: grid;
+  place-items: center;
+
+  background: transparent;
+  border: none;
+
+  color: #8b8b8b;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav-dropdown {
-    animation: none;
-  }
+.navbar .nav-sound:hover {
+  color: #c8f36a;
 
-  .nav-dropdown *,
-  .nav-chevron {
-    transition: none;
-  }
+  transform: scale(1.1);
 }
 
-/* ===========================
-   CURIO — PROFILE NAV BUTTON
-=========================== */
+.navbar .nav-sound.sound-active {
+  color: #c8f36a;
+}
+
+.navbar .nav-sound svg {
+  width: 21px;
+  height: 21px;
+
+  display: block;
+}
+
+/* PROFILE */
 
 .navbar .nav-profile {
   width: 44px;
   height: 44px;
   min-width: 44px;
-  padding: 0;
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0;
+  margin: 0;
+
+  display: grid;
+  place-items: center;
 
   border: 1px solid #353535;
   border-radius: 50%;
 
   background: #1a1a1a;
+
   color: #eeeeee;
 
   cursor: pointer;
@@ -274,70 +452,105 @@
     box-shadow 0.25s ease;
 }
 
-/* Hover */
-
 .navbar .nav-profile:hover {
   background: #c8f36a;
+
   border-color: #c8f36a;
+
   color: #101010;
 
   transform: translateY(-3px);
 
-  box-shadow: 0 4px 14px rgba(200, 243, 106, 0.25);
+  box-shadow:
+    0 4px 14px rgba(200, 243, 106, 0.25);
 }
-
-/* Click */
 
 .navbar .nav-profile:active {
   transform: scale(0.92);
 }
 
-/* Profile page active */
-
 .navbar .nav-profile.active {
   background: #c8f36a;
+
   border-color: #c8f36a;
+
   color: #101010;
 }
 
-/* Keyboard focus */
-
-.navbar .nav-profile:focus-visible {
-  outline: 2px solid #c8f36a;
-  outline-offset: 4px;
-}
-
-/* Icon */
-
 .navbar .nav-profile svg {
+  width: 21px;
+  height: 21px;
+
   flex-shrink: 0;
+
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .navbar .nav-profile {
-    transition: none;
+/* ===================================
+   ACCESSIBILITY
+=================================== */
+
+.navbar button:focus-visible {
+  outline: 2px solid #c8f36a;
+  outline-offset: 3px;
+}
+
+/* ===================================
+   TABLET
+=================================== */
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    height: 68px;
+
+    padding-inline: 24px;
   }
 
-  .navbar .nav-profile:hover {
-    transform: none;
+  .navbar-right {
+    gap: 24px;
+  }
+
+  .navbar-links {
+    gap: 24px;
+  }
+
+  .navbar-utilities {
+    gap: 14px;
+  }
+
+  .nav-library {
+    padding-block: 18px;
   }
 }
 
-/* ===========================
-   CURIO — MOBILE NAVBAR
-=========================== */
+/* ===================================
+   MOBILE
+=================================== */
 
 @media (max-width: 600px) {
   .navbar-inner {
     height: 64px;
-    padding: 0 16px;
+
+    padding-inline: 16px;
   }
 
   .navbar-logo {
+    gap: 5px;
+
     font-size: 23px;
+
     letter-spacing: -1.5px;
-    flex-shrink: 0;
+  }
+
+  .curio-logo {
+    width: 30px;
+    height: 30px;
+
+    flex-basis: 30px;
+  }
+
+  .navbar-right {
+    gap: 14px;
   }
 
   .navbar-links {
@@ -349,11 +562,25 @@
   }
 
   .nav-library {
-    padding: 16px 0;
+    padding-block: 16px;
   }
 
   .nav-library-trigger {
     gap: 4px;
+  }
+
+  .navbar-utilities {
+    gap: 8px;
+  }
+
+  .navbar .nav-sound {
+    width: 32px;
+    height: 36px;
+  }
+
+  .navbar .nav-sound svg {
+    width: 18px;
+    height: 18px;
   }
 
   .navbar .nav-profile {
@@ -368,106 +595,96 @@
   }
 
   .nav-dropdown {
-    width: min(280px, calc(100vw - 32px));
-  }
-
-  /* Mobile tap feedback */
-  .navbar .nav-profile:active {
-    transform: scale(0.92);
-    background: #c8f36a;
-    color: #101010;
+    width: min(
+      280px,
+      calc(100vw - 32px)
+    );
   }
 }
 
-/* Extra small phones */
+/* ===================================
+   EXTRA SMALL PHONES
+=================================== */
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .navbar-inner {
-    padding: 0 12px;
-  }
-
-  .navbar-links {
-    gap: 10px;
+    padding-inline: 10px;
   }
 
   .navbar-logo {
+    gap: 3px;
+
     font-size: 21px;
+  }
+
+  .curio-logo {
+    width: 26px;
+    height: 26px;
+
+    flex-basis: 26px;
+  }
+
+  .navbar-right {
+    gap: 8px;
+  }
+
+  .navbar-links {
+    gap: 9px;
+  }
+
+  .navbar-utilities {
+    gap: 4px;
   }
 
   .nav-link {
     font-size: 11px;
   }
-}
 
-/* MOBILE — NO HORIZONTAL SCROLL */
-@media screen and (max-width: 768px) {
-  html,
-  body {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: hidden !important;
+  .nav-library-trigger {
+    gap: 3px;
   }
 
-  #root {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: hidden;
+  .nav-count {
+    font-size: 9px;
   }
-}
 
-.curio-logo {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-  display: block;
-}
+  .navbar .nav-sound {
+    width: 28px;
+  }
 
-.navbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  .navbar .nav-profile {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .navbar .nav-dropdown {
+    width: min(
+      260px,
+      calc(100vw - 20px)
+    );
+  }
 }
 
 /* ===================================
-   CURIO — PORTAL BRAND LOGO
-   =================================== */
+   REDUCED MOTION
+=================================== */
 
-.navbar .navbar-inner .navbar-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.navbar .navbar-inner .navbar-logo .curio-logo {
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  flex: 0 0 36px;
-  display: block;
-  transition:
-    filter 0.3s ease,
-    transform 0.3s ease;
-}
-
-.navbar .navbar-inner .navbar-logo:hover .curio-logo {
-  filter: drop-shadow(
-    0 0 6px rgba(200, 243, 106, 0.7)
-  );
-}
-
-@media (max-width: 600px) {
-  .navbar .navbar-inner .navbar-logo {
-    gap: 5px;
+@media (prefers-reduced-motion: reduce) {
+  .nav-dropdown {
+    animation: none;
   }
 
-  .navbar .navbar-inner .navbar-logo .curio-logo {
-    width: 30px;
-    height: 30px;
-    min-width: 30px;
-    flex-basis: 30px;
+  .nav-dropdown *,
+  .nav-chevron,
+  .curio-logo,
+  .navbar .nav-sound,
+  .navbar .nav-profile {
+    transition: none;
+  }
+
+  .navbar .nav-profile:hover,
+  .navbar .nav-sound:hover {
+    transform: none;
   }
 }
