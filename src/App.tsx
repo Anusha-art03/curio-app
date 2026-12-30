@@ -410,22 +410,26 @@ function App() {
 
       {/* FOOTER */}
 
-      <footer className="footer">
-        <div className="footer-inner">
-          <div>
-            <span className="footer-logo">
-              CURIO<span>.</span>
-            </span>
+     <footer className="footer">
+  <div className="footer-inner">
+    <div>
+      <span className="footer-logo">
+        CURIO<span>.</span>
+      </span>
 
-            <p>Stay curious. Stay human.</p>
-          </div>
+      <p>Stay curious. Stay human.</p>
 
-          <span className="footer-note">
-            THE WORLD IS FULL OF THINGS
-            YOU DON'T KNOW YET.
-          </span>
-        </div>
-      </footer>
+      <p className="footer-credit">
+        Designed & Developed by Anusha Tiwari
+      </p>
+    </div>
+
+    <span className="footer-note">
+      THE WORLD IS FULL OF THINGS
+      YOU DON'T KNOW YET.
+    </span>
+  </div>
+</footer>
 
       {/* TOPIC DISCOVERY MODAL */}
 

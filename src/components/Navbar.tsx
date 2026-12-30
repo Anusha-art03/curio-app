@@ -15,6 +15,47 @@ import {
 
 import "../styles/Navbar.css";
 
+function CurioLogo() {
+  return (
+    <svg
+      className="curio-logo"
+      viewBox="0 0 100 100"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <g
+        stroke="#c8f36a"
+        strokeLinecap="round"
+      >
+        <path
+          d="M72 18 A40 40 0 1 0 72 82"
+          strokeWidth="4"
+        />
+        <path
+          d="M67 27 A30 30 0 1 0 67 73"
+          strokeWidth="3.5"
+        />
+        <path
+          d="M62 36 A20 20 0 1 0 62 64"
+          strokeWidth="3"
+        />
+        <path
+          d="M57 44 A10 10 0 1 0 57 56"
+          strokeWidth="2.5"
+        />
+      </g>
+
+      <circle
+        cx="80"
+        cy="50"
+        r="4.5"
+        fill="#c8f36a"
+      />
+    </svg>
+  );
+}
+
 type LibraryTab =
   | "saved"
   | "notes"
@@ -130,10 +171,10 @@ function Navbar({
           className="navbar-logo"
           onClick={onDiscover}
           aria-label="Curio home"
-        >
-          CURIO<span>.</span>
-        </button>
-
+         >
+  <CurioLogo />
+  CURIO<span>.</span>
+</button>
           <button
             type="button"
             className={`nav-link nav-profile ${

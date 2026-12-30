@@ -751,3 +751,1308 @@
     font-size: 95px;
   }
 }
+
+/* CURIO — REFINED INFINITY SYMBOL */
+
+.orbit-center {
+  font-size: clamp(100px, 10vw, 165px);
+  line-height: 1;
+  font-weight: 500;
+  color: #c8f36a;
+  text-shadow: 0 0 32px rgba(200, 243, 106, 0.22);
+}
+
+/* CURIO — THE RABBIT HOLE */
+
+.hero-visual .orbit {
+  opacity: 0;
+}
+
+.rabbit-hole {
+  position: absolute;
+  top: 50%;
+left: 50%;
+  width: min(65%, 340px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.rabbit-ring {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(200, 243, 106, 0.5);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(200, 243, 106, 0.12);
+  animation: rabbit-pulse 6s ease-in-out infinite;
+}
+
+.ring-1 { transform: scale(1); animation-delay: 0s; }
+.ring-2 { transform: scale(.85); animation-delay: -.8s; }
+.ring-3 { transform: scale(.7); animation-delay: -1.6s; }
+.ring-4 { transform: scale(.55); animation-delay: -2.4s; }
+.ring-5 { transform: scale(.4); animation-delay: -3.2s; }
+.ring-6 { transform: scale(.25); animation-delay: -4s; }
+.ring-7 { transform: scale(.12); animation-delay: -4.8s; }
+
+.rabbit-core {
+  width: 5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c8f36a;
+  box-shadow:
+    0 0 20px #c8f36a,
+    0 0 65px rgba(200, 243, 106, .4);
+}
+
+@keyframes rabbit-pulse {
+  0%, 100% {
+    opacity: .25;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-ring {
+    animation: none;
+    opacity: .65;
+  }
+}
+
+/* CURIO — INTERACTIVE DISCOVERY PORTAL */
+
+.hero-visual {
+  position: relative;
+}
+
+.rabbit-hole {
+  --portal-x: 0px;
+  --portal-y: 0px;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: min(65%, 340px);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #c8f36a;
+
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+ transform:
+  translate(-50%, -50%)
+  rotate(var(--core-angle))
+  translateX(var(--core-offset))
+  scaleX(var(--core-stretch));
+
+  transition:
+    transform 0.25s ease-out,
+    filter 0.4s ease;
+
+  z-index: 3;
+}
+
+.rabbit-ring {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 1px solid rgba(200, 243, 106, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+
+  animation: portal-breathe 4s ease-in-out infinite;
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.ring-1 { scale: 1; animation-delay: 0s; }
+.ring-2 { scale: .85; animation-delay: -.3s; }
+.ring-3 { scale: .70; animation-delay: -.6s; }
+.ring-4 { scale: .55; animation-delay: -.9s; }
+.ring-5 { scale: .40; animation-delay: -1.2s; }
+.ring-6 { scale: .25; animation-delay: -1.5s; }
+.ring-7 { scale: .12; animation-delay: -1.8s; }
+
+.rabbit-core {
+  position: absolute;
+  width: 5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c8f36a;
+  box-shadow: 0 0 25px #c8f36a;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.rabbit-tooltip {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translate(-50%, 8px);
+  white-space: nowrap;
+
+  color: #c8f36a;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes portal-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@media (hover: hover) {
+  .rabbit-hole:hover {
+    filter: brightness(1.4);
+  }
+
+  .rabbit-hole:hover .rabbit-ring {
+    border-color: #c8f36a;
+    box-shadow: 0 0 18px rgba(200, 243, 106, 0.22);
+  }
+
+  .rabbit-hole:hover .rabbit-core {
+    transform: scale(1.6);
+    box-shadow: 0 0 40px #c8f36a;
+  }
+
+  .rabbit-hole:hover .rabbit-tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.rabbit-hole:focus-visible {
+  outline: 2px solid #c8f36a;
+  outline-offset: 8px;
+}
+
+.rabbit-hole:focus-visible .rabbit-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.rabbit-hole:active .rabbit-core {
+  transform: scale(0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-hole,
+  .rabbit-ring,
+  .rabbit-core,
+  .rabbit-tooltip {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* CURIO — REAL WORMHOLE MOTION */
+
+.rabbit-ring {
+  inset: 50%;
+  width: 100%;
+  height: 100%;
+
+  animation: wormhole-travel 5s linear infinite;
+
+  will-change: transform, opacity;
+}
+
+.ring-1 { animation-delay: 0s; }
+.ring-2 { animation-delay: -0.7s; }
+.ring-3 { animation-delay: -1.4s; }
+.ring-4 { animation-delay: -2.1s; }
+.ring-5 { animation-delay: -2.8s; }
+.ring-6 { animation-delay: -3.5s; }
+.ring-7 { animation-delay: -4.2s; }
+
+@keyframes wormhole-travel {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  75% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(0.08) rotate(160deg);
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) {
+  .rabbit-hole:hover .rabbit-ring {
+    animation-duration: 2s;
+    border-color: #c8f36a;
+    box-shadow: 0 0 18px rgba(200, 243, 106, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-ring {
+    animation: none;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+}
+
+/* CURIO — TIGHTER SYNCHRONIZED PORTAL */
+
+.rabbit-ring {
+  border: 1px solid rgba(200, 243, 106, 0.65);
+
+  animation:
+    wormhole-travel 6s
+    cubic-bezier(0.4, 0, 0.6, 1)
+    infinite;
+}
+
+/* Rings closer together in time */
+.ring-1 { animation-delay: 0s; }
+.ring-2 { animation-delay: -0.18s; }
+.ring-3 { animation-delay: -0.36s; }
+.ring-4 { animation-delay: -0.54s; }
+.ring-5 { animation-delay: -0.72s; }
+.ring-6 { animation-delay: -0.90s; }
+.ring-7 { animation-delay: -1.08s; }
+
+@keyframes wormhole-travel {
+  0% {
+    transform:
+      translate(-50%, -50%)
+      scale(0.85)
+      rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.65;
+  }
+
+  70% {
+    opacity: 0.75;
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(0.12)
+      rotate(90deg);
+    opacity: 0;
+  }
+}
+
+.rabbit-core {
+  width: 3%;
+  box-shadow:
+    0 0 15px #c8f36a,
+    0 0 35px rgba(200, 243, 106, 0.4);
+}
+
+@media (hover: hover) {
+  .rabbit-hole:hover .rabbit-ring {
+    animation-duration: 3.5s;
+    border-color: rgba(200, 243, 106, 0.9);
+    box-shadow:
+      0 0 12px rgba(200, 243, 106, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-ring {
+    animation: none;
+    transform: translate(-50%, -50%) scale(0.65);
+  }
+}
+
+/* CURIO — CONCENTRIC DISCOVERY PORTAL */
+
+.hero-visual {
+  position: relative;
+}
+
+.rabbit-hole {
+  --portal-x: 0px;
+  --portal-y: 0px;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: min(65%, 340px);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(200, 243, 106, 0.08),
+    transparent 70%
+  );
+
+  color: #c8f36a;
+  cursor: pointer;
+
+  transform:
+    translate(-50%, -50%)
+    translate(var(--portal-x), var(--portal-y));
+
+  transition:
+    transform 0.3s ease-out,
+    filter 0.5s ease;
+
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 3;
+}
+
+/* ALL RINGS SHARE EXACTLY ONE CENTER */
+
+.rabbit-ring {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  border: 1px solid rgba(200, 243, 106, 0.55);
+  border-radius: 50%;
+
+  scale: none;
+  transform-origin: center;
+  transform: scale(var(--ring-size));
+
+  animation: portal-breathe 4s ease-in-out infinite;
+
+  pointer-events: none;
+
+  transition:
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.ring-1 { --ring-size: .90; animation-delay: 0s; }
+.ring-2 { --ring-size: .78; animation-delay: -.12s; }
+.ring-3 { --ring-size: .66; animation-delay: -.24s; }
+.ring-4 { --ring-size: .54; animation-delay: -.36s; }
+.ring-5 { --ring-size: .42; animation-delay: -.48s; }
+.ring-6 { --ring-size: .30; animation-delay: -.60s; }
+.ring-7 { --ring-size: .18; animation-delay: -.72s; }
+
+/* SUBTLE UNIFIED MOVEMENT */
+
+@keyframes portal-breathe {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(var(--ring-size));
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(
+      calc(var(--ring-size) + 0.025)
+    );
+  }
+}
+
+/* CENTER LIGHT */
+
+.rabbit-core {
+  position: absolute;
+
+  width: 5%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+  background: #c8f36a;
+
+  box-shadow:
+    0 0 10px #c8f36a,
+    0 0 30px #c8f36a,
+    0 0 60px rgba(200, 243, 106, 0.4);
+
+  pointer-events: none;
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+/* TOOLTIP */
+
+.rabbit-tooltip {
+  position: absolute;
+  top: 96%;
+  left: 50%;
+
+  transform: translate(-50%, 8px);
+
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  color: #c8f36a;
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* DESKTOP INTERACTION */
+
+@media (hover: hover) {
+  .rabbit-hole:hover {
+    filter: brightness(1.3);
+  }
+
+  .rabbit-hole:hover .rabbit-ring {
+    border-color: #c8f36a;
+
+    box-shadow:
+      0 0 12px rgba(200, 243, 106, 0.2),
+      inset 0 0 12px rgba(200, 243, 106, 0.08);
+  }
+
+  .rabbit-hole:hover .rabbit-core {
+    transform: scale(1.5);
+
+    box-shadow:
+      0 0 20px #c8f36a,
+      0 0 50px #c8f36a,
+      0 0 90px rgba(200, 243, 106, 0.5);
+  }
+
+  .rabbit-hole:hover .rabbit-tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* CLICK FEEDBACK */
+
+.rabbit-hole:active .rabbit-core {
+  transform: scale(0.75);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.rabbit-hole:focus-visible {
+  outline: 1px solid #c8f36a;
+  outline-offset: 8px;
+}
+
+.rabbit-hole:focus-visible .rabbit-tooltip {
+  opacity: 1;
+}
+
+/* ACCESSIBLE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-hole,
+  .rabbit-ring,
+  .rabbit-core,
+  .rabbit-tooltip {
+    animation: none;
+    transition: none;
+  }
+}
+/* ELASTIC BLACK HOLE */
+
+.rabbit-hole {
+  --drag-x: 0px;
+  --drag-y: 0px;
+  --stretch-x: 1;
+  --stretch-y: 1;
+
+  touch-action: none;
+}
+
+.rabbit-ring,
+.rabbit-core {
+  translate: var(--drag-x) var(--drag-y);
+
+  transition:
+    translate 0.7s cubic-bezier(.2, 1.4, .4, 1),
+    filter 0.4s ease;
+}
+
+.rabbit-hole:active .rabbit-ring,
+.rabbit-hole:active .rabbit-core {
+  transition: none;
+}
+
+.rabbit-core {
+  scale: var(--stretch-x) var(--stretch-y);
+
+  transform: none;
+}
+
+.rabbit-hole:active .rabbit-core {
+  filter: brightness(1.8);
+
+  box-shadow:
+    0 0 20px #c8f36a,
+    0 0 60px #c8f36a,
+    0 0 100px rgba(200, 243, 106, 0.5);
+}
+
+.rabbit-hole:active .rabbit-ring {
+  border-color: #c8f36a;
+}
+
+/* ========================================
+   CURIO — ELASTIC ENERGY PORTAL
+   Fixed rings. Stretchable core.
+======================================== */
+
+.hero-visual {
+  position: relative;
+}
+
+.rabbit-hole {
+  --core-angle: 0deg;
+  --core-stretch: 1;
+  --core-offset: 0px;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: min(65%, 340px);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(200, 243, 106, 0.09),
+    rgba(200, 243, 106, 0.025) 35%,
+    transparent 70%
+  );
+
+  color: #c8f36a;
+
+  transform: translate(-50%, -50%);
+
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: filter 0.5s ease;
+
+  z-index: 3;
+}
+
+/* ========================================
+   FIXED CONCENTRIC RINGS
+======================================== */
+
+.rabbit-ring {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  border: 1px solid rgba(200, 243, 106, 0.5);
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  transform: scale(var(--ring-size));
+
+  animation: portal-breathe 4s ease-in-out infinite;
+
+  transition:
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.ring-1 {
+  --ring-size: 0.90;
+  animation: none;
+  opacity: 0.75;
+}
+
+.ring-2 {
+  --ring-size: 0.78;
+  animation-delay: -0.12s;
+}
+
+.ring-3 {
+  --ring-size: 0.66;
+  animation-delay: -0.24s;
+}
+
+.ring-4 {
+  --ring-size: 0.54;
+  animation-delay: -0.36s;
+}
+
+.ring-5 {
+  --ring-size: 0.42;
+  animation-delay: -0.48s;
+}
+
+.ring-6 {
+  --ring-size: 0.30;
+  animation-delay: -0.60s;
+}
+
+.ring-7 {
+  --ring-size: 0.18;
+  animation-delay: -0.72s;
+}
+
+/* Opacity only — no ring displacement */
+
+@keyframes portal-breathe {
+  0%, 100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* ========================================
+   ELASTIC ENERGY CORE
+======================================== */
+
+.rabbit-core {
+  position: absolute;
+
+  width: 6%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: #d6ff80;
+
+  box-shadow:
+    0 0 8px #c8f36a,
+    0 0 20px #c8f36a,
+    0 0 45px rgba(200, 243, 106, 0.65),
+    0 0 90px rgba(200, 243, 106, 0.25);
+
+  transform:
+    rotate(var(--core-angle))
+    translateX(var(--core-offset))
+    scaleX(var(--core-stretch));
+
+  transform-origin: center;
+
+  transition:
+    transform 0.65s cubic-bezier(0.2, 1.3, 0.35, 1),
+    box-shadow 0.5s ease,
+    filter 0.5s ease;
+
+  will-change: transform;
+
+  pointer-events: none;
+}
+
+/* ========================================
+   DRAG INTERACTION
+======================================== */
+
+.rabbit-hole:active {
+  cursor: grabbing;
+}
+
+.rabbit-hole:active .rabbit-core {
+  transition: none;
+
+  filter: brightness(1.5);
+
+  box-shadow:
+    0 0 12px #d6ff80,
+    0 0 30px #c8f36a,
+    0 0 65px rgba(200, 243, 106, 0.75),
+    0 0 110px rgba(200, 243, 106, 0.35);
+}
+
+/* ========================================
+   TOOLTIP
+======================================== */
+
+.rabbit-tooltip {
+  position: absolute;
+  top: 96%;
+  left: 50%;
+
+  transform: translate(-50%, 8px);
+
+  color: #c8f36a;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* ========================================
+   DESKTOP HOVER
+======================================== */
+
+@media (hover: hover) {
+  .rabbit-hole:hover {
+    filter: brightness(1.15);
+  }
+
+  .rabbit-hole:hover .rabbit-ring {
+    border-color: rgba(200, 243, 106, 0.75);
+
+    box-shadow:
+      0 0 10px rgba(200, 243, 106, 0.12);
+  }
+
+  .rabbit-hole:hover .rabbit-tooltip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.rabbit-hole:focus-visible {
+  outline: 1px solid #c8f36a;
+  outline-offset: 8px;
+}
+
+.rabbit-hole:focus-visible .rabbit-tooltip {
+  opacity: 1;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-ring {
+    animation: none;
+  }
+
+  .rabbit-core,
+  .rabbit-tooltip {
+    transition: none;
+  }
+
+  .rabbit-core {
+    transform: none;
+  }
+}
+
+/* ========================================
+   CURIO — DISCOVERY PORTAL
+   Fixed rings + elastic center
+======================================== */
+
+.hero-visual {
+  position: relative;
+}
+
+.rabbit-hole {
+  --core-angle: 0deg;
+  --core-stretch: 1;
+  --core-offset: 0px;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: min(65%, 340px);
+  aspect-ratio: 1;
+
+  display: block;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(200, 243, 106, 0.09),
+    rgba(200, 243, 106, 0.025) 35%,
+    transparent 70%
+  );
+
+  color: #c8f36a;
+
+  translate: none;
+  rotate: none;
+  scale: none;
+
+  transform: translate(-50%, -50%);
+
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition: filter 0.4s ease;
+
+  z-index: 3;
+}
+
+
+/* ========================================
+   FIXED CONCENTRIC RINGS
+======================================== */
+
+.rabbit-hole .rabbit-ring {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+
+  width: var(--ring-size);
+  height: var(--ring-size);
+
+  display: block;
+
+  border: 1px solid rgba(200, 243, 106, 0.5);
+  border-radius: 50%;
+
+  translate: none;
+  rotate: none;
+  scale: none;
+
+  transform: translate(-50%, -50%);
+
+  transform-origin: center;
+
+  pointer-events: none;
+
+  animation: curio-ring-glow 4s ease-in-out infinite;
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.rabbit-hole .ring-1 {
+  --ring-size: 90%;
+  opacity: 0.75;
+  animation: none;
+}
+
+.rabbit-hole .ring-2 {
+  --ring-size: 78%;
+  animation-delay: -0.12s;
+}
+
+.rabbit-hole .ring-3 {
+  --ring-size: 66%;
+  animation-delay: -0.24s;
+}
+
+.rabbit-hole .ring-4 {
+  --ring-size: 54%;
+  animation-delay: -0.36s;
+}
+
+.rabbit-hole .ring-5 {
+  --ring-size: 42%;
+  animation-delay: -0.48s;
+}
+
+.rabbit-hole .ring-6 {
+  --ring-size: 30%;
+  animation-delay: -0.60s;
+}
+
+.rabbit-hole .ring-7 {
+  --ring-size: 18%;
+  animation-delay: -0.72s;
+}
+
+
+/* Only glow changes — geometry stays fixed */
+
+@keyframes curio-ring-glow {
+  0%, 100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+
+/* ========================================
+   ELASTIC CENTER
+======================================== */
+
+.rabbit-hole .rabbit-core {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 6%;
+  height: 6%;
+
+  display: block;
+
+  border-radius: 50%;
+
+  background: #d6ff80;
+
+  box-shadow:
+    0 0 8px #c8f36a,
+    0 0 20px #c8f36a,
+    0 0 45px rgba(200, 243, 106, 0.65),
+    0 0 90px rgba(200, 243, 106, 0.25);
+
+  translate: none;
+  rotate: none;
+  scale: none;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(var(--core-angle))
+    translateX(var(--core-offset))
+    scaleX(var(--core-stretch));
+
+  transform-origin: center;
+
+  pointer-events: none;
+
+  transition:
+    transform 0.65s cubic-bezier(0.2, 1.3, 0.35, 1),
+    box-shadow 0.4s ease,
+    filter 0.4s ease;
+
+  will-change: transform;
+}
+
+
+/* ========================================
+   DRAGGING
+======================================== */
+
+.rabbit-hole:active {
+  cursor: grabbing;
+}
+
+.rabbit-hole:active .rabbit-core {
+  transition: none;
+
+  filter: brightness(1.5);
+
+  box-shadow:
+    0 0 12px #d6ff80,
+    0 0 30px #c8f36a,
+    0 0 65px rgba(200, 243, 106, 0.75),
+    0 0 110px rgba(200, 243, 106, 0.35);
+}
+
+
+/* ========================================
+   TOOLTIP
+======================================== */
+
+.rabbit-hole .rabbit-tooltip {
+  position: absolute;
+
+  top: 96%;
+  left: 50%;
+
+  display: block;
+
+  color: #c8f36a;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+
+  translate: none;
+  rotate: none;
+  scale: none;
+
+  transform: translate(-50%, 8px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+/* ========================================
+   DESKTOP HOVER
+======================================== */
+
+@media (hover: hover) {
+  .rabbit-hole:hover {
+    filter: brightness(1.15);
+  }
+
+  .rabbit-hole:hover .rabbit-ring {
+    border-color: rgba(200, 243, 106, 0.75);
+
+    box-shadow:
+      0 0 10px rgba(200, 243, 106, 0.12);
+  }
+
+  .rabbit-hole:hover .rabbit-tooltip {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+  }
+}
+
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.rabbit-hole:focus-visible {
+  outline: 1px solid #c8f36a;
+  outline-offset: 8px;
+}
+
+.rabbit-hole:focus-visible .rabbit-tooltip {
+  opacity: 1;
+
+  transform: translate(-50%, 0);
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-hole .rabbit-ring {
+    animation: none;
+  }
+
+  .rabbit-hole .rabbit-core,
+  .rabbit-hole .rabbit-tooltip {
+    transition: none;
+  }
+
+  .rabbit-hole .rabbit-core {
+    transform: translate(-50%, -50%);
+  }
+}
+/* ========================================
+   CURIO — AUTO PULSE
+======================================== */
+
+.rabbit-hole .rabbit-ring {
+  animation:
+    curio-auto-pulse 3s
+    ease-in-out infinite;
+
+  animation-delay:
+    calc(var(--pulse-index, 0) * -0.12s);
+}
+
+.rabbit-hole .ring-1 { --pulse-index: 0; }
+.rabbit-hole .ring-2 { --pulse-index: 1; }
+.rabbit-hole .ring-3 { --pulse-index: 2; }
+.rabbit-hole .ring-4 { --pulse-index: 3; }
+.rabbit-hole .ring-5 { --pulse-index: 4; }
+.rabbit-hole .ring-6 { --pulse-index: 5; }
+.rabbit-hole .ring-7 { --pulse-index: 6; }
+
+@keyframes curio-auto-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+  }
+
+  50% {
+    opacity: 0.95;
+    transform:
+      translate(-50%, -50%)
+      scale(1.06);
+  }
+}
+
+/* GLOWING CENTER HEARTBEAT */
+
+.rabbit-hole .rabbit-core {
+  animation:
+    curio-core-pulse 3s
+    ease-in-out infinite;
+}
+
+@keyframes curio-core-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 8px #c8f36a,
+      0 0 20px #c8f36a,
+      0 0 45px rgba(200, 243, 106, 0.4);
+  }
+
+  50% {
+    box-shadow:
+      0 0 15px #d6ff80,
+      0 0 40px #c8f36a,
+      0 0 80px rgba(200, 243, 106, 0.8);
+  }
+}
+
+/* Hover pe thoda faster energy feel */
+
+@media (hover: hover) {
+  .rabbit-hole:hover .rabbit-ring,
+  .rabbit-hole:hover .rabbit-core {
+    animation-duration: 1.5s;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-hole .rabbit-ring,
+  .rabbit-hole .rabbit-core {
+    animation: none;
+  }
+}
+/* ========================================
+   CURIO — MOVABLE ENERGY DOT
+======================================== */
+
+.rabbit-hole {
+  --dot-x: 0px;
+  --dot-y: 0px;
+}
+
+.rabbit-hole .rabbit-core {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  translate: none;
+  rotate: none;
+  scale: none;
+
+  transform:
+    translate(-50%, -50%)
+    translate(
+      var(--dot-x),
+      var(--dot-y)
+    );
+
+  transition:
+    transform 0.22s ease-out,
+    box-shadow 0.4s ease;
+
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Instant tracking while dragging */
+
+.rabbit-hole:active .rabbit-core {
+  transition:
+    transform 0.08s ease-out,
+    box-shadow 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-hole .rabbit-core {
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Fixed dot during normal hover */
+
+.rabbit-hole:hover .rabbit-core {
+  transform:
+    translate(-50%, -50%)
+    translate(
+      var(--dot-x),
+      var(--dot-y)
+    );
+}
+
+/* Keep pulse independent from position */
+
+.rabbit-hole .rabbit-core {
+  animation-name: curio-core-pulse;
+}
+
+/* CURIO — HOVER CORE GLOW ONLY */
+
+.rabbit-hole .rabbit-core {
+  transition:
+    box-shadow 0.4s ease,
+    filter 0.4s ease;
+}
+
+@media (hover: hover) {
+  .rabbit-hole:hover .rabbit-core {
+    filter: brightness(1.5);
+
+    box-shadow:
+      0 0 10px #d6ff80,
+      0 0 25px #c8f36a,
+      0 0 50px #c8f36a,
+      0 0 100px rgba(200, 243, 106, 0.6);
+  }
+}

@@ -1106,3 +1106,30 @@
     padding: 25px 14px;
   }
 }
+
+.footer-credit {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* CURIO — DEVELOPER CREDIT */
+
+.footer-inner .footer-credit {
+  margin-top: 10px;
+  color: #c8f36a;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 1;
+  display: block;
+  visibility: visible;
+}
+
+.footer-inner .footer-credit {
+  display: block;
+  margin-top: 10px;
+  color: #c8f36a;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 1;
+}
