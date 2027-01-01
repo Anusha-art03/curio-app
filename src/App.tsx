@@ -3,7 +3,7 @@ import {
   useRef,
   useState,
 } from "react";
-
+import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
 import CategoryCard from "./components/CategoryCard";
 import Library from "./components/Library";
@@ -1385,7 +1385,10 @@ try {
 
         </div>
 
-      </footer>
+       </footer>
+
+      {/* VERCEL ANALYTICS */}
+      <Analytics />
 
     </div>
 
