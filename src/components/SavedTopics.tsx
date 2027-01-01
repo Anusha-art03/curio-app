@@ -75,7 +75,7 @@ function SavedTopics({
                 >
                   <span
                     style={{
-                      color: category?.color ?? "#c8f36a",
+                      color: category?.color ?? "#FF5500",
                     }}
                   >
                     {category?.name ?? topic.category}

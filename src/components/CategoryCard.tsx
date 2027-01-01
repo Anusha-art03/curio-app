@@ -1,31 +1,34 @@
 import type { CSSProperties } from "react";
 import type { Category } from "../types/topic";
+
 import "../styles/CategoryCard.css";
 
 type CategoryCardProps = {
   category: Category;
- 
   index: number;
   onExplore: (categoryId: string) => void;
 };
 
 function CategoryCard({
   category,
- 
   index,
   onExplore,
 }: CategoryCardProps) {
-  const number = String(index + 1).padStart(2, "0");
+  const number = String(index + 1).padStart(
+    2,
+    "0"
+  );
 
   return (
     <button
       type="button"
       className="category-card"
       onClick={() => onExplore(category.id)}
+      aria-label={`Explore ${category.name}`}
       style={
         {
           "--category-color":
-            category.color || "#c8f36a",
+            category.color || "#FF5500",
           "--card-index": index,
         } as CSSProperties
       }
@@ -76,11 +79,16 @@ function CategoryCard({
       </div>
 
       {/* Bottom */}
-<div className="category-card-bottom">
-  <span className="category-explore">
-    EXPLORE <span aria-hidden="true">→</span>
-  </span>
-</div>
+
+      <div className="category-card-bottom">
+        <span className="category-explore">
+          EXPLORE{" "}
+
+          <span aria-hidden="true">
+            →
+          </span>
+        </span>
+      </div>
     </button>
   );
 }

@@ -1,0 +1,1257 @@
+
+/* =========================================
+   CURIO CLUB — THE CURIOSITY LAB
+   WARM EDITORIAL ARCHIVE
+   ========================================= */
+
+.curio-club {
+  --club-bg: #0d1117;
+  --club-card: #121821;
+  --club-paper: #f7f4eb;
+  --club-orange: #ff5500;
+  --club-yellow: #ffd166;
+  --club-muted: #969da8;
+  --club-border: #2a3039;
+  --club-ink: #26231f;
+  --club-paper-line: #d5cfc1;
+
+  --club-parchment: #ede2d0;
+  --club-parchment-hover: #f2e8d8;
+  --club-parchment-border: #d8cbb8;
+  --club-parchment-muted: #756b60;
+
+  --club-serif: Georgia, "Times New Roman", serif;
+  --club-mono: monospace;
+
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 45px auto;
+  padding: 28px 32px;
+  overflow: hidden;
+
+  color: var(--club-paper);
+  background: var(--club-bg);
+  border: 1px solid var(--club-border);
+}
+
+.curio-club *,
+.curio-club *::before,
+.curio-club *::after {
+  box-sizing: border-box;
+}
+
+.curio-club button,
+.rabbit-overlay button {
+  font: inherit;
+}
+
+/* =========================================
+   SECTION HEADER
+   ========================================= */
+
+.club-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--club-border);
+}
+
+.club-kicker {
+  margin: 0 0 8px;
+  color: var(--club-yellow);
+  font-family: var(--club-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.club-header h2 {
+  margin: 0;
+  color: var(--club-paper);
+  font-family: var(--club-serif);
+  font-size: clamp(34px, 4.5vw, 54px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.club-header h2 span {
+  color: var(--club-orange);
+}
+
+.club-description {
+  max-width: 46ch;
+  margin: 9px 0 0;
+  color: var(--club-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.club-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+  min-width: 125px;
+  padding: 10px 14px;
+  background: var(--club-card);
+  border: 1px solid var(--club-border);
+}
+
+.club-counter > span {
+  color: var(--club-muted);
+  font-family: var(--club-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.club-counter strong {
+  margin-top: 4px;
+  color: var(--club-yellow);
+  font-family: var(--club-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.club-counter small {
+  color: var(--club-muted);
+  font-size: 14px;
+}
+
+/* =========================================
+   RABBIT HOLE CARDS — PARCHMENT
+   ========================================= */
+
+.rabbit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.rabbit-card {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 225px;
+  padding: 14px;
+
+  text-align: left;
+
+  color: var(--club-ink);
+  background: var(--club-parchment);
+
+  border: 1px solid var(--club-parchment-border);
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.rabbit-card:hover {
+  transform: translateY(-3px);
+  color: var(--club-ink);
+  background: var(--club-parchment-hover);
+  border-color: var(--club-orange);
+  box-shadow: 4px 4px 0 rgba(255, 85, 0, 0.08);
+}
+
+.rabbit-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.rabbit-index {
+  color: var(--club-parchment-muted);
+  font-family: var(--club-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.rabbit-arrow {
+  color: var(--club-orange);
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 220ms ease;
+}
+
+.rabbit-card:hover .rabbit-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   ARCHIVAL SYMBOL AREA
+   ========================================= */
+
+.rabbit-symbol {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  height: 62px;
+  margin: 8px 0;
+  overflow: hidden;
+
+  color: var(--club-orange);
+
+  font-family: var(--club-serif);
+  font-size: 46px;
+  line-height: 1;
+
+  border-top: 1px solid var(--club-parchment-border);
+  border-bottom: 1px solid var(--club-parchment-border);
+
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 23px,
+      rgba(38, 35, 31, 0.035) 24px
+    );
+
+  transition: color 220ms ease;
+}
+
+.rabbit-card:hover .rabbit-symbol {
+  color: #c94708;
+}
+
+.rabbit-category {
+  margin-bottom: 5px;
+  color: #b94713;
+  font-family: var(--club-mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.rabbit-card h3 {
+  margin: 0 0 7px;
+  color: var(--club-ink);
+  font-family: var(--club-serif);
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.rabbit-card > p {
+  margin: 0 0 12px;
+  color: var(--club-parchment-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.rabbit-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: auto;
+  padding-top: 9px;
+
+  border-top: 1px solid var(--club-parchment-border);
+
+  color: var(--club-parchment-muted);
+  font-family: var(--club-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.rabbit-card-bottom span:last-child {
+  color: #b94713;
+  font-weight: 700;
+}
+
+/* =========================================
+   SECRET DROP
+   ========================================= */
+
+.secret-drop {
+  appearance: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  gap: 15px;
+
+  margin-top: 11px;
+  padding: 15px 19px;
+
+  text-align: left;
+
+  color: var(--club-paper);
+  background: #171a1e;
+
+  border: 1px dashed #786342;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    border-color 220ms ease,
+    background 220ms ease,
+    transform 220ms ease;
+}
+
+.secret-drop:hover {
+  transform: translateY(-2px);
+  border-color: var(--club-yellow);
+  background: #211e19;
+}
+
+.secret-label {
+  display: inline-block;
+  padding: 4px 7px;
+
+  color: #21180a;
+  background: var(--club-yellow);
+
+  font-family: var(--club-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.secret-drop h3 {
+  margin: 6px 0 3px;
+  color: var(--club-paper);
+  font-family: var(--club-serif);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.secret-drop p {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--club-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.secret-arrow {
+  flex-shrink: 0;
+  color: var(--club-yellow);
+  font-size: 25px;
+  line-height: 1;
+  transition: transform 220ms ease;
+}
+
+.secret-drop:hover .secret-arrow {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   RABBIT HOLE READER
+   ========================================= */
+
+.rabbit-overlay {
+  --club-bg: #0d1117;
+  --club-paper: #f7f4eb;
+  --club-orange: #ff5500;
+  --club-yellow: #ffd166;
+  --club-muted: #70695e;
+  --club-ink: #26231f;
+  --club-paper-line: #d5cfc1;
+  --club-serif: Georgia, "Times New Roman", serif;
+  --club-mono: monospace;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: grid;
+  place-items: center;
+
+  padding: 24px;
+  overflow: hidden;
+
+  background: rgba(13, 17, 23, 0.92);
+  backdrop-filter: blur(14px);
+
+  overscroll-behavior: contain;
+}
+
+.rabbit-modal {
+  position: relative;
+  box-sizing: border-box;
+
+  width: min(100%, 760px);
+  max-height: calc(100dvh - 48px);
+
+  padding: 24px 30px 22px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  color: var(--club-ink);
+  background: var(--club-paper);
+
+  border: 1px solid #fffaf0;
+  border-radius: 2px;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.5),
+    7px 7px 0 #252b32,
+    9px 9px 0 #3b4149;
+
+  scrollbar-width: thin;
+  scrollbar-color: #bcb3a2 transparent;
+
+  animation: rabbit-enter 0.35s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+@keyframes rabbit-enter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotate(-1deg) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
+/* =========================================
+   READER HEADER
+   ========================================= */
+
+.rabbit-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-bottom: 10px;
+
+  color: var(--club-muted);
+  border-bottom: 1px solid var(--club-paper-line);
+
+  font-family: var(--club-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rabbit-close {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  color: var(--club-ink);
+  background: transparent;
+  border: 1px solid var(--club-paper-line);
+
+  cursor: pointer;
+
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.rabbit-close:hover {
+  color: white;
+  background: var(--club-orange);
+  border-color: var(--club-orange);
+}
+
+/* =========================================
+   PROGRESS
+   ========================================= */
+
+.rabbit-progress {
+  display: flex;
+  gap: 5px;
+  margin: 12px 0 18px;
+}
+
+.rabbit-progress-item {
+  flex: 1;
+  height: 3px;
+  background: #ded8ca;
+}
+
+.rabbit-progress-item.active {
+  background: var(--club-orange);
+}
+
+.rabbit-step-number {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--club-orange);
+
+  font-family: var(--club-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.rabbit-step h2 {
+  margin: 0 0 8px;
+  color: #786342;
+
+  font-family: var(--club-serif);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+
+  overflow-wrap: anywhere;
+}
+
+.rabbit-hook {
+  margin: 0 0 14px;
+  color: var(--club-muted);
+
+  font-family: var(--club-serif);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+/* =========================================
+   EXPLANATION & FINDING
+   ========================================= */
+
+.rabbit-explanation {
+  padding: 12px 0;
+  border-top: 1px solid var(--club-paper-line);
+}
+
+.rabbit-explanation > span,
+.rabbit-finding > span {
+  display: block;
+  color: #a4471d;
+
+  font-family: var(--club-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.rabbit-explanation p,
+.rabbit-finding p {
+  margin: 6px 0 0;
+  color: var(--club-ink);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.rabbit-finding {
+  padding: 12px 15px;
+  background: #eee8d9;
+
+  border: 1px solid var(--club-paper-line);
+  border-left: 3px solid var(--club-orange);
+}
+
+.rabbit-finding p {
+  font-family: var(--club-serif);
+  font-size: 16px;
+}
+
+/* =========================================
+   SOURCE & NEXT QUESTION
+   ========================================= */
+
+.rabbit-source {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 12px;
+
+  color: #a4471d;
+
+  font-family: var(--club-mono);
+  font-size: 10px;
+  line-height: 1.5;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.rabbit-source:hover {
+  color: var(--club-ink);
+}
+
+.rabbit-next-question {
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+
+  color: var(--club-ink);
+  border-top: 1px dashed #bdb29d;
+
+  font-family: var(--club-serif);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* =========================================
+   READER CONTROLS
+   ========================================= */
+
+.rabbit-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 15px;
+  padding-top: 12px;
+
+  border-top: 1px solid var(--club-paper-line);
+}
+
+.rabbit-controls > span {
+  color: var(--club-muted);
+  font-family: var(--club-mono);
+  font-size: 10px;
+}
+
+.rabbit-back,
+.rabbit-next {
+  min-height: 42px;
+  padding: 9px 15px;
+
+  border-radius: 0;
+
+  font-family: var(--club-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+
+  cursor: pointer;
+
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.rabbit-back {
+  color: var(--club-ink);
+  background: transparent;
+  border: 1px solid var(--club-paper-line);
+}
+
+.rabbit-back:not(:disabled):hover {
+  border-color: var(--club-orange);
+  color: var(--club-orange);
+}
+
+.rabbit-back:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.rabbit-next {
+  color: white;
+  background: var(--club-orange);
+  border: 1px solid var(--club-orange);
+}
+
+.rabbit-next:hover {
+  background: var(--club-ink);
+  border-color: var(--club-ink);
+}
+
+/* =========================================
+   FOCUS
+   ========================================= */
+
+.rabbit-card:focus-visible,
+.secret-drop:focus-visible {
+  outline: 2px solid var(--club-yellow);
+  outline-offset: 3px;
+}
+
+.rabbit-modal button:focus-visible,
+.rabbit-modal a:focus-visible {
+  outline: 2px solid var(--club-orange);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 850px) {
+  .curio-club {
+    margin: 35px 0;
+    padding: 24px;
+  }
+
+  .club-header {
+    gap: 14px;
+  }
+
+  .club-header h2 {
+    font-size: clamp(34px, 5vw, 48px);
+  }
+
+  .rabbit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .rabbit-card {
+    min-height: 225px;
+  }
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 560px) {
+  .curio-club {
+    width: 100%;
+    margin: 28px 0;
+    padding: 17px;
+  }
+
+  .club-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 16px;
+  }
+
+  .club-kicker {
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+
+  .club-header h2 {
+    font-size: clamp(34px, 9vw, 44px);
+  }
+
+  .club-description {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .club-counter {
+    min-width: 120px;
+    padding: 9px 12px;
+  }
+
+  .club-counter strong {
+    font-size: 27px;
+  }
+
+  .club-counter > span {
+    font-size: 9px;
+  }
+
+  .club-counter small {
+    font-size: 12px;
+  }
+
+  .rabbit-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .rabbit-card {
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .rabbit-card-top {
+    gap: 6px;
+  }
+
+  .rabbit-symbol {
+    height: 55px;
+    margin: 7px 0;
+    font-size: 40px;
+  }
+
+  .rabbit-category {
+    margin-bottom: 5px;
+    font-size: 9px;
+  }
+
+  .rabbit-card h3 {
+    margin-bottom: 6px;
+    font-size: 22px;
+  }
+
+  .rabbit-card > p {
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .rabbit-card-bottom {
+    padding-top: 8px;
+    font-size: 9px;
+  }
+
+  .secret-drop {
+    gap: 10px;
+    margin-top: 10px;
+    padding: 13px 14px;
+  }
+
+  .secret-label {
+    font-size: 8px;
+  }
+
+  .secret-drop h3 {
+    margin: 6px 0 3px;
+    font-size: 20px;
+  }
+
+  .secret-drop p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .secret-arrow {
+    font-size: 22px;
+  }
+
+  /* Reader modal */
+
+  .rabbit-overlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .rabbit-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 20px);
+    padding: 15px 16px;
+    box-shadow: 4px 4px 0 #252b32;
+  }
+
+  .rabbit-modal-top {
+    gap: 10px;
+    padding-bottom: 7px;
+    font-size: 9px;
+  }
+
+  .rabbit-close {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+  }
+
+  .rabbit-progress {
+    margin: 9px 0 12px;
+  }
+
+  .rabbit-step-number {
+    margin-bottom: 6px;
+    font-size: 9px;
+  }
+
+  .rabbit-step h2 {
+    font-size: clamp(25px, 7vw, 30px);
+    line-height: 1.1;
+  }
+
+  .rabbit-hook {
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+
+  .rabbit-explanation {
+    padding: 9px 0;
+  }
+
+  .rabbit-explanation > span,
+  .rabbit-finding > span {
+    font-size: 9px;
+  }
+
+  .rabbit-explanation p,
+  .rabbit-finding p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .rabbit-finding {
+    padding: 9px 11px;
+  }
+
+  .rabbit-source {
+    margin-top: 9px;
+    font-size: 9px;
+  }
+
+  .rabbit-next-question {
+    margin-top: 9px;
+    padding-top: 8px;
+    font-size: 15px;
+  }
+
+  .rabbit-controls {
+    gap: 7px;
+    margin-top: 10px;
+    padding-top: 9px;
+  }
+
+  .rabbit-controls > span {
+    font-size: 9px;
+  }
+
+  .rabbit-back,
+  .rabbit-next {
+    min-height: 38px;
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 380px) {
+  .curio-club {
+    padding: 13px;
+  }
+
+  .club-header h2 {
+    font-size: 33px;
+  }
+
+  .rabbit-card {
+    padding: 12px;
+  }
+
+  .rabbit-card h3 {
+    font-size: 20px;
+  }
+
+  .secret-drop {
+    padding: 12px;
+  }
+
+  .rabbit-modal {
+    padding: 13px;
+  }
+
+  .rabbit-controls {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP SCREENS
+   ========================================= */
+
+@media (min-width: 561px) and (max-height: 760px) {
+  .rabbit-modal {
+    padding: 18px 26px;
+  }
+
+  .rabbit-progress {
+    margin: 9px 0 13px;
+  }
+
+  .rabbit-step h2 {
+    font-size: clamp(25px, 3vw, 36px);
+  }
+
+  .rabbit-hook {
+    margin-bottom: 10px;
+  }
+
+  .rabbit-explanation {
+    padding: 9px 0;
+  }
+
+  .rabbit-finding {
+    padding: 9px 13px;
+  }
+
+  .rabbit-controls {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .curio-club *,
+  .curio-club *::before,
+  .curio-club *::after,
+  .rabbit-overlay *,
+  .rabbit-overlay *::before,
+  .rabbit-overlay *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* =====================================================
+   CURIO CLUB — MOBILE PREMIUM OVERRIDE
+===================================================== */
+
+@media (max-width: 560px) {
+
+  .curio-club {
+    width: calc(100% - 20px);
+    max-width: none;
+    margin: 18px auto 28px;
+    padding: 17px 14px;
+    overflow: visible;
+  }
+
+  /* HEADER */
+
+  .club-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .club-header h2 {
+    font-size: clamp(35px, 10vw, 46px);
+    line-height: 0.98;
+  }
+
+  .club-description {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .club-counter {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+  }
+
+  .club-counter strong {
+    margin: 0;
+    font-size: 25px;
+  }
+
+  .club-counter small {
+    font-size: 12px;
+  }
+
+  /* RABBIT HOLE GRID */
+
+  .rabbit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 14px;
+  }
+
+  .rabbit-card {
+    min-height: 195px;
+    padding: 11px;
+  }
+
+  .rabbit-symbol {
+    height: 48px;
+    margin: 7px 0;
+    font-size: 35px;
+  }
+
+  .rabbit-category {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+  }
+
+  .rabbit-card h3 {
+    font-size: clamp(17px, 4.7vw, 21px);
+    line-height: 1.12;
+  }
+
+  .rabbit-card > p {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .rabbit-card-bottom {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    font-size: 8px;
+  }
+
+  /* SECRET DROP */
+
+  .secret-drop {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .secret-drop h3 {
+    font-size: 19px;
+  }
+
+  .secret-drop p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .secret-arrow {
+    font-size: 21px;
+  }
+
+  /* READER OVERLAY */
+
+  .rabbit-overlay {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rabbit-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 20px);
+    padding: 15px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rabbit-modal-top {
+    font-size: 9px;
+    letter-spacing: 0.07em;
+  }
+
+  .rabbit-step h2 {
+    font-size: clamp(26px, 7.5vw, 34px);
+    line-height: 1.08;
+  }
+
+  .rabbit-hook {
+    font-size: 15px;
+  }
+
+  .rabbit-explanation p,
+  .rabbit-finding p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .rabbit-finding {
+    padding: 11px;
+  }
+
+  .rabbit-next-question {
+    font-size: 15px;
+  }
+
+  .rabbit-controls {
+    position: sticky;
+    bottom: -15px;
+    padding: 10px 0 8px;
+    background: var(--club-paper);
+  }
+
+  .rabbit-back,
+  .rabbit-next {
+    min-height: 40px;
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+}
+
+/* NARROW PHONES */
+
+@media (max-width: 380px) {
+
+  .curio-club {
+    padding: 13px 11px;
+  }
+
+  .rabbit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rabbit-card {
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .rabbit-symbol {
+    height: 54px;
+    font-size: 39px;
+  }
+
+  .rabbit-card h3 {
+    font-size: 21px;
+  }
+
+  .rabbit-card > p {
+    font-size: 12px;
+  }
+
+  .rabbit-controls {
+    flex-wrap: wrap;
+  }
+
+  .rabbit-controls > span {
+    order: -1;
+    width: 100%;
+  }
+}
+
+/* TOUCH INTERACTIONS */
+
+@media (hover: none) {
+
+  .rabbit-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .secret-drop:hover {
+    transform: none;
+  }
+}

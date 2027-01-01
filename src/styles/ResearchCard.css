@@ -1,0 +1,3070 @@
+/* =========================================
+   CURIO — EDITORIAL RESEARCH ARCHIVE
+   CLEAN COMPLETE REPLACEMENT
+   ========================================= */
+
+.research-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: grid;
+  place-items: center;
+
+  padding: 36px;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #202630 0%,
+      #0d1117 75%
+    );
+
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* =========================================
+   RESEARCH STACK
+   ========================================= */
+
+.research-stack {
+  --paper: #f7f4eb;
+  --ink: #211f1b;
+  --muted: #746d60;
+  --line: #ded7c9;
+  --orange: #ff5500;
+  --yellow: #ffd166;
+
+  position: relative;
+  isolation: isolate;
+
+  width: min(100%, 820px);
+  height: min(100%, 510px);
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* =========================================
+   DIAGONAL BACK PAPERS
+   ========================================= */
+
+.stack-layer {
+  position: absolute;
+  inset: 0;
+
+  box-sizing: border-box;
+
+  pointer-events: none;
+  transform-origin: center;
+
+  border-radius: 2px;
+
+  transition:
+    transform 500ms
+    cubic-bezier(.22, 1, .36, 1);
+}
+
+.stack-layer-1 {
+  z-index: 3;
+
+  background: #e9e3d6;
+  border: 1px solid #f7f4eb;
+
+  transform:
+    translate(6px, 8px)
+    rotate(4deg);
+}
+
+.stack-layer-2 {
+  z-index: 2;
+
+  background: #a9a398;
+  border: 1px solid #c5beb1;
+
+  transform:
+    translate(-10px, 10px)
+    rotate(-6deg);
+}
+
+.stack-layer-3 {
+  z-index: 1;
+
+  background: #ff5500;
+  border: 1px solid #ff7a38;
+
+  transform:
+    translate(13px, 12px)
+    rotate(8deg);
+}
+
+/* =========================================
+   ACTIVE PAPER
+   ========================================= */
+
+.research-paper,
+.museum-paper-stage .research-paper {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 22px 27px 16px;
+
+  overflow: hidden;
+
+  background: #f7f4eb;
+  color: var(--ink);
+
+  border: 1px solid #fffaf0;
+  border-radius: 2px;
+
+  box-shadow:
+    0 2px 3px #00000020,
+    0 20px 55px #00000050;
+
+  transform: rotate(0deg);
+
+  animation:
+    curio-paper-enter 420ms
+    cubic-bezier(.22, 1, .36, 1)
+    both;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.research-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex: 0 0 auto;
+
+  padding-bottom: 9px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.research-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--orange);
+
+  font-family:
+    "IBM Plex Mono",
+    monospace;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.research-close {
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  padding: 0;
+
+  background: transparent;
+  color: var(--ink);
+
+  border: 1px solid var(--line);
+
+  cursor: pointer;
+
+  transition: 200ms ease;
+}
+
+.research-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* =========================================
+   METADATA
+   ========================================= */
+
+.research-metadata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 5px 12px;
+
+  flex: 0 0 auto;
+
+  margin: 10px 0 12px;
+
+  color: var(--muted);
+
+  font-family:
+    "IBM Plex Mono",
+    monospace;
+
+  font-size: 9px;
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.research-classified-label {
+  align-self: flex-start;
+
+  margin-bottom: 8px;
+  padding: 4px 7px;
+
+  color: var(--orange);
+
+  border: 1px solid var(--orange);
+
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+/* =========================================
+   MAIN EDITORIAL GRID
+   ========================================= */
+
+.research-content {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 0.95fr);
+
+  grid-template-areas:
+    "index index"
+    "title title"
+    "intro intro"
+    "visual explanation"
+    "visual example"
+    "takeaway takeaway"
+    "investigation notes";
+
+  gap: 8px 16px;
+
+  min-width: 0;
+  min-height: 0;
+
+  width: 100%;
+}
+
+/* =========================================
+   TOPIC TITLE
+   ========================================= */
+
+.research-index {
+  grid-area: index;
+
+  color: var(--orange);
+
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.research-content h2 {
+  grid-area: title;
+
+  margin: 0;
+
+  color: var(--ink);
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 600;
+
+  line-height: 1;
+  letter-spacing: -0.045em;
+
+  overflow-wrap: anywhere;
+}
+
+.research-intro {
+  grid-area: intro;
+
+  margin: 0 0 4px;
+
+  color: var(--muted);
+
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* =========================================
+   TOPIC DIAGRAM
+   ========================================= */
+
+.research-visual {
+  grid-area: visual;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 145px;
+
+  margin: 0;
+  padding: 8px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      #26231f08 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #26231f08 1px,
+      transparent 1px
+    ),
+    #eee9dc;
+
+  background-size: 15px 15px;
+
+  border: 1px solid var(--line);
+}
+
+.research-visual svg,
+.research-visual .topic-diagram {
+  display: block;
+
+  width: 100%;
+  height: 130px;
+
+  max-height: 130px;
+
+  object-fit: contain;
+
+  flex: 0 1 auto;
+
+  transition:
+    transform 350ms ease;
+}
+
+.research-visual > span,
+.research-visual figcaption {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--muted);
+
+  font-family: monospace;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+@media (hover: hover) {
+  .research-visual:hover
+    .topic-diagram {
+    transform: scale(1.04);
+  }
+}
+
+/* =========================================
+   EXPLANATION + EXAMPLE
+   ========================================= */
+
+.research-explanation,
+.research-example {
+  min-width: 0;
+
+  padding: 9px 11px;
+
+  background: #faf7ef;
+
+  border-left: 2px solid #d9d2c4;
+}
+
+.research-explanation {
+  grid-area: explanation;
+}
+
+.research-example {
+  grid-area: example;
+}
+
+.research-explanation > span,
+.research-example > span {
+  display: block;
+
+  color: var(--orange);
+
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.research-explanation h3,
+.research-example h3 {
+  margin: 4px 0;
+
+  color: var(--ink);
+
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.research-explanation p,
+.research-example p {
+  margin: 0;
+
+  color: #514b42;
+
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* =========================================
+   TAKEAWAY
+   ========================================= */
+
+.research-takeaway {
+  grid-area: takeaway;
+
+  min-width: 0;
+
+  padding: 8px 12px;
+
+  background: #ffd166;
+
+  border: 1px solid #efc35d;
+}
+
+.research-takeaway > span {
+  display: block;
+
+  color: #75501b;
+
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.research-takeaway p {
+  margin: 4px 0 0;
+
+  color: #352711;
+
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* =========================================
+   INVESTIGATION
+   ========================================= */
+
+.research-section {
+  grid-area: investigation;
+
+  min-width: 0;
+
+  padding: 8px 10px;
+
+  background: #eee9dc;
+
+  border: 1px solid var(--line);
+}
+
+.research-section > span {
+  display: block;
+
+  color: var(--orange);
+
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.research-section h3 {
+  margin: 4px 0;
+
+  color: var(--ink);
+
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+.research-section p {
+  margin: 0 0 5px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.research-external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  max-width: 100%;
+
+  color: #b83d00;
+
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+}
+
+.research-external-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   PERSONAL NOTES
+   ========================================= */
+
+.research-notes {
+  grid-area: notes;
+
+  min-width: 0;
+
+  padding: 8px 10px;
+
+  background: #faf7ef;
+
+  border: 1px solid var(--line);
+}
+
+.research-notes > span {
+  display: block;
+
+  color: var(--orange);
+
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.research-notes h3 {
+  margin: 4px 0;
+
+  color: var(--ink);
+
+  font-family: Georgia, serif;
+  font-size: 14px;
+}
+
+.research-notes textarea {
+  display: block;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 35px;
+  min-height: 35px;
+
+  margin-top: 4px;
+  padding: 5px;
+
+  resize: none;
+
+  background: transparent;
+  color: var(--ink);
+
+  border: 1px solid var(--line);
+  border-radius: 0;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.research-notes textarea:focus {
+  border-color: var(--orange);
+}
+
+.research-notes small {
+  display: none;
+}
+
+/* =========================================
+   ACTION BAR
+   ========================================= */
+
+.research-footer {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr);
+
+  gap: 8px;
+
+  flex: 0 0 auto;
+
+  margin-top: 10px;
+  padding-top: 9px;
+
+  border-top: 1px solid var(--line);
+}
+
+.research-save,
+.research-pull {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 38px;
+
+  padding: 0 12px;
+
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+
+  cursor: pointer;
+
+  transition: 200ms ease;
+}
+
+.research-save {
+  background: transparent;
+  color: var(--ink);
+
+  border: 1px solid var(--line);
+}
+
+.research-save:hover,
+.research-save[aria-pressed="true"] {
+  background: #fff0d6;
+  color: #b83d00;
+  border-color: var(--orange);
+}
+
+.research-pull {
+  justify-content: space-between;
+
+  background: var(--orange);
+  color: white;
+
+  border: 1px solid var(--orange);
+}
+
+.research-pull:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.research-pull svg {
+  flex-shrink: 0;
+
+  transition: transform 250ms ease;
+}
+
+.research-pull:hover svg {
+  transform: translateX(4px);
+}
+
+.research-pull:disabled {
+  cursor: wait;
+}
+
+.research-endnote {
+  display: none;
+}
+
+/* =========================================
+   PAPER ANIMATION
+   ========================================= */
+
+@keyframes curio-paper-enter {
+  from {
+    opacity: 0;
+    transform:
+      translate(-12px, 14px)
+      rotate(0deg);
+  }
+
+  to {
+    opacity: 1;
+    transform:
+      translate(0, 0)
+      rotate(0deg);
+  }
+}
+
+.research-paper.research-paper-pulling {
+  pointer-events: none;
+
+  animation:
+    curio-paper-pull 340ms
+    cubic-bezier(.55, 0, .8, .45)
+    forwards;
+}
+
+@keyframes curio-paper-pull {
+  from {
+    opacity: 1;
+    transform:
+      translate(0, 0)
+      rotate(0deg);
+  }
+
+  to {
+    opacity: 0;
+    transform:
+      translate(105px, -45px)
+      rotate(12deg)
+      scale(0.96);
+  }
+}
+
+.research-stack:has(
+  .research-paper-pulling
+) .stack-layer-1 {
+  transform:
+    translate(4px, 5px)
+    rotate(2deg);
+}
+
+.research-stack:has(
+  .research-paper-pulling
+) .stack-layer-2 {
+  transform:
+    translate(-7px, 7px)
+    rotate(-4deg);
+}
+
+.research-stack:has(
+  .research-paper-pulling
+) .stack-layer-3 {
+  transform:
+    translate(9px, 9px)
+    rotate(6deg);
+}
+
+/* =========================================
+   EMBEDDED DASHBOARD
+   ========================================= */
+
+@media (min-width: 1001px) {
+  .museum-paper-column {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+  }
+
+  .museum-paper-stage {
+    display: grid;
+    place-items: center;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 20px 24px;
+
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  .museum-paper-stage .research-overlay {
+    position: static;
+
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 0;
+
+    overflow: visible;
+
+    background: transparent;
+  }
+
+  .museum-paper-stage .research-stack {
+    width: min(100%, 820px);
+    height: min(100%, 510px);
+  }
+}
+
+/* =========================================
+   SHORT LAPTOP
+   ========================================= */
+
+@media (min-width: 901px)
+  and (max-height: 850px) {
+
+  .research-paper,
+  .museum-paper-stage .research-paper {
+    padding: 16px 22px 12px;
+  }
+
+  .research-content {
+    gap: 6px 14px;
+  }
+
+  .research-content h2 {
+    font-size: clamp(27px, 3vw, 36px);
+  }
+
+  .research-metadata {
+    margin: 7px 0 9px;
+  }
+
+  .research-visual {
+    min-height: 120px;
+  }
+
+  .research-visual svg,
+  .research-visual .topic-diagram {
+    height: 105px;
+    max-height: 105px;
+  }
+
+  .research-explanation,
+  .research-example {
+    padding: 7px 9px;
+  }
+
+  .research-takeaway {
+    padding: 6px 10px;
+  }
+
+  .research-footer {
+    margin-top: 8px;
+    padding-top: 7px;
+  }
+
+  .research-save,
+  .research-pull {
+    height: 34px;
+  }
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+  .research-overlay {
+    padding: 28px;
+  }
+
+  .research-stack {
+    width: min(100%, 720px);
+    height: min(100%, 520px);
+  }
+
+  .research-paper {
+    padding: 20px;
+  }
+
+  .research-content {
+    column-gap: 12px;
+  }
+
+  .stack-layer-1 {
+    transform:
+      translate(5px, 6px)
+      rotate(3deg);
+  }
+
+  .stack-layer-2 {
+    transform:
+      translate(-8px, 8px)
+      rotate(-5deg);
+  }
+
+  .stack-layer-3 {
+    transform:
+      translate(10px, 10px)
+      rotate(6deg);
+  }
+}
+
+/* =========================================
+   MOBILE
+   Front paper remains straight.
+   ========================================= */
+
+@media (max-width: 600px) {
+  .research-overlay {
+    padding: 18px 15px;
+  }
+
+  .research-stack {
+    width: 100%;
+    height: calc(100dvh - 36px);
+  }
+
+  .research-paper,
+  .museum-paper-stage .research-paper {
+    padding: 16px 14px 12px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: none;
+  }
+
+  .research-paper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .research-content {
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+      "index"
+      "title"
+      "intro"
+      "visual"
+      "explanation"
+      "example"
+      "takeaway"
+      "investigation"
+      "notes";
+
+    gap: 9px;
+  }
+
+  .research-content h2 {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .research-intro {
+    font-size: 14px;
+  }
+
+  .research-visual {
+    min-height: 160px;
+  }
+
+  .research-visual svg,
+  .research-visual .topic-diagram {
+    height: 145px;
+    max-height: 145px;
+  }
+
+  .research-explanation,
+  .research-example {
+    padding: 10px;
+  }
+
+  .research-explanation h3,
+  .research-example h3 {
+    font-size: 16px;
+  }
+
+  .research-explanation p,
+  .research-example p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .research-takeaway {
+    padding: 10px;
+  }
+
+  .research-section,
+  .research-notes {
+    padding: 10px;
+  }
+
+  .research-notes textarea {
+    height: 45px;
+  }
+
+  .research-footer {
+    gap: 7px;
+  }
+
+  .research-save,
+  .research-pull {
+    height: 42px;
+    font-size: 9px;
+  }
+
+  .stack-layer-1 {
+    transform:
+      translate(4px, 4px)
+      rotate(2deg);
+  }
+
+  .stack-layer-2 {
+    transform:
+      translate(-5px, 6px)
+      rotate(-3deg);
+  }
+
+  .stack-layer-3 {
+    transform:
+      translate(7px, 8px)
+      rotate(4deg);
+  }
+
+  .research-paper.research-paper-pulling {
+    animation-name: curio-paper-pull-mobile;
+  }
+}
+
+@keyframes curio-paper-pull-mobile {
+  from {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+
+  to {
+    opacity: 0;
+    transform:
+      translate(35px, -20px)
+      rotate(5deg)
+      scale(0.97);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+.research-paper button:focus-visible,
+.research-paper a:focus-visible,
+.research-paper textarea:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-paper,
+  .research-paper.research-paper-pulling {
+    animation: none !important;
+  }
+
+  .research-stack *,
+  .research-stack *::before,
+  .research-stack *::after {
+    transition: none !important;
+  }
+}
+.research-stack {
+  width: min(100%, 820px);
+  height: min(100%, 510px);
+}
+/* =========================================
+   CURIO — DESKTOP CARD DIMENSION FIX
+   ========================================= */
+
+@media (min-width: 1001px) {
+
+  .museum-paper-column {
+    min-height: 0 !important;
+    min-width: 0 !important;
+  }
+
+  .museum-paper-stage {
+    position: relative !important;
+
+    display: grid !important;
+    place-items: center !important;
+
+    min-height: 0 !important;
+    min-width: 0 !important;
+
+    overflow: visible !important;
+  }
+
+  .museum-paper-stage .research-overlay {
+    position: static !important;
+
+    display: grid !important;
+    place-items: center !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-height: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  .museum-paper-stage .research-stack {
+    position: relative !important;
+
+    width: min(820px, 100%) !important;
+    height: min(510px, calc(100dvh - 260px)) !important;
+
+    min-height: 420px !important;
+    min-width: 0 !important;
+
+    max-height: none !important;
+
+    flex: none !important;
+    align-self: center !important;
+    justify-self: center !important;
+  }
+
+  .museum-paper-stage .research-paper {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    min-height: 0 !important;
+
+    box-sizing: border-box !important;
+
+    transform: rotate(0deg);
+  }
+
+  .museum-paper-stage .stack-layer {
+    position: absolute !important;
+
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+/* =========================================
+   EMBEDDED PAPER — FULL SIZE
+   ========================================= */
+
+.museum-paper-stage .research-overlay {
+  width: 100%;
+  height: 100%;
+}
+
+.museum-paper-stage .research-paper {
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+  max-height: none;
+
+  min-height: 0;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  transform: none;
+}
+
+/* =========================================
+   CURIO — FULL PAPER CONTENT LAYOUT
+   Straight front paper / diagonal stack
+   ========================================= */
+
+@media (min-width: 1001px) {
+
+  /* Actual stack wrapper from ResearchCard.tsx */
+
+  .museum-paper-stage .research-stack {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* FRONT PAPER */
+
+  .museum-paper-stage .research-paper {
+    position: relative;
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0, 1fr) !important;
+
+    grid-template-rows:
+      auto
+      auto
+      minmax(0, 1fr)
+      auto
+      auto !important;
+
+    grid-template-areas:
+      "header"
+      "metadata"
+      "content"
+      "footer"
+      "endnote" !important;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 18px 22px;
+
+    gap: 5px;
+
+    overflow: hidden;
+
+    zoom: 1;
+    transform: rotate(0deg);
+  }
+
+  /* HEADER */
+
+  .museum-paper-stage .research-header {
+    grid-area: header;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+  }
+
+  /* FILE ID AND CATEGORY */
+
+  .museum-paper-stage .research-metadata {
+    grid-area: metadata;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+  }
+
+  /* =========================================
+     MAIN CONTENT — USE ENTIRE PAPER WIDTH
+     ========================================= */
+
+  .museum-paper-stage .research-content {
+    grid-area: content;
+
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr) !important;
+
+    grid-template-rows:
+      auto
+      auto
+      auto
+      minmax(0, 1fr)
+      minmax(0, 1fr) !important;
+
+    grid-template-areas:
+      "index index index"
+      "title title title"
+      "intro intro intro"
+      "visual concept takeaway"
+      "visual example notes" !important;
+
+    column-gap: 20px !important;
+    row-gap: 8px !important;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    align-content: stretch !important;
+  }
+
+  /* 01 / DISCOVERY */
+
+  .museum-paper-stage .research-index {
+    grid-area: index;
+  }
+
+  .museum-paper-stage .research-content > h2 {
+    grid-area: title;
+
+    margin: 0 !important;
+
+    font-size: clamp(30px, 3.1vw, 54px);
+    line-height: 1;
+  }
+
+  .museum-paper-stage .research-intro {
+    grid-area: intro;
+
+    margin: 0 !important;
+  }
+
+  /* DIAGRAM — LEFT COLUMN */
+
+  .museum-paper-stage .research-visual {
+    grid-area: visual;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: stretch;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+  }
+
+  .museum-paper-stage .research-visual svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: calc(100% - 20px);
+
+    flex: 1 1 auto;
+
+    object-fit: contain;
+  }
+
+  .museum-paper-stage .research-visual > span {
+    flex: 0 0 auto;
+  }
+
+  /* CONCEPT — MIDDLE TOP */
+
+  .museum-paper-stage .research-explanation {
+    grid-area: concept;
+  }
+
+  /* EXAMPLE — MIDDLE BOTTOM */
+
+  .museum-paper-stage .research-example {
+    grid-area: example;
+  }
+
+  /* TAKEAWAY — RIGHT TOP */
+
+  .museum-paper-stage .research-takeaway {
+    grid-area: takeaway;
+  }
+
+  /* NOTES — RIGHT BOTTOM */
+
+  .museum-paper-stage .research-notes {
+    grid-area: notes;
+  }
+
+  /* SHARED ARTICLE STYLING */
+
+  .museum-paper-stage .research-explanation,
+  .museum-paper-stage .research-example,
+  .museum-paper-stage .research-takeaway,
+  .museum-paper-stage .research-notes {
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 10px 12px;
+
+    border-left: 1px solid #d8d0bf;
+
+    overflow: hidden;
+  }
+
+  .museum-paper-stage .research-content h3 {
+    margin: 6px 0 !important;
+
+    font-size: clamp(15px, 1.25vw, 21px);
+    line-height: 1.1;
+  }
+
+  .museum-paper-stage .research-content article p {
+    margin: 5px 0 !important;
+
+    font-size: clamp(11px, 0.85vw, 15px);
+    line-height: 1.4;
+  }
+
+  /* GO DEEPER — BELOW CONTENT */
+
+  .museum-paper-stage .research-section {
+    grid-column: 1 / -1;
+
+    min-width: 0;
+  }
+
+  /* FIELD NOTES */
+
+  .museum-paper-stage .research-notes {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    background: #ffd166;
+    color: #242424;
+  }
+
+  .museum-paper-stage .research-notes textarea {
+    display: block;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-height: 35px;
+    max-height: 90px;
+
+    padding: 7px;
+
+    resize: none;
+
+    font: inherit;
+    font-size: 12px;
+
+    background: #ffffff55;
+
+    border: 1px solid #24242440;
+  }
+
+  .museum-paper-stage .research-notes small {
+    flex-shrink: 0;
+
+    font-size: 8px;
+  }
+
+  /* ACTION BUTTONS — FULL WIDTH BOTTOM */
+
+  .museum-paper-stage .research-footer {
+    grid-area: footer;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.4fr);
+
+    gap: 10px;
+
+    width: 100%;
+  }
+
+  .museum-paper-stage .research-footer button {
+    min-width: 0;
+    min-height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+  }
+
+  /* ARCHIVE SIGNATURE */
+
+  .museum-paper-stage .research-endnote {
+    grid-area: endnote;
+
+    margin: 0;
+    padding-top: 3px;
+
+    text-align: center;
+
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   CURIO — FINAL CONTENT VISIBILITY FIX
+   ========================================= */
+
+@media (min-width: 1001px) {
+
+  .museum-paper-stage .research-content {
+    display: grid !important;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr) !important;
+
+    grid-template-rows:
+      auto
+      auto
+      auto
+      auto
+      auto
+      auto !important;
+
+    grid-template-areas:
+      "index index index"
+      "title title title"
+      "intro intro intro"
+      "visual concept takeaway"
+      "visual example notes"
+      "visual deeper deeper" !important;
+
+    gap: 6px 16px !important;
+
+    align-content: start !important;
+
+    height: auto !important;
+    min-height: 0;
+  }
+
+  .museum-paper-stage .research-content > h2 {
+    grid-area: title;
+
+    margin: 0 !important;
+
+    font-size: clamp(32px, 3vw, 50px) !important;
+    line-height: 1 !important;
+  }
+
+  .museum-paper-stage .research-intro {
+    grid-area: intro;
+  }
+
+  .museum-paper-stage .research-visual {
+    grid-area: visual;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: flex-start;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    overflow: visible !important;
+  }
+
+  .museum-paper-stage .research-visual svg {
+    width: 100%;
+
+    height: auto !important;
+    max-height: 150px !important;
+
+    flex: 0 0 auto !important;
+  }
+
+  .museum-paper-stage .research-explanation {
+    grid-area: concept;
+  }
+
+  .museum-paper-stage .research-example {
+    grid-area: example;
+  }
+
+  .museum-paper-stage .research-takeaway {
+    grid-area: takeaway;
+  }
+
+  .museum-paper-stage .research-notes {
+    grid-area: notes;
+  }
+
+  .museum-paper-stage .research-section {
+    grid-area: deeper;
+  }
+
+  /* NEVER CUT ARTICLE TEXT */
+
+  .museum-paper-stage .research-content article {
+    width: 100%;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    padding: 6px 9px !important;
+
+    overflow: visible !important;
+  }
+
+  .museum-paper-stage .research-content article > span {
+    font-size: 8px !important;
+  }
+
+  .museum-paper-stage .research-content article h3 {
+    margin: 4px 0 !important;
+
+    font-size: 17px !important;
+    line-height: 1.1 !important;
+  }
+
+  .museum-paper-stage .research-content article p {
+    display: block !important;
+
+    height: auto !important;
+    max-height: none !important;
+
+    margin: 4px 0 !important;
+
+    overflow: visible !important;
+
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* COMPACT GO DEEPER */
+
+  .museum-paper-stage .research-section {
+    padding: 5px 9px !important;
+
+    min-height: 0 !important;
+
+    display: block !important;
+  }
+
+  .museum-paper-stage .research-section h3 {
+    margin: 3px 0 !important;
+  }
+
+  .museum-paper-stage .research-external-link {
+    min-height: 20px !important;
+  }
+
+  /* COMPACT FIELD NOTES */
+
+  .museum-paper-stage .research-notes {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px !important;
+  }
+
+  .museum-paper-stage .research-notes textarea {
+    display: block;
+
+    width: 100%;
+
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+
+    padding: 5px !important;
+
+    resize: none;
+
+    font-size: 11px !important;
+
+    overflow: auto;
+  }
+
+  .museum-paper-stage .research-notes small {
+    font-size: 7px !important;
+  }
+
+  /* KEEP ACTIONS INSIDE PAPER */
+
+  .museum-paper-stage .research-footer {
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .museum-paper-stage .research-footer button {
+    min-height: 32px !important;
+  }
+}
+
+/* =========================================
+   CURIO — FIELD NOTES TEXT BOX
+   ========================================= */
+
+.museum-paper-stage .research-notes {
+  display: flex !important;
+  flex-direction: column !important;
+
+  width: 100% !important;
+  height: auto !important;
+  min-height: 115px !important;
+
+  padding: 10px !important;
+  gap: 5px !important;
+
+  overflow: visible !important;
+
+  background: #ffd166;
+  border: 1px solid #242424;
+
+  color: #242424;
+}
+
+.museum-paper-stage .research-notes h3 {
+  margin: 2px 0 !important;
+
+  font-family: Georgia, serif;
+  font-size: 17px !important;
+  line-height: 1.15 !important;
+
+  color: #242424;
+}
+
+.museum-paper-stage .research-notes textarea {
+  display: block !important;
+
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+
+  padding: 8px !important;
+
+  box-sizing: border-box !important;
+
+  border: 1px solid #b59a5c !important;
+  border-radius: 0 !important;
+
+  background: #fff8e6 !important;
+
+  color: #242424 !important;
+
+  font-family: Arial, sans-serif;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+
+  outline: none;
+
+  resize: none;
+
+  overflow-y: auto !important;
+}
+
+.museum-paper-stage .research-notes textarea::placeholder {
+  color: #81745b;
+  opacity: 1;
+}
+
+.museum-paper-stage .research-notes textarea:focus {
+  border-color: #ff5500 !important;
+
+  box-shadow: 0 0 0 1px #ff5500;
+}
+
+.museum-paper-stage .research-notes small {
+  display: block !important;
+
+  margin: 0 !important;
+
+  font-family: monospace;
+  font-size: 8px !important;
+
+  color: #665328;
+}
+
+/* =========================================
+   CURIO — EXPANDABLE FIELD NOTES
+   ========================================= */
+
+.research-notes textarea {
+  width: 100%;
+  min-height: 55px;
+  height: 55px;
+
+  box-sizing: border-box;
+
+  padding: 12px 14px;
+
+  resize: none;
+
+  outline: none;
+
+  border: 1px solid rgba(255, 85, 0, 0.25);
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  color: var(--museum-paper);
+
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+
+  overflow-y: hidden;
+
+  transition:
+    height 0.35s ease,
+    min-height 0.35s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Placeholder */
+
+.research-notes textarea::placeholder {
+  color: #a3a3a3;
+}
+
+/* Click = Expand */
+
+.research-notes textarea:focus {
+  height: 150px;
+  min-height: 150px;
+
+  background: rgba(255, 255, 255, 0.07);
+
+  border-color: #ff5500;
+
+  box-shadow:
+    0 0 0 2px rgba(255, 85, 0, 0.12);
+
+  overflow-y: auto;
+}
+
+/* Internal scrollbar when expanded */
+
+.research-notes textarea::-webkit-scrollbar {
+  width: 4px;
+}
+
+.research-notes textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.research-notes textarea::-webkit-scrollbar-thumb {
+  background: rgba(255, 85, 0, 0.5);
+  border-radius: 10px;
+}
+
+/* =========================================
+   CURIO — EXPANDABLE FIELD NOTES
+   Click to expand / Outside click to collapse
+   ========================================= */
+
+.research-notes textarea {
+  display: block;
+
+  width: 100%;
+  height: 65px;
+  min-height: 65px;
+
+  box-sizing: border-box;
+
+  padding: 12px 14px;
+
+  resize: none;
+  outline: none;
+
+  border: 1px solid rgba(255, 85, 0, 0.25);
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  color: var(--museum-paper, #f7f4eb);
+
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+
+  overflow-y: hidden;
+
+  transition:
+    height 0.35s ease,
+    min-height 0.35s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Placeholder */
+
+.research-notes textarea::placeholder {
+  color: #9299a3;
+}
+
+/* Click to expand */
+
+.research-notes textarea:focus {
+  height: 180px;
+  min-height: 180px;
+
+  border-color: #ff5500;
+
+  background: rgba(255, 255, 255, 0.07);
+
+  box-shadow:
+    0 0 0 2px rgba(255, 85, 0, 0.12);
+
+  overflow-y: auto;
+}
+
+/* Notes scrollbar */
+
+.research-notes textarea:focus {
+  scrollbar-width: thin;
+  scrollbar-color: #ff5500 transparent;
+}
+
+.research-notes textarea::-webkit-scrollbar {
+  width: 5px;
+}
+
+.research-notes textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.research-notes textarea::-webkit-scrollbar-thumb {
+  background: #ff5500;
+  border-radius: 10px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .research-notes textarea {
+    height: 60px;
+    min-height: 60px;
+  }
+
+  .research-notes textarea:focus {
+    height: 150px;
+    min-height: 150px;
+  }
+}
+
+/* =========================================
+   CURIO — PORTAL FULLSCREEN NOTES FIX
+   ========================================= */
+
+.notes-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100dvh;
+
+  box-sizing: border-box;
+  padding: 30px;
+
+  background: rgba(5, 8, 13, 0.88);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.notes-fullscreen-window {
+  display: flex;
+  flex-direction: column;
+
+  width: min(850px, 100%);
+  height: min(650px, 90dvh);
+  min-height: 0;
+
+  box-sizing: border-box;
+  padding: 28px;
+
+  border: 1px solid rgba(255, 85, 0, 0.4);
+  border-radius: 12px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 85, 0, 0.07),
+      transparent 40%
+    ),
+    #121821;
+
+  box-shadow:
+    0 25px 100px rgba(0, 0, 0, 0.65);
+
+  overflow: hidden;
+
+  animation: notes-window-enter 0.3s ease both;
+}
+
+/* LARGE FULLSCREEN TEXTAREA */
+
+.notes-fullscreen-window > textarea {
+  display: block;
+
+  flex: 1 1 0;
+
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+
+  box-sizing: border-box;
+
+  margin: 0;
+  padding: 22px;
+
+  resize: none;
+  outline: none;
+
+  border: 1px solid rgba(255, 85, 0, 0.3);
+  border-radius: 8px;
+
+  background: #0d1117;
+
+  color: #f7f4eb;
+
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #ff5500 transparent;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.notes-fullscreen-window
+  > textarea::placeholder {
+  color: #737b86;
+}
+
+.notes-fullscreen-window
+  > textarea:focus {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+
+  border-color: #ff5500;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 85, 0, 0.15);
+}
+
+/* NORMAL NOTES — CLICK EXPANSION */
+
+.research-notes > textarea {
+  width: 100%;
+  height: 75px;
+  min-height: 75px;
+  max-height: 75px;
+
+  box-sizing: border-box;
+  padding: 14px;
+
+  resize: none;
+
+  overflow-y: hidden;
+
+  transition:
+    height 0.35s ease,
+    min-height 0.35s ease,
+    max-height 0.35s ease,
+    border-color 0.3s ease;
+}
+
+.research-notes > textarea:focus {
+  height: 160px;
+  min-height: 160px;
+  max-height: 160px;
+
+  border-color: #ff5500;
+
+  overflow-y: auto;
+}
+
+/* FULLSCREEN BUTTON */
+
+.notes-expand-btn {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 85, 0, 0.3);
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: #ff5500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.notes-expand-btn:hover {
+  transform: scale(1.08);
+
+  border-color: #ff5500;
+  background: #ff5500;
+  color: #0d1117;
+}
+
+/* FULLSCREEN MOBILE */
+
+@media (max-width: 768px) {
+  .notes-fullscreen-overlay {
+    padding: 12px;
+  }
+
+  .notes-fullscreen-window {
+    width: 100%;
+    height: 94dvh;
+
+    padding: 18px;
+  }
+
+  .notes-fullscreen-window > textarea {
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .research-notes > textarea {
+    height: 65px;
+    min-height: 65px;
+    max-height: 65px;
+  }
+
+  .research-notes > textarea:focus {
+    height: 140px;
+    min-height: 140px;
+    max-height: 140px;
+  }
+}
+/* =========================================
+   CURIO — PERSONAL NOTES SYSTEM
+   NORMAL + EXPANDED + FULLSCREEN
+   ========================================= */
+
+.research-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 22px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid rgba(247, 244, 235, 0.14);
+  border-radius: 3px;
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.research-notes:focus-within {
+  border-color: rgba(255, 85, 0, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.research-notes > span {
+  color: #ff5500;
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+/* =========================================
+   NOTES HEADING
+   ========================================= */
+
+.research-notes-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  min-width: 0;
+}
+
+.research-notes-heading h3 {
+  margin: 0;
+
+  color: #f7f4eb;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* =========================================
+   FULLSCREEN BUTTON
+   ========================================= */
+
+.research-notes-heading button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  color: #f7f4eb;
+
+  background: transparent;
+
+  border: 1px solid rgba(247, 244, 235, 0.18);
+  border-radius: 3px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.research-notes-heading button:hover {
+  color: #ff5500;
+
+  background: rgba(255, 85, 0, 0.08);
+  border-color: #ff5500;
+
+  transform: translateY(-2px);
+}
+
+.research-notes-heading button:active {
+  transform: scale(0.94);
+}
+
+.research-notes-heading button:focus-visible {
+  outline: 1px solid #ff5500;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   NORMAL TEXTAREA
+   ========================================= */
+
+.research-notes textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  height: 76px;
+  min-height: 76px;
+  max-height: 300px;
+
+  box-sizing: border-box;
+
+  padding: 15px 17px;
+
+  color: #f7f4eb;
+  caret-color: #ff5500;
+
+  background: #0d1117;
+
+  border: 1px solid rgba(247, 244, 235, 0.16);
+  border-radius: 2px;
+
+  outline: none;
+
+  resize: vertical;
+
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  transition:
+    height 0.3s ease,
+    min-height 0.3s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+
+  scrollbar-width: thin;
+  scrollbar-color: #ff5500 #121821;
+}
+
+.research-notes textarea::placeholder {
+  color: rgba(247, 244, 235, 0.35);
+}
+
+.research-notes textarea:hover {
+  border-color: rgba(247, 244, 235, 0.3);
+}
+
+/* CLICK = EXPAND */
+
+.research-notes textarea:focus {
+  height: 175px;
+  min-height: 175px;
+
+  border-color: #ff5500;
+
+  background: #10151d;
+
+  box-shadow:
+    0 0 0 1px rgba(255, 85, 0, 0.15),
+    0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   NORMAL TEXTAREA SCROLLBAR
+   ========================================= */
+
+.research-notes textarea::-webkit-scrollbar {
+  width: 5px;
+}
+
+.research-notes textarea::-webkit-scrollbar-track {
+  background: #121821;
+}
+
+.research-notes textarea::-webkit-scrollbar-thumb {
+  background: #ff5500;
+  border-radius: 10px;
+}
+
+/* =========================================
+   AUTO SAVE INDICATOR
+   ========================================= */
+
+.research-notes > small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: rgba(247, 244, 235, 0.45);
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.research-notes > small::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  background: #ffd166;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.35);
+}
+
+.research-notes:focus-within > small::before {
+  background: #ff5500;
+}
+
+/* =========================================
+   FULLSCREEN NOTES — BACKDROP
+   IMPORTANT: SIBLING OF RESEARCH STACK
+   ========================================= */
+
+.notes-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999;
+
+  display: grid;
+  place-items: center;
+
+  box-sizing: border-box;
+
+  padding: 28px;
+
+  background: rgba(7, 10, 15, 0.84);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  animation: curioNotesBackdropIn 0.25s ease both;
+}
+
+@keyframes curioNotesBackdropIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   FULLSCREEN NOTES — EDITOR WINDOW
+   ========================================= */
+
+.notes-fullscreen-window {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+
+  width: min(850px, 100%);
+  height: min(650px, 100%);
+
+  min-width: 0;
+  min-height: 0;
+
+  box-sizing: border-box;
+
+  padding: 34px;
+
+  overflow: hidden;
+
+  color: #f7f4eb;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 85, 0, 0.07),
+      transparent 45%
+    ),
+    #121821;
+
+  border: 1px solid rgba(247, 244, 235, 0.18);
+  border-top: 2px solid #ff5500;
+  border-radius: 4px;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(255, 85, 0, 0.08);
+
+  animation: curioNotesWindowIn 0.3s
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes curioNotesWindowIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   FULLSCREEN HEADER
+   ========================================= */
+
+.notes-fullscreen-window > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  flex-shrink: 0;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid rgba(247, 244, 235, 0.12);
+}
+
+.notes-fullscreen-window > header > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.notes-fullscreen-window > header span {
+  color: #ff5500;
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+
+  text-transform: uppercase;
+}
+
+.notes-fullscreen-window > header h2 {
+  margin: 0;
+
+  color: #f7f4eb;
+
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.notes-fullscreen-window > header button {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  color: #f7f4eb;
+
+  background: transparent;
+
+  border: 1px solid rgba(247, 244, 235, 0.2);
+  border-radius: 3px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.notes-fullscreen-window > header button:hover {
+  color: #ff5500;
+
+  border-color: #ff5500;
+
+  background: rgba(255, 85, 0, 0.08);
+}
+
+/* =========================================
+   FULLSCREEN WRITING AREA
+   FIXED SELECTOR — NO .research-notes PREFIX
+   ========================================= */
+
+.notes-fullscreen-window > textarea {
+  display: block;
+
+  flex: 1 1 auto;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+
+  box-sizing: border-box;
+
+  padding: 24px;
+
+  color: #f7f4eb;
+  caret-color: #ff5500;
+
+  background: #0d1117;
+
+  border: 1px solid rgba(247, 244, 235, 0.14);
+  border-radius: 3px;
+
+  outline: none;
+
+  resize: none;
+
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+
+  scrollbar-width: thin;
+  scrollbar-color: #ff5500 #121821;
+}
+
+.notes-fullscreen-window > textarea::placeholder {
+  color: rgba(247, 244, 235, 0.32);
+}
+
+.notes-fullscreen-window > textarea:focus {
+  border-color: rgba(255, 85, 0, 0.7);
+
+  background: #0e131a;
+
+  outline: none;
+}
+
+/* FULLSCREEN TEXTAREA SCROLLBAR */
+
+.notes-fullscreen-window > textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notes-fullscreen-window > textarea::-webkit-scrollbar-track {
+  background: #121821;
+}
+
+.notes-fullscreen-window > textarea::-webkit-scrollbar-thumb {
+  background: #ff5500;
+  border-radius: 10px;
+}
+
+/* =========================================
+   FULLSCREEN FOOTER
+   ========================================= */
+
+.notes-fullscreen-window > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  flex-shrink: 0;
+
+  padding-top: 18px;
+
+  border-top: 1px solid rgba(247, 244, 235, 0.12);
+}
+
+.notes-fullscreen-window > footer small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: rgba(247, 244, 235, 0.45);
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+}
+
+.notes-fullscreen-window > footer small::before {
+  content: "";
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  background: #ffd166;
+  border-radius: 50%;
+}
+
+.notes-fullscreen-window > footer button {
+  min-width: 115px;
+
+  padding: 11px 25px;
+
+  color: #0d1117;
+
+  background: #ff5500;
+
+  border: 1px solid #ff5500;
+  border-radius: 2px;
+
+  cursor: pointer;
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.notes-fullscreen-window > footer button:hover {
+  color: #ff5500;
+
+  background: transparent;
+
+  transform: translateY(-2px);
+}
+
+.notes-fullscreen-window > footer button:active {
+  transform: scale(0.96);
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+   ========================================= */
+
+.notes-fullscreen-window button:focus-visible {
+  outline: 2px solid #ffd166;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+  .research-notes {
+    gap: 10px;
+    padding: 17px;
+  }
+
+  .research-notes-heading h3 {
+    font-size: 22px;
+  }
+
+  .research-notes-heading button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .research-notes textarea {
+    height: 65px;
+    min-height: 65px;
+
+    padding: 12px 14px;
+
+    font-size: 14px;
+  }
+
+  .research-notes textarea:focus {
+    height: 145px;
+    min-height: 145px;
+  }
+
+  .notes-fullscreen-overlay {
+    padding: 12px;
+  }
+
+  .notes-fullscreen-window {
+    width: 100%;
+    height: 100%;
+
+    gap: 15px;
+
+    padding: 20px;
+  }
+
+  .notes-fullscreen-window > header {
+    padding-bottom: 15px;
+  }
+
+  .notes-fullscreen-window > header h2 {
+    font-size: 25px;
+  }
+
+  .notes-fullscreen-window > header button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .notes-fullscreen-window > textarea {
+    padding: 16px;
+
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .notes-fullscreen-window > footer {
+    padding-top: 14px;
+  }
+
+  .notes-fullscreen-window > footer small {
+    font-size: 10px;
+  }
+
+  .notes-fullscreen-window > footer button {
+    min-width: 90px;
+    padding: 10px 18px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .research-notes,
+  .research-notes textarea,
+  .research-notes-heading button,
+  .notes-fullscreen-overlay,
+  .notes-fullscreen-window,
+  .notes-fullscreen-window textarea,
+  .notes-fullscreen-window button {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/* ============================================
+   CURIO — RESEARCH CARD
+   MOBILE ONLY OVERRIDE
+   ============================================ */
+
+@media screen and (max-width: 768px) {
+
+  .research-stack {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0 14px 24px;
+    overflow: visible;
+  }
+
+  .research-paper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: visible;
+  }
+
+  .research-content {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: visible;
+  }
+
+  .research-content > *,
+  .research-paper > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .research-paper h1,
+  .research-paper h2,
+  .research-paper h3 {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .research-paper p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+  }
+
+  .research-paper img,
+  .research-paper svg {
+    max-width: 100%;
+  }
+
+  .research-paper img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .research-section {
+    width: 100%;
+    min-width: 0;
+    margin-top: 8px;
+  }
+
+  /* Personal notes */
+
+  .research-notes {
+    width: 100%;
+    min-width: 0;
+    margin-top: 12px;
+  }
+
+  .research-notes textarea,
+  .research-notes textarea:not(:focus) {
+    width: 100%;
+    min-height: 90px;
+    height: 90px;
+    resize: vertical;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .research-notes textarea:focus {
+    height: 140px;
+    min-height: 140px;
+  }
+
+  /* Footer and actions */
+
+  .research-footer {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .research-footer button {
+    min-height: 42px;
+    max-width: 100%;
+  }
+
+  /* Prevent horizontal overflow */
+
+  .research-paper,
+  .research-content,
+  .research-stack {
+    box-sizing: border-box;
+  }
+
+  .research-paper * {
+    box-sizing: border-box;
+  }
+}
+
+/* Smaller phones */
+
+@media screen and (max-width: 480px) {
+
+  .research-stack {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 18px;
+  }
+
+  .research-paper {
+    padding: 20px 16px;
+    gap: 17px;
+  }
+
+  .research-content {
+    gap: 17px;
+  }
+
+  .research-paper h1 {
+    font-size: clamp(25px, 8vw, 34px);
+    line-height: 1.12;
+  }
+
+  .research-paper h2 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .research-paper p {
+    font-size: 14px;
+  }
+
+  .research-notes textarea {
+    font-size: 13px;
+  }
+
+  .research-footer {
+    align-items: stretch;
+  }
+
+  .research-footer button {
+    flex: 1 1 auto;
+  }
+}
+
+/* Very small phones */
+
+@media screen and (max-width: 360px) {
+
+  .research-stack {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .research-paper {
+    padding: 17px 13px;
+  }
+
+  .research-paper h1 {
+    font-size: 25px;
+  }
+
+  .research-paper h2 {
+    font-size: 20px;
+  }
+}

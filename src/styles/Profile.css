@@ -1,15 +1,33 @@
+/* ==========================================================================
+   CURIO — EXPLORER PROFILE & ARCHIVE DOSSIER
+   Tangerine Orange (#ff5500) Primary + Golden-Yellow (#ffd166) Insights
+========================================================================== */
+
 .profile-page {
-  max-width: 1050px;
+  --pf-bg: #171412;
+  --pf-card: #f3ede0;
+  --pf-card-hover: #fbf7ef;
+  --pf-card-deep: #e7decb;
+  --pf-ink: #181512;
+  --pf-ink-soft: #4a4238;
+  --pf-muted: #b8afa2;
+  --pf-line: #cfc4b0;
+  --pf-line-dark: #3a3129;
+  --pf-orange: #ff5500;
+  --pf-orange-hover: #e04b00;
+  --pf-gold: #ffd166;
+
+  max-width: 940px;
   margin: 0 auto;
-  padding: 60px 24px 100px;
-  color: #f5f5f5;
-  animation: profileEnter 0.45s ease both;
+  padding: 3rem 1.5rem 4.5rem;
+  color: #f7f4eb;
+  animation: profileEnter 0.4s var(--ease-lab, ease) both;
 }
 
 @keyframes profileEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -17,50 +35,81 @@
   }
 }
 
+/* Header */
 .profile-heading {
-  margin-bottom: 44px;
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--pf-line-dark);
 }
 
 .profile-heading > span {
-  color: #c8f36a;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pf-orange);
+  margin-bottom: 0.65rem;
+}
+
+.profile-heading > span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background-color: var(--pf-orange);
 }
 
 .profile-heading h1 {
-  margin: 12px 0;
-  font-size: clamp(42px, 7vw, 78px);
-  font-weight: 500;
-  letter-spacing: -4px;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(2.5rem, 5.5vw, 4.1rem);
+  font-weight: 400;
   line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f7f4eb;
+  margin: 0 0 0.65rem;
 }
 
 .profile-heading p {
-  color: #858585;
-  font-size: 15px;
+  color: var(--pf-muted);
+  font-size: 1rem;
+  margin: 0;
 }
 
+/* Identity Card — Light Parchment + Tangerine Border */
 .profile-identity {
   display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 28px;
-  background: #161616;
-  border: 1px solid #262626;
-  border-radius: 20px;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.85rem 2rem;
+  background-color: var(--pf-card);
+  color: var(--pf-ink);
+  border: 1px solid var(--pf-line);
+  border-left: 5px solid var(--pf-orange);
+  box-shadow: 8px 8px 0px #0b0908;
+  border-radius: 0px;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .profile-identity {
+    flex-direction: row;
+    align-items: flex-start;
+  }
 }
 
 .profile-avatar {
-  width: 96px;
-  height: 96px;
-  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
   display: grid;
   place-items: center;
-  color: #c8f36a;
-  background: #222b16;
-  border: 1px solid #394722;
-  border-radius: 26px;
+  background-color: var(--pf-ink);
+  border: 2px solid var(--pf-orange);
+  border-radius: 0px;
+  color: var(--pf-orange);
+  flex-shrink: 0;
 }
 
 .profile-info {
@@ -69,56 +118,34 @@
 }
 
 .profile-info h2 {
-  margin: 0 0 8px;
-  font-size: 26px;
-  font-weight: 500;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--pf-ink);
+  margin: 0 0 0.45rem;
   overflow-wrap: anywhere;
 }
 
 .profile-info p {
-  margin: 0 0 12px;
-  color: #929292;
-  font-size: 14px;
+  color: var(--pf-ink-soft);
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
   overflow-wrap: anywhere;
-}
-
-.profile-rank {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #c8f36a;
-  font-size: 12px;
-}
-
-.profile-edit-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 17px;
-  color: #ededed;
-  background: #222;
-  border: 1px solid #333;
-  border-radius: 9px;
-  cursor: pointer;
-}
-
-.profile-edit-btn:hover {
-  color: #c8f36a;
-  border-color: #c8f36a;
 }
 
 .profile-info input,
 .profile-info textarea {
   box-sizing: border-box;
   width: 100%;
-  max-width: 420px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
-  color: #fff;
-  background: #101010;
-  border: 1px solid #383838;
-  border-radius: 8px;
+  max-width: 440px;
+  padding: 0.65rem 0.85rem;
+  background-color: #fffdf7;
+  border: 1px solid var(--pf-ink);
+  border-radius: 0px;
+  color: var(--pf-ink);
   font: inherit;
+  margin-bottom: 0.75rem;
 }
 
 .profile-info textarea {
@@ -127,210 +154,714 @@
 
 .profile-info input:focus,
 .profile-info textarea:focus {
-  outline: 1px solid #c8f36a;
+  outline: 2px solid var(--pf-orange);
+  outline-offset: 1px;
 }
 
+/* Golden-Yellow Rank Badge */
+.profile-rank {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  background-color: var(--pf-gold);
+  border: 1px solid var(--pf-ink);
+  border-radius: 0px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-ink);
+}
+
+/* Primary Action Button — Tangerine Hover */
+.profile-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.05rem;
+  background-color: var(--pf-ink);
+  border: 1px solid var(--pf-ink);
+  border-radius: 0px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f7f4eb;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.profile-edit-btn:hover {
+  background-color: var(--pf-orange);
+  border-color: var(--pf-orange);
+  color: #f7f4eb;
+}
+
+/* Avatar Picker */
 .profile-avatar-picker {
-  margin-top: 12px;
-  padding: 22px;
-  background: #161616;
-  border: 1px solid #262626;
-  border-radius: 16px;
+  padding: 1.5rem;
+  background-color: var(--pf-card);
+  color: var(--pf-ink);
+  border: 1px solid var(--pf-line);
+  border-radius: 0px;
+  margin-bottom: 1.5rem;
 }
 
 .profile-avatar-picker p {
-  margin: 0 0 15px;
-  color: #858585;
-  font-size: 10px;
-  letter-spacing: 1.5px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pf-ink-soft);
+  margin: 0 0 1rem;
 }
 
 .profile-avatar-picker > div {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0.65rem;
 }
 
 .avatar-option {
-  width: 54px;
-  height: 54px;
-  display: grid;
-  place-items: center;
-  color: #888;
-  background: #202020;
-  border: 1px solid #303030;
-  border-radius: 13px;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pf-card-deep);
+  border: 1px solid var(--pf-line);
+  border-radius: 0px;
+  color: var(--pf-ink-soft);
   cursor: pointer;
-  transition: 0.2s;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
-.avatar-option:hover,
-.avatar-option.active {
-  color: #c8f36a;
-  background: #222b16;
-  border-color: #c8f36a;
+.avatar-option.active,
+.avatar-option:hover {
+  border-color: var(--pf-orange);
+  background-color: var(--pf-orange);
+  color: #f7f4eb;
   transform: translateY(-2px);
 }
 
+/* Explorer Level Card — Golden-Yellow Insight Banner */
 .profile-level-card {
-  margin-top: 24px;
-  padding: 28px;
-  color: #c8f36a;
-  background: #171c12;
-  border: 1px solid #354222;
-  border-radius: 20px;
+  padding: 1.75rem 2rem;
+  background-color: var(--pf-gold);
+  color: var(--pf-ink);
+  border: 1px solid var(--pf-ink);
+  box-shadow: 8px 8px 0px #0b0908;
+  border-radius: 0px;
+  margin-bottom: 1.5rem;
 }
 
 .profile-level-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 1.25rem;
+  color: var(--pf-ink);
 }
 
 .profile-level-top span {
-  color: #9b9f92;
-  font-size: 11px;
-  letter-spacing: 1.5px;
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5c4308;
+  margin-bottom: 0.35rem;
 }
 
 .profile-level-top h3 {
-  margin: 8px 0 24px;
-  color: #fff;
-  font-size: 30px;
-  font-weight: 500;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--pf-ink);
+  margin: 0;
 }
 
 .profile-progress {
   height: 8px;
+  background-color: rgba(24, 21, 18, 0.18);
+  border: 1px solid var(--pf-ink);
+  border-radius: 0px;
+  margin-bottom: 0.75rem;
   overflow: hidden;
-  background: #303728;
-  border-radius: 20px;
 }
 
 .profile-progress > div {
   height: 100%;
-  background: #c8f36a;
-  border-radius: inherit;
+  background-color: var(--pf-orange);
+  border-radius: 0px;
   transition: width 0.4s ease;
 }
 
 .profile-xp {
   display: flex;
   justify-content: space-between;
-  margin-top: 12px;
-  font-size: 12px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--pf-ink);
 }
 
-.profile-xp span:last-child {
-  color: #858a7d;
-}
-
+/* Metrics Grid — Light Parchment + Tangerine Top Accent */
 .profile-metrics {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .profile-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .profile-metric {
+  padding: 1.45rem 1.25rem;
+  background-color: var(--pf-card);
+  color: var(--pf-ink);
+  border: 1px solid var(--pf-line);
+  border-top: 4px solid var(--pf-orange);
+  border-radius: 0px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 22px;
-  background: #161616;
-  border: 1px solid #262626;
-  border-radius: 16px;
+  gap: 0.5rem;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.profile-metric:hover {
+  border-color: var(--pf-orange);
+  background-color: var(--pf-card-hover);
+  transform: translateY(-2px);
 }
 
 .profile-metric > svg {
-  color: #c8f36a;
+  color: var(--pf-orange);
 }
 
 .profile-metric strong {
-  font-size: 34px;
-  font-weight: 500;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 2.3rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--pf-ink);
 }
 
 .profile-metric > span {
-  color: #858585;
-  font-size: 13px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-ink-soft);
 }
 
+/* Insights Row — Light Parchment + Golden Left Accent */
 .profile-insights {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 24px;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .profile-insights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .profile-insight {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 24px;
-  background: #161616;
-  border: 1px solid #262626;
-  border-radius: 16px;
+  gap: 1.15rem;
+  padding: 1.5rem;
+  background-color: var(--pf-card);
+  color: var(--pf-ink);
+  border: 1px solid var(--pf-line);
+  border-left: 4px solid var(--pf-gold);
+  border-radius: 0px;
 }
 
 .profile-insight > svg {
+  color: var(--pf-orange);
   flex-shrink: 0;
-  color: #c8f36a;
 }
 
 .profile-insight strong {
-  font-size: 16px;
-  font-weight: 500;
+  display: block;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 0.2rem;
+  color: var(--pf-ink);
 }
 
 .profile-insight p {
-  margin: 6px 0 0;
-  color: #858585;
-  font-size: 13px;
+  font-size: 0.875rem;
+  color: var(--pf-ink-soft);
+  margin: 0;
 }
 
 .profile-page button:focus-visible {
-  outline: 2px solid #c8f36a;
+  outline: 2px solid var(--pf-orange);
   outline-offset: 3px;
 }
 
 @media (max-width: 700px) {
   .profile-page {
-    padding: 35px 18px 80px;
-  }
-
-  .profile-heading h1 {
-    letter-spacing: -2px;
+    padding: 2.25rem 1.1rem 5rem;
   }
 
   .profile-identity {
-    flex-wrap: wrap;
-    padding: 20px;
-    gap: 16px;
+    padding: 1.35rem;
+    gap: 1rem;
   }
 
   .profile-avatar {
-    width: 72px;
-    height: 72px;
+    width: 68px;
+    height: 68px;
   }
 
   .profile-info h2 {
-    font-size: 22px;
-  }
-
-  .profile-edit-btn {
-    margin-left: auto;
-  }
-
-  .profile-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .profile-insights {
-    grid-template-columns: 1fr;
+    font-size: 1.65rem;
   }
 
   .profile-level-card {
-    padding: 22px;
+    padding: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-page,
+  .profile-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+
+/* =========================================
+   CURIO — PROFILE SINGLE SCROLLBAR
+   ========================================= */
+
+.profile-page {
+  height: calc(100vh - 80px);
+  height: calc(100dvh - 80px);
+  box-sizing: border-box;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #FF5500 #171412;
+
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+}
+
+.profile-page::-webkit-scrollbar {
+  width: 7px;
+}
+
+.profile-page::-webkit-scrollbar-track {
+  background: #171412;
+}
+
+.profile-page::-webkit-scrollbar-thumb {
+  background: #FF5500;
+  border-radius: 0;
+}
+
+.profile-page::-webkit-scrollbar-thumb:hover {
+  background: #FFD166;
+}
+
+/* =========================================
+   CURIO — FIX DOUBLE PROFILE SCROLLBAR
+   PARENT OFF / PROFILE ON
+   ========================================= */
+
+/* Disable the outer museum-main scrollbar
+   ONLY when Profile is present */
+
+.museum-inner-page:has(.profile-page) > .museum-main {
+  overflow-y: hidden !important;
+  overflow-x: hidden !important;
+
+  scrollbar-width: none !important;
+}
+
+.museum-inner-page:has(.profile-page) > .museum-main::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+}
+
+/* Keep Profile as the only scroll container */
+
+.museum-inner-page .profile-page {
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  scrollbar-width: thin !important;
+  scrollbar-color: #FF5500 #171412 !important;
+}
+
+.museum-inner-page .profile-page::-webkit-scrollbar {
+  display: block !important;
+  width: 7px !important;
+}
+
+.museum-inner-page .profile-page::-webkit-scrollbar-track {
+  background: #171412 !important;
+}
+
+.museum-inner-page .profile-page::-webkit-scrollbar-thumb {
+  background: #FF5500 !important;
+  border-radius: 0 !important;
+}
+
+.museum-inner-page .profile-page::-webkit-scrollbar-thumb:hover {
+  background: #FFD166 !important;
+}
+
+
+
+/* ==========================================================================
+   CURIO — PROFILE MOBILE POLISH
+   Responsive archive dossier + single orange scrollbar
+========================================================================== */
+
+@media (max-width: 700px) {
+
+  /* MAIN PROFILE */
+  .profile-page {
+    width: 100%;
+    max-width: 100%;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    box-sizing: border-box;
+
+    padding: 1.75rem 1rem 3rem;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    scrollbar-width: thin !important;
+    scrollbar-color: #ff5500 #171412 !important;
+
+    overscroll-behavior-y: contain;
+  }
+
+  .profile-page::-webkit-scrollbar {
+    display: block !important;
+    width: 5px !important;
+  }
+
+  .profile-page::-webkit-scrollbar-track {
+    background: #171412;
+  }
+
+  .profile-page::-webkit-scrollbar-thumb {
+    background: #ff5500;
+  }
+
+  /* HEADER */
+  .profile-heading {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .profile-heading > span {
+    font-size: 0.65rem;
+    letter-spacing: 0.11em;
+  }
+
+  .profile-heading h1 {
+    font-size: clamp(2.35rem, 10vw, 3.5rem);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-heading p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* IDENTITY CARD */
+  .profile-identity {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 1.2rem;
+    margin-bottom: 1.25rem;
+
+    box-shadow: 5px 5px 0 #0b0908;
+  }
+
+  .profile-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .profile-info {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .profile-info h2 {
+    font-size: clamp(1.5rem, 7vw, 1.9rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-info p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .profile-info input,
+  .profile-info textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .profile-edit-btn {
+    min-height: 40px;
+  }
+
+  /* AVATAR PICKER */
+  .profile-avatar-picker {
+    padding: 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .profile-avatar-picker > div {
+    gap: 0.5rem;
+  }
+
+  .avatar-option {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  /* LEVEL CARD */
+  .profile-level-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.2rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 5px 5px 0 #0b0908;
+  }
+
+  .profile-level-top {
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .profile-level-top span {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+
+  .profile-level-top h3 {
+    font-size: clamp(1.65rem, 7vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .profile-xp {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.65rem;
+  }
+
+  /* METRICS */
+  .profile-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .profile-metric {
+    min-width: 0;
+    padding: 1.1rem 0.9rem;
+    gap: 0.45rem;
+  }
+
+  .profile-metric strong {
+    font-size: clamp(1.7rem, 8vw, 2.1rem);
+    overflow-wrap: anywhere;
+  }
+
+  .profile-metric > span {
+    font-size: 0.61rem;
+    letter-spacing: 0.055em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  /* INSIGHTS */
+  .profile-insights {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .profile-insight {
+    min-width: 0;
+    gap: 0.85rem;
+    padding: 1.15rem;
+  }
+
+  .profile-insight strong {
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-insight p {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  /* TOUCH TARGETS */
+  .profile-page button {
+    touch-action: manipulation;
+  }
+}
+
+/* ===================================
+   EXTRA SMALL PHONES
+=================================== */
+
+@media (max-width: 380px) {
+  .profile-page {
+    padding-inline: 0.8rem;
+  }
+
+  .profile-identity,
+  .profile-level-card {
+    padding: 1rem;
+  }
+
+  .profile-metrics {
+    gap: 0.55rem;
+  }
+
+  .profile-metric {
+    padding: 0.9rem 0.7rem;
+  }
+
+  .profile-metric strong {
+    font-size: 1.65rem;
+  }
+
+  .profile-insight {
+    padding: 0.95rem;
+  }
+}
+
+/* ===================================
+   REDUCED MOTION
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-page,
+  .profile-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .profile-page {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* ==========================================================================
+   CURIO — PROFILE MOBILE SCROLL FIX
+   One scroll container | Orange scrollbar
+========================================================================== */
+
+@media (max-width: 700px) {
+
+  /* Lock the outer page to viewport */
+  .museum-inner-page:has(.profile-page) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Parent must have a real, constrained height */
+  .museum-inner-page:has(.profile-page) > .museum-main {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    overflow: hidden !important;
+  }
+
+  /* Profile becomes the ONLY scrollable area */
+  .museum-inner-page:has(.profile-page) .profile-page {
+    display: block !important;
+
+    flex: 1 1 0 !important;
+    width: 100% !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    box-sizing: border-box !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain;
+
+    scrollbar-width: thin !important;
+    scrollbar-color: #ff5500 #171412 !important;
+  }
+
+  .museum-inner-page:has(.profile-page) .profile-page::-webkit-scrollbar {
+    display: block !important;
+    width: 5px !important;
+  }
+
+  .museum-inner-page:has(.profile-page) .profile-page::-webkit-scrollbar-track {
+    background: #171412 !important;
+  }
+
+  .museum-inner-page:has(.profile-page) .profile-page::-webkit-scrollbar-thumb {
+    background: #ff5500 !important;
   }
 }

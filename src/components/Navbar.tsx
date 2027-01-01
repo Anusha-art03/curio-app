@@ -3,7 +3,7 @@ import {
   useRef,
   useState,
 } from "react";
-
+import curioLogo from "../assets/curio-logo.png";
 import {
   Bookmark,
   ChevronDown,
@@ -23,53 +23,19 @@ import {
 import "../styles/Navbar.css";
 
 /* ===================================
-   CURIO LOGO
+   CURIO — CELESTIAL BRAND MARK
 =================================== */
 
 function CurioLogo() {
   return (
-    <svg
+    <img
+      src={curioLogo}
       className="curio-logo"
-      viewBox="0 0 100 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+      alt=""
       aria-hidden="true"
-    >
-      <g
-        stroke="#c8f36a"
-        strokeLinecap="round"
-      >
-        <path
-          d="M72 18 A40 40 0 1 0 72 82"
-          strokeWidth="4"
-        />
-
-        <path
-          d="M67 27 A30 30 0 1 0 67 73"
-          strokeWidth="3.5"
-        />
-
-        <path
-          d="M62 36 A20 20 0 1 0 62 64"
-          strokeWidth="3"
-        />
-
-        <path
-          d="M57 44 A10 10 0 1 0 57 56"
-          strokeWidth="2.5"
-        />
-      </g>
-
-      <circle
-        cx="80"
-        cy="50"
-        r="4.5"
-        fill="#c8f36a"
-      />
-    </svg>
+    />
   );
 }
-
 /* ===================================
    TYPES
 =================================== */
@@ -81,7 +47,9 @@ type LibraryTab =
 
 type NavbarProps = {
   activePage:
+    | "landing"
     | "discover"
+    | "categories"
     | "library"
     | "profile";
 
@@ -89,6 +57,8 @@ type NavbarProps = {
   notesCount: number;
   historyCount: number;
 
+  onLanding?: () => void;
+  onHome: () => void;
   onDiscover: () => void;
   onLibrary: (tab?: LibraryTab) => void;
   onProfile: () => void;
@@ -103,6 +73,8 @@ function Navbar({
   savedCount,
   notesCount,
   historyCount,
+  onLanding,
+  onHome,
   onDiscover,
   onLibrary,
   onProfile,
@@ -209,39 +181,60 @@ function Navbar({
     setIsOpen(false);
   }
 
+  function navigateBrand() {
+    setIsOpen(false);
+    if (onLanding) {
+      onLanding();
+    } else {
+      onHome();
+    }
+  }
+
+  function navigateHome() {
+    setIsOpen(false);
+    onHome();
+  }
+
+  function navigateDiscover() {
+    setIsOpen(false);
+    onDiscover();
+  }
+
   return (
     <header className="navbar">
       <div className="navbar-inner">
 
         {/* =========================
-            LEFT — BRAND
+            BRAND
         ========================== */}
 
-        <button
-          type="button"
-          className="navbar-logo"
-          onClick={onDiscover}
-          aria-label="Curio home"
-        >
-          <CurioLogo />
+       <button
+  type="button"
+  className="navbar-logo"
+  onClick={navigateBrand}
+  aria-label="Curio home"
+  title="Curio"
+>
+  <CurioLogo />
 
-          <span className="logo-text">
-            CURIO<span>.</span>
-          </span>
-        </button>
+  <span className="logo-text">
+    CURIO<span>.</span>
+  </span>
+</button>
 
         {/* =========================
-            RIGHT — ALL CONTROLS
+            RIGHT CONTROLS
         ========================== */}
 
         <div className="navbar-right">
-
-          {/* MAIN NAVIGATION */}
 
           <nav
             className="navbar-links"
             aria-label="Main navigation"
           >
+
+            {/* HOME */}
+
             <button
               type="button"
               className={`nav-link ${
@@ -249,25 +242,40 @@ function Navbar({
                   ? "active"
                   : ""
               }`}
-              onClick={() => {
-                setIsOpen(false);
-                onDiscover();
-              }}
+              aria-current={
+                activePage === "discover"
+                  ? "page"
+                  : undefined
+              }
+              onClick={navigateHome}
+            >
+              Home
+            </button>
+
+            {/* DISCOVER — CATEGORY ARCHIVE ONLY */}
+
+            <button
+              type="button"
+              className={`nav-link ${
+                activePage === "categories"
+                  ? "active"
+                  : ""
+              }`}
+              aria-current={
+                activePage === "categories"
+                  ? "page"
+                  : undefined
+              }
+              onClick={navigateDiscover}
             >
               Discover
             </button>
 
-            {/* LIBRARY */}
+            {/* LIBRARY — CLICK TO TOGGLE */}
 
             <div
               ref={dropdownRef}
               className="nav-library"
-              onMouseEnter={() =>
-                setIsOpen(true)
-              }
-              onMouseLeave={() =>
-                setIsOpen(false)
-              }
             >
               <button
                 type="button"

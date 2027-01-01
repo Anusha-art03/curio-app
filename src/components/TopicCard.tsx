@@ -89,7 +89,7 @@ function TopicCard({
   );
 
   const accent =
-    category?.color ?? "#c8f36a";
+    category?.color ?? "#FF5500";
 
   useEffect(() => {
     setRevealed(!mysteryMode);

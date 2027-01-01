@@ -1,31 +1,34 @@
-/* ========================================
-   CURIO — CATEGORY CARDS 2.0
-   ======================================== */
+/* =========================================
+   CURIO — THE CURIOSITY COLLECTION
+   ========================================= */
 
 .category-card {
-  --category-color: #c8f36a;
+  --category-color: #ff5500;
+  --card-bg: #f7f4eb;
+  --card-ink: #171922;
+  --card-muted: #5d5a56;
+  --card-line: #d8d1c3;
 
   position: relative;
   isolation: isolate;
 
   display: flex;
   flex-direction: column;
-  align-items: stretch;
 
   width: 100%;
   min-width: 0;
-  min-height: 340px;
+  min-height: 250px;
 
-  padding: 28px;
+  padding: 22px;
 
   overflow: hidden;
   box-sizing: border-box;
 
-  background: #151515;
-  color: #f5f5f2;
+  background: var(--card-bg);
+  color: var(--card-ink);
 
-  border: 1px solid #292929;
-  border-radius: 8px;
+  border: 1px solid transparent;
+  border-radius: 12px;
 
   font-family: inherit;
   text-align: left;
@@ -33,50 +36,92 @@
 
   transition:
     transform 350ms cubic-bezier(.2,.8,.2,1),
-    border-color 350ms ease,
-    background 350ms ease,
-    box-shadow 350ms ease;
+    box-shadow 350ms ease,
+    border-color 350ms ease;
 }
 
-/* ========================================
-   BACKGROUND GLOW
-   ======================================== */
+/* COLLECTION PALETTE */
+
+.category-card:nth-child(4n + 1) {
+  --card-bg: #eae2ff;
+  --card-line: #cfc1ef;
+}
+
+.category-card:nth-child(4n + 2) {
+  --card-bg: #ffe5a3;
+  --card-line: #e7c66d;
+}
+
+.category-card:nth-child(4n + 3) {
+  --card-bg: #ffd9c9;
+  --card-line: #e9ad96;
+}
+
+.category-card:nth-child(4n + 4) {
+  --card-bg: #f7f4eb;
+  --card-line: #d8d1c3;
+}
+
+/* Decorative orbital illustration */
 
 .category-card::before {
   content: "";
+
   position: absolute;
-  z-index: -1;
+  z-index: 0;
 
-  top: -100px;
-  right: -100px;
+  top: 48px;
+  right: -12px;
 
-  width: 280px;
-  height: 280px;
+  width: 145px;
+  height: 145px;
 
+  border: 1px solid var(--card-ink);
   border-radius: 50%;
-  background: var(--category-color);
 
-  filter: blur(100px);
-  opacity: 0;
+  opacity: 0.12;
+
+  transform: rotate(-18deg) scaleY(.65);
+
+  box-shadow:
+    0 0 0 9px var(--card-bg),
+    0 0 0 10px var(--card-ink),
+    0 0 0 20px var(--card-bg),
+    0 0 0 21px var(--card-ink);
 
   pointer-events: none;
 
   transition:
-    opacity 400ms ease,
-    transform 400ms ease;
+    transform 600ms cubic-bezier(.2,.8,.2,1),
+    opacity 350ms ease;
 }
 
-/* Animated bottom line */
+/* Different geometry */
+
+.category-card:nth-child(3n + 2)::before {
+  border-radius: 24%;
+
+  transform: rotate(35deg) scale(.75);
+}
+
+.category-card:nth-child(3n)::before {
+  border-radius: 50% 8% 50% 8%;
+
+  transform: rotate(20deg) scale(.8);
+}
+
+/* Accent stripe */
 
 .category-card::after {
   content: "";
+
   position: absolute;
 
   left: 0;
   bottom: 0;
 
   width: 100%;
-  height: 2px;
+  height: 4px;
 
   background: var(--category-color);
 
@@ -86,76 +131,66 @@
   transition: transform 400ms ease;
 }
 
-/* ========================================
-   LARGE BACKGROUND NUMBER
-   ======================================== */
+/* Archive number */
 
 .category-watermark {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
 
-  top: 52px;
-  right: 8px;
+  right: 10px;
+  bottom: 35px;
 
-  color: #242424;
+  color: var(--card-ink);
 
-  font-size: clamp(110px, 13vw, 175px);
-  font-weight: 900;
-  line-height: 0.85;
-  letter-spacing: -0.09em;
+  font-family: Georgia, serif;
+  font-size: 105px;
+  font-weight: 700;
+  line-height: .85;
 
-  opacity: 0.65;
+  opacity: .045;
+
   pointer-events: none;
-  user-select: none;
 
   transition:
-    color 400ms ease,
-    opacity 400ms ease,
-    transform 500ms cubic-bezier(.2,.8,.2,1);
+    transform 500ms ease,
+    opacity 400ms ease;
 }
 
-/* Small grid decoration */
+/* Dot matrix */
 
 .category-decoration {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
 
-  top: 88px;
-  right: 24px;
+  top: 55px;
+  right: 20px;
 
-  width: 85px;
-  height: 85px;
+  width: 65px;
+  height: 65px;
 
   background-image: radial-gradient(
-    #ffffff40 1px,
+    var(--card-ink) 1px,
     transparent 1px
   );
 
-  background-size: 9px 9px;
+  background-size: 8px 8px;
 
-  opacity: 0.18;
+  opacity: .10;
+
   pointer-events: none;
-
-  mask-image: radial-gradient(
-    circle,
-    black,
-    transparent 75%
-  );
 }
 
-/* ========================================
-   TOP ROW
-   ======================================== */
+/* HEADER */
 
 .category-card-top {
   position: relative;
+  z-index: 2;
 
   display: flex;
-  align-items: flex-start;
   justify-content: space-between;
+  align-items: flex-start;
 
-  width: 100%;
-  margin-bottom: 48px;
+  margin-bottom: 25px;
 }
 
 .category-index-group {
@@ -165,297 +200,233 @@
 }
 
 .category-dot {
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
 
   border-radius: 50%;
   background: var(--category-color);
 
-  box-shadow: 0 0 12px
-    color-mix(
-      in srgb,
-      var(--category-color) 60%,
-      transparent
-    );
+  border: 1px solid #17192240;
 }
 
 .category-index {
-  color: var(--category-color);
+  color: var(--card-ink);
 
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 2px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
-
-/* Circular arrow */
 
 .category-arrow {
   display: grid;
   place-items: center;
 
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
 
-  color: #d8d8d8;
-  background: #202020;
-
-  border: 1px solid #343434;
+  border: 1px solid var(--card-ink);
   border-radius: 50%;
+
+  color: var(--card-ink);
 
   font-size: 22px;
   line-height: 1;
 
   transition:
-    color 300ms ease,
     background 300ms ease,
-    border-color 300ms ease,
-    transform 350ms cubic-bezier(.2,.8,.2,1);
-}
-
-/* ========================================
-   CONTENT
-   ======================================== */
-
-.category-card-content {
-  position: relative;
-  z-index: 1;
-
-  margin-bottom: 32px;
-}
-
-.category-label {
-  display: block;
-  margin-bottom: 10px;
-
-  color: #777;
-
-  font-size: 9px;
-  font-weight: 650;
-  letter-spacing: 1.5px;
-}
-
-.category-card-content h3 {
-  max-width: 320px;
-  margin: 0 0 13px;
-
-  color: #f5f5f2;
-
-  font-size: clamp(24px, 2.3vw, 32px);
-  font-weight: 750;
-  line-height: 1.1;
-  letter-spacing: -1px;
-
-  overflow-wrap: anywhere;
-
-  transition:
     color 300ms ease,
     transform 350ms ease;
 }
 
-.category-card-content p {
-  max-width: 270px;
-  margin: 0;
+/* CONTENT */
 
-  color: #858585;
+.category-card-content {
+  position: relative;
+  z-index: 2;
 
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.65;
-
-  transition: color 300ms ease;
+  margin-bottom: 25px;
 }
 
-/* ========================================
-   BOTTOM ROW
-   ======================================== */
+.category-label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: var(--card-ink);
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+
+  opacity: .68;
+}
+
+.category-card-content h3 {
+  max-width: 100%;
+
+  margin: 0 0 11px;
+
+  color: var(--card-ink);
+
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 2.3vw, 35px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1.1px;
+
+  overflow-wrap: anywhere;
+
+  transition: transform 350ms ease;
+}
+
+.category-card-content p {
+  max-width: 290px;
+
+  margin: 0;
+
+  color: var(--card-muted);
+
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* FOOTER */
 
 .category-card-bottom {
   position: relative;
+  z-index: 2;
 
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  align-items: center;
 
-  width: 100%;
   margin-top: auto;
-  padding-top: 20px;
+  padding-top: 14px;
 
-  border-top: 1px solid #292929;
-
-  transition: border-color 300ms ease;
+  border-top: 1px solid var(--card-line);
 }
 
-.category-count {
+/* Adds visual context without changing TSX */
+
+.category-card-bottom::before {
+  content: "CURIO / FIELD NOTES";
+
+  color: var(--card-ink);
+
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .8px;
+
+  opacity: .55;
+}
+
+.category-explore {
   display: inline-flex;
   align-items: center;
   gap: 7px;
 
-  color: #858585;
-  font-size: 12px;
-  font-weight: 500;
-}
+  color: var(--card-ink);
 
-.category-count-dot {
-  width: 5px;
-  height: 5px;
-
-  border-radius: 50%;
-  background: #666;
-
-  transition: background 300ms ease;
-}
-
-.category-explore {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-
-  color: #aaa;
-
+  font-family: "IBM Plex Mono", monospace;
   font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 1.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
 
   white-space: nowrap;
-
-  transition:
-    color 300ms ease,
-    letter-spacing 300ms ease;
 }
 
 .category-explore span {
-  display: inline-block;
-  font-size: 14px;
+  font-size: 17px;
+  line-height: 1;
 
   transition: transform 300ms ease;
 }
 
-/* ========================================
-   HOVER EXPERIENCE
-   ======================================== */
+/* INTERACTION */
 
-.category-card:hover {
-  background: #191919;
-  border-color: var(--category-color);
+@media (hover: hover) and (pointer: fine) {
+  .category-card:hover {
+    transform: translateY(-7px);
 
-  transform: translateY(-7px);
+    border-color: var(--category-color);
 
-  box-shadow:
-    0 16px 40px #00000035;
+    box-shadow:
+      0 14px 0 -8px var(--category-color),
+      0 20px 35px #00000040;
+  }
+
+  .category-card:hover::before {
+    opacity: .23;
+
+    transform:
+      translate(-12px, 8px)
+      rotate(35deg)
+      scale(1.15);
+  }
+
+  .category-card:hover::after {
+    transform: scaleX(1);
+  }
+
+  .category-card:hover .category-watermark {
+    opacity: .09;
+
+    transform:
+      translate(-10px, -5px)
+      scale(1.08);
+  }
+
+  .category-card:hover .category-arrow {
+    background: var(--card-ink);
+    color: var(--card-bg);
+
+    transform: rotate(8deg);
+  }
+
+  .category-card:hover h3 {
+    transform: translateX(4px);
+  }
+
+  .category-card:hover .category-explore span {
+    transform: translateX(5px);
+  }
 }
-
-.category-card:hover::before {
-  opacity: 0.13;
-  transform: scale(1.2);
-}
-
-.category-card:hover::after {
-  transform: scaleX(1);
-}
-
-.category-card:hover .category-watermark {
-  color: var(--category-color);
-  opacity: 0.10;
-
-  transform: translate(-8px, 5px)
-    scale(1.08);
-}
-
-.category-card:hover .category-arrow {
-  color: #101010;
-  background: var(--category-color);
-  border-color: var(--category-color);
-
-  transform: rotate(8deg);
-}
-
-.category-card:hover
-.category-card-content h3 {
-  transform: translateX(4px);
-}
-
-.category-card:hover
-.category-card-content p {
-  color: #aaa;
-}
-
-.category-card:hover
-.category-card-bottom {
-  border-color: #404040;
-}
-
-.category-card:hover
-.category-count-dot {
-  background: var(--category-color);
-}
-
-.category-card:hover
-.category-explore {
-  color: var(--category-color);
-  letter-spacing: 2px;
-}
-
-.category-card:hover
-.category-explore span {
-  transform: translateX(4px);
-}
-
-/* Active */
 
 .category-card:active {
-  transform: translateY(-2px);
+  transform: scale(.98);
 }
-
-/* Keyboard accessibility */
 
 .category-card:focus-visible {
-  outline: 2px solid var(--category-color);
-  outline-offset: 5px;
+  outline: 3px solid #ff5500;
+  outline-offset: 4px;
 }
 
-/* ========================================
-   RESPONSIVE
-   ======================================== */
+/* TABLET */
 
 @media (max-width: 1000px) {
   .category-card {
-    min-height: 310px;
-    padding: 24px;
-  }
-
-  .category-card-top {
-    margin-bottom: 38px;
-  }
-
-  .category-watermark {
-    font-size: 135px;
+    min-height: 235px;
+    padding: 20px;
   }
 }
 
-@media (max-width: 650px) {
+/* MOBILE */
+
+@media (max-width: 600px) {
   .category-card {
-    min-height: 270px;
-    padding: 22px;
+    min-height: 225px;
+    padding: 18px;
   }
 
   .category-card-top {
-    margin-bottom: 30px;
-  }
-
-  .category-arrow {
-    width: 40px;
-    height: 40px;
-    font-size: 20px;
-  }
-
-  .category-card-content {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .category-card-content h3 {
-    font-size: 26px;
+    font-size: 28px;
   }
 
   .category-card-content p {
@@ -463,8 +434,22 @@
   }
 
   .category-watermark {
-    top: 45px;
-    font-size: 115px;
+    font-size: 90px;
+  }
+
+  .category-card::before {
+    width: 115px;
+    height: 115px;
+  }
+}
+
+@media (max-width: 350px) {
+  .category-card {
+    padding: 15px;
+  }
+
+  .category-card-bottom::before {
+    font-size: 8px;
   }
 }
 
@@ -476,110 +461,363 @@
     transition: none !important;
   }
 
-  .category-card:hover,
-  .category-card:active {
+  .category-card:hover {
     transform: none;
   }
 }
 
-.category-card-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-}
-/* ========================================
-   CURIO — CATEGORY CARD MOBILE OPTIMIZED
-   ======================================== */
+/* ==========================================================================
+   CURIO — MOBILE-ONLY OVERRIDE (PASTE AT VERY BOTTOM OF src/App.css)
+========================================================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  /* 1. Native Vertical Page Scroll & Zero Horizontal Clip */
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+  }
+
+  .museum-app,
+  .museum-app.museum-discover-page,
+  .museum-app.museum-inner-page,
+  .museum-app.museum-category-page {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow: visible !important;
+  }
+
+  .museum-main,
+  .museum-inner-page > .museum-main,
+  .museum-category-page > .museum-category-main {
+    flex: 1 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* 2. Top Command Bar */
+  .museum-commandbar {
+    padding: 8px 14px !important;
+    min-height: 44px !important;
+  }
+
+  .museum-session,
+  .museum-command-divider {
+    display: none !important;
+  }
+
+  .museum-surprise {
+    min-width: auto !important;
+    min-height: 32px !important;
+    padding: 0 10px !important;
+    font-size: 9.5px !important;
+  }
+
+  /* 3. Workspace Panels (Desk / Research Card / Queue) */
+  .museum-workspace {
+    display: block !important;
+    height: auto !important;
+    padding-bottom: 72px !important;
+    overflow: visible !important;
+  }
+
+  .museum-left-rail {
+    display: contents !important;
+  }
+
+  .museum-explorer,
+  .museum-queue,
+  .museum-paper-column {
+    display: none !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    border: 0 !important;
+  }
+
+  .museum-explorer.mobile-visible,
+  .museum-queue.mobile-visible,
+  .museum-paper-column.mobile-visible {
+    display: block !important;
+    padding: 14px 14px 24px !important;
+  }
+
+  /* Clean Single-Column Research Card on Mobile */
+  .museum-paper-stage,
+  .museum-paper-stage.museum-layered-stack {
+    padding-top: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .museum-paper-stage::before,
+  .museum-paper-stage::after,
+  .museum-stack-sheet-back,
+  .museum-stack-sheet-gold {
+    display: none !important;
+    content: none !important;
+  }
+
+  .museum-paper-stage .research-paper {
+    zoom: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    padding: 18px 16px !important;
+    box-shadow: 6px 6px 0px #070a0e !important;
+  }
+
+  .museum-paper-index {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  /* 4. Fixed Bottom Mobile Tab Bar */
+  .museum-mobile-nav {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 90 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    background: #171412 !important;
+    border-top: 1px solid #3a3129 !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .museum-mobile-nav button {
+    min-height: 54px !important;
+    padding: 8px 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-right: 1px solid #2e2721 !important;
+    color: #b8afa2 !important;
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
+  }
+
+  .museum-mobile-nav button.active {
+    background: #ff5500 !important;
+    color: #0d1117 !important;
+  }
+
+  /* 5. Single-Column Grids for Hero, Library, Profile & Categories */
+  .hero-grid,
+  .hero-steps-bar,
+  .library-grid,
+  .library-notes-grid,
+  .profile-insights,
+  .museum-categories .categories-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .profile-metrics {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .hero-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .library {
+    width: calc(100% - 28px) !important;
+    padding: 2rem 0 4rem !important;
+  }
+
+  .profile-page {
+    padding: 2rem 1rem 4rem !important;
+  }
+
+  .museum-categories,
+  .museum-category-page .museum-category-view {
+    padding: 2rem 1rem 4rem !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .museum-footer {
+    padding: 1.5rem 1rem 5.5rem !important;
+  }
+}
+
+
+/* ==========================================================
+   CURIO — CATEGORY COLLECTION
+   PREMIUM MOBILE RESPONSIVE OVERRIDE
+========================================================== */
+
+@media (max-width: 768px) {
+
   .category-card {
-    width: 100%;
-    max-width: 100%;
     min-width: 0;
-    min-height: 250px;
-    padding: 20px;
-    border-radius: 10px;
-    box-sizing: border-box;
+    min-height: 220px;
+    padding: 18px;
+    border-radius: 8px;
   }
 
   .category-card-top {
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
 
   .category-index {
-    font-size: 11px;
-  }
-
-  .category-arrow {
-    width: 38px;
-    height: 38px;
-    font-size: 18px;
-  }
-
-  .category-card-content {
-    width: 100%;
-    min-width: 0;
-    margin-bottom: 22px;
-  }
-
-  .category-card-content h3 {
-    max-width: 100%;
-    font-size: 24px;
-    line-height: 1.15;
-    overflow-wrap: anywhere;
-  }
-
-  .category-card-content p {
-    max-width: 100%;
-    font-size: 13px;
-    line-height: 1.55;
-  }
-
-  .category-watermark {
-    top: 40px;
-    right: 8px;
-    font-size: 105px;
-  }
-
-  .category-decoration {
-    width: 65px;
-    height: 65px;
-  }
-
-  .category-card-bottom {
-    width: 100%;
-    min-width: 0;
-    padding-top: 16px;
-  }
-
-  .category-explore {
     font-size: 10px;
     letter-spacing: 1.2px;
   }
 
-  /* Touch devices don't need hover movement */
-  .category-card:hover {
-    transform: none;
-    box-shadow: none;
+  .category-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
   }
 
-  .category-card:active {
-    border-color: var(--category-color);
-    transform: scale(0.99);
+  .category-card-content {
+    margin-bottom: 20px;
+  }
+
+  .category-card-content h3 {
+    font-size: clamp(23px, 5vw, 30px);
+    line-height: 1.08;
+    letter-spacing: -0.8px;
+  }
+
+  .category-card-content p {
+    max-width: 95%;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .category-watermark {
+    right: 8px;
+    bottom: 32px;
+    font-size: 82px;
+  }
+
+  .category-decoration {
+    top: 48px;
+    right: 14px;
+    width: 54px;
+    height: 54px;
+  }
+
+  .category-card::before {
+    top: 45px;
+    right: -18px;
+    width: 110px;
+    height: 110px;
+  }
+
+  .category-card-bottom {
+    gap: 8px;
+    padding-top: 11px;
+  }
+
+  .category-card-bottom::before {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .category-explore {
+    gap: 4px;
+    font-size: 9px;
+    letter-spacing: 0.7px;
   }
 }
 
-@media (max-width: 360px) {
+/* SMALL PHONES */
+
+@media (max-width: 480px) {
+
   .category-card {
-    padding: 16px;
-    min-height: 235px;
+    min-height: 205px;
+    padding: 15px;
+  }
+
+  .category-card-top {
+    margin-bottom: 17px;
+  }
+
+  .category-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .category-card-content h3 {
+    font-size: clamp(22px, 6vw, 27px);
+  }
+
+  .category-card-content p {
+    font-size: 11.5px;
+  }
+
+  .category-watermark {
+    font-size: 72px;
+  }
+
+  .category-card-bottom::before {
+    font-size: 7px;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 350px) {
+
+  .category-card {
+    min-height: 190px;
+    padding: 12px;
   }
 
   .category-card-content h3 {
     font-size: 22px;
   }
 
-  .category-watermark {
-    font-size: 90px;
+  .category-card-content p {
+    font-size: 11px;
+  }
+
+  .category-card-bottom {
+    flex-wrap: wrap;
+  }
+}
+
+/* TOUCH DEVICES */
+
+@media (hover: none) {
+
+  .category-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .category-card:hover h3 {
+    transform: none;
+  }
+
+  .category-card:hover .category-arrow {
+    transform: none;
   }
 }

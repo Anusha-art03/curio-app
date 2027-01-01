@@ -1,1135 +1,3340 @@
-.app {
-  min-height: 100vh;
-}
+/* =========================================
+   CURIO — DIGITAL MUSEUM & RESEARCH ARCHIVE
+   COMPLETE APP.CSS
+   ========================================= */
 
-.discovery-result {
-  padding: 20px 64px 0;
-  scroll-margin-top: 30px;
-}
+:root {
+  --museum-midnight: #0d1117;
+  --museum-slate: #121821;
+  --museum-raised: #18202b;
 
-.categories-section {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 40px 64px 120px;
-}
+  --museum-paper: #f7f4eb;
+  --museum-paper-dark: #242424;
 
-.categories-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 30px;
-  margin-bottom: 55px;
-}
+  --museum-orange: #ff5500;
+  --museum-gold: #ffd166;
 
-.section-eyebrow {
-  color: #777;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
+  --museum-muted: #969da8;
+  --museum-border: #252d38;
+  --museum-border-strong: #394352;
 
-.categories-heading h2 {
-  margin: 18px 0 0;
-  color: #f5f5f5;
+  --museum-serif: Georgia, "Times New Roman", serif;
+  --museum-sans: Inter, Arial, sans-serif;
+  --museum-mono: "IBM Plex Mono", Consolas, monospace;
 
-  font-size: clamp(38px, 6vw, 75px);
-  line-height: 1;
-  letter-spacing: -0.06em;
-}
-
-.categories-heading h2 span {
-  color: #c8f36a;
-}
-
-.categories-heading > p {
-  max-width: 270px;
-  margin: 0;
-
-  color: #858585;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.categories-grid {
-  display: grid;
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.footer {
-  border-top: 1px solid #252525;
-}
-
-.footer-inner {
-  max-width: 1440px;
-  min-height: 180px;
-  margin: 0 auto;
-  padding: 45px 64px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-}
-
-.footer-logo {
-  color: #f5f5f5;
-  font-size: 28px;
-  font-weight: 900;
-  letter-spacing: -2px;
-}
-
-.footer-logo span {
-  color: #c8f36a;
-}
-
-.footer-inner p {
-  margin: 8px 0 0;
-  color: #777;
-  font-size: 13px;
-}
-
-.footer-note {
-  color: #777;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-}
-
-@media (max-width: 900px) {
-  .categories-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .discovery-result {
-    padding: 20px 0 0;
-  }
-
-  .categories-section {
-    padding: 30px 24px 80px;
-  }
-
-  .categories-heading {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-bottom: 35px;
-  }
-
-  .categories-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-inner {
-    padding: 35px 24px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  --museum-max: 1600px;
 }
 
 /* =========================================
-   CURIO — CATEGORY SECTION FIX
-========================================= */
+   RESET
+   ========================================= */
 
-.app .categories-section {
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--museum-midnight);
+  color: var(--museum-paper);
+  font-family: var(--museum-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--museum-orange);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--museum-orange);
+  color: var(--museum-midnight);
+}
+
+/* =========================================
+   APPLICATION
+   ========================================= */
+
+.museum-app {
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    var(--museum-midnight);
+
+  background-size:
+    48px 48px,
+    48px 48px,
+    auto;
+}
+
+/* =========================================
+   COMMAND BAR
+   ========================================= */
+
+.museum-commandbar {
+  width: min(100%, var(--museum-max));
+  min-height: 49px;
+
+  margin: 0 auto;
+  padding: 7px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  border-bottom: 1px solid var(--museum-border);
+
+  background: var(--museum-midnight);
+}
+
+.museum-command-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--museum-muted);
+
+  font-family: var(--museum-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.museum-live-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--museum-orange);
+
+  box-shadow: 0 0 8px #ff550090;
+}
+
+.museum-command-divider {
+  width: 1px;
+  height: 12px;
+
+  background: var(--museum-border-strong);
+}
+
+.museum-surprise {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  min-width: 180px;
+  min-height: 36px;
+
+  padding: 0 12px;
+
+  border: 1px solid var(--museum-orange);
+  background: var(--museum-orange);
+
+  color: var(--museum-midnight);
+
+  font-family: var(--museum-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+
+  cursor: pointer;
+
+  box-shadow: 0 0 16px #ff550035;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.museum-surprise > span:first-child {
+  font-size: 19px;
+}
+
+.museum-surprise > span:last-child {
+  font-size: 17px;
+}
+
+.museum-surprise:hover {
+  transform: translateY(-2px);
+
+  background: var(--museum-gold);
+  border-color: var(--museum-gold);
+
+  box-shadow: 0 0 25px #ffd16645;
+}
+
+.museum-surprise:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   MAIN
+   ========================================= */
+
+.museum-main {
+  width: min(100%, var(--museum-max));
+  margin: 0 auto;
+}
+
+/* =========================================
+   WORKSPACE
+   ========================================= */
+
+.museum-workspace {
+  display: grid;
+
+  grid-template-columns:
+    minmax(205px, 0.85fr)
+    minmax(480px, 2.5fr)
+    minmax(205px, 0.85fr);
+
+  align-items: start;
+
+  min-height: 650px;
+
+  border-bottom: 1px solid var(--museum-border);
+}
+
+/* =========================================
+   LEFT AND RIGHT PANELS
+   ========================================= */
+
+.museum-explorer,
+.museum-queue {
+  min-width: 0;
+  min-height: 100%;
+
+  background: var(--museum-slate);
+}
+
+.museum-explorer {
+  border-right: 1px solid var(--museum-border);
+}
+
+.museum-queue {
+  border-left: 1px solid var(--museum-border);
+}
+
+/* =========================================
+   CENTER — RESEARCH COLUMN
+   ========================================= */
+
+.museum-paper-column {
+  min-width: 0;
+
+  padding: 16px 22px 22px;
+
+  background: var(--museum-midnight);
+}
+
+.museum-paper-status,
+.museum-paper-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  color: var(--museum-muted);
+
+  font-family: var(--museum-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.museum-paper-status {
+  margin-bottom: 12px;
+}
+
+.museum-paper-status > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--museum-paper);
+}
+
+.museum-paper-status i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--museum-orange);
+
+  box-shadow: 0 0 9px #ff550080;
+}
+
+.museum-paper-index {
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   DIAGONAL RESEARCH STAGE
+   ========================================= */
+
+.museum-paper-stage {
+  position: relative;
+
+  min-width: 0;
+
+  animation:
+    museum-file-enter
+    340ms cubic-bezier(.2, .7, .3, 1)
+    both;
+}
+
+@keyframes museum-file-enter {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(12px)
+      rotate(-0.35deg);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      rotate(0);
+  }
+}
+
+/* Convert existing overlay into embedded card */
+
+.museum-paper-stage .research-overlay {
+  position: static;
+  inset: auto;
+
   display: block;
 
   width: 100%;
-  max-width: 1440px;
+  height: auto;
+  max-height: none;
 
-  margin: 0 auto;
-  padding: 90px 64px 120px;
+  padding: 0;
 
-  box-sizing: border-box;
+  background: transparent;
+
+  overflow: visible;
+
+  backdrop-filter: none;
 }
 
-/* SECTION HEADER */
+/* Keep the actual archival paper */
 
-.app .categories-heading {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: flex-end;
+.museum-paper-stage .research-paper {
+  position: relative;
 
   width: 100%;
-  margin-bottom: 60px;
-  gap: 40px;
+  max-width: 100%;
+  max-height: none;
+
+  margin: 0;
+
+  overflow: visible;
+
+  border-radius: 0;
+
+  background: var(--museum-paper);
+  color: var(--museum-paper-dark);
+
+  box-shadow:
+    0 2px 2px #00000035,
+    0 14px 35px #00000055,
+    0 0 40px #f7f4eb08;
 }
 
-.app .section-eyebrow {
-  display: inline-block;
+/* =========================================
+   DESKTOP PAPER — EDITORIAL GRID
+   ========================================= */
 
-  color: #777;
+@media (min-width: 1001px) {
+
+  .museum-paper-stage .research-paper {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, 0.85fr);
+
+    grid-template-areas:
+      "header header"
+      "meta meta"
+      "index index"
+      "title title"
+      "intro intro"
+      "visual notes"
+      "investigation notes"
+      "footer footer"
+      "endnote endnote";
+
+    column-gap: 24px;
+
+    padding: 26px;
+  }
+
+  .museum-paper-stage .research-diagram,
+  .museum-paper-stage .research-visual {
+    min-height: 190px;
+  }
+
+  .museum-paper-stage .research-notes {
+    padding: 15px;
+
+    background: #ffd166;
+    border: 1px solid #242424;
+
+    color: #242424;
+  }
+}
+
+/* =========================================
+   PAPER CONTROLS
+   ========================================= */
+
+.museum-paper-stage .research-close {
+  color: #242424;
+}
+
+.museum-paper-stage .research-close:hover {
+  color: var(--museum-orange);
+}
+
+/* =========================================
+   EMPTY STATE
+   ========================================= */
+
+.museum-empty {
+  min-height: 470px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 35px;
+
+  background: var(--museum-paper);
+  color: var(--museum-paper-dark);
+}
+
+.museum-empty > span {
+  color: #8a4a32;
+
+  font-family: var(--museum-mono);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
 }
 
-.app .categories-heading h2 {
-  margin: 22px 0 0;
+.museum-empty h2 {
+  margin: 18px 0 30px;
 
-  color: #f5f5f5;
-  font-size: clamp(42px, 5.5vw, 78px);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.06em;
+  font-family: var(--museum-serif);
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
 }
 
-.app .categories-heading h2 span {
-  color: #c8f36a;
+.museum-empty button {
+  padding: 13px 17px;
+
+  border: 0;
+  background: var(--museum-orange);
+
+  color: var(--museum-midnight);
+
+  font-family: var(--museum-mono);
+  font-weight: 700;
+
+  cursor: pointer;
 }
 
-.app .categories-heading > p {
-  max-width: 270px;
-  margin: 0 0 5px;
+/* =========================================
+   MOBILE NAV
+   ========================================= */
 
-  color: #858585;
-  font-size: 15px;
-  font-weight: 400;
+.museum-mobile-nav {
+  display: none;
+}
+
+/* =========================================
+   ARCHIVE CATEGORIES
+   ========================================= */
+
+.museum-categories {
+  padding: 70px 28px;
+
+  border-bottom: 1px solid var(--museum-border);
+
+  background: var(--museum-midnight);
+}
+
+.museum-categories .categories-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+
+  margin-bottom: 28px;
+}
+
+.museum-categories .section-eyebrow {
+  color: var(--museum-orange);
+
+  font-family: var(--museum-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.museum-categories .categories-heading h2 {
+  margin: 10px 0 0;
+
+  color: var(--museum-paper);
+
+  font-family: var(--museum-serif);
+  font-size: clamp(35px, 5vw, 68px);
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+}
+
+.museum-categories .categories-heading h2 span {
+  color: var(--museum-orange);
+}
+
+.museum-categories .categories-heading p {
+  max-width: 300px;
+
+  color: var(--museum-muted);
+
+  font-size: 14px;
   line-height: 1.7;
 }
 
-/* ACTUAL CARD GRID */
-
-.app .categories-grid {
+.museum-categories .categories-grid {
   display: grid;
 
   grid-template-columns:
     repeat(3, minmax(0, 1fr));
 
-  gap: 18px;
-
-  width: 100%;
-  align-items: stretch;
+  gap: 12px;
 }
 
-/* CARD SIZE CONTROL */
+/* =========================================
+   FOOTER
+   ========================================= */
 
-.app .categories-grid .category-card {
-  width: 100%;
-  min-width: 0;
-  min-height: 265px;
-
-  padding: 26px;
-
-  box-sizing: border-box;
-}
-
-/* TABLET */
-
-@media (max-width: 1000px) {
-  .app .categories-section {
-    padding: 70px 36px 90px;
-  }
-
-  .app .categories-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 650px) {
-  .app .categories-section {
-    padding: 60px 20px 80px;
-  }
-
-  .app .categories-heading {
-    flex-direction: column;
-    align-items: flex-start;
-
-    margin-bottom: 35px;
-    gap: 20px;
-  }
-
-  .app .categories-heading h2 {
-    font-size: 44px;
-  }
-
-  .app .categories-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .app .categories-grid .category-card {
-    min-height: 235px;
-    padding: 22px;
-  }
-}
-
-/* TOPIC PANEL SCREEN FIT */
-
-.app .discovery-result {
-  width: 100%;
-  max-width: 1440px;
-
-  margin: 0 auto;
-  padding: 20px 64px 0;
-
-  box-sizing: border-box;
-  scroll-margin-top: 15px;
-}
-
-@media (min-width: 801px)
-  and (max-height: 850px) {
-  .app .discovery-result {
-    padding: 14px 48px 0;
-  }
-}
-
-@media (max-width: 800px) {
-  .app .discovery-result {
-    padding: 15px 20px 0;
-  }
-}
-
-/* =====================================
-   CURIO — FULLSCREEN DISCOVERY MODE
-===================================== */
-
-.app .discovery-result {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin: 0;
+.museum-footer {
   padding: 28px;
 
-  overflow-y: auto;
+  background: var(--museum-midnight);
 
-  background:
-    radial-gradient(
-      circle at 20% 20%,
-      rgba(200, 243, 106, 0.045),
-      transparent 38%
-    ),
-    #101010;
-
-  animation: discovery-enter 0.35s ease both;
+  border-top: 1px solid var(--museum-border);
 }
 
-@keyframes discovery-enter {
-  from {
-    opacity: 0;
-    transform: scale(0.985);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Fullscreen card */
-
-.app .discovery-result .topic-card {
-  width: 100%;
-  max-width: 1450px;
-  max-height: calc(100dvh - 56px);
+.museum-footer .footer-inner {
+  max-width: var(--museum-max);
 
   margin: auto;
-  padding: 28px 34px;
 
-  overflow-y: auto;
-
-  border: 1px solid #30302d;
-  border-radius: 22px;
-
-  background: #151515;
-
-  scrollbar-width: thin;
-  scrollbar-color: #383838 transparent;
-}
-
-/* Top bar */
-
-.app .discovery-result .topic-card-top {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-
-  margin-bottom: 25px;
-  padding-bottom: 18px;
-
-  border-bottom: 1px solid #292929;
+  gap: 20px;
 }
 
-/* Close button */
+.museum-footer .footer-logo {
+  color: var(--museum-paper);
 
-.app .discovery-result .topic-close {
-  width: 44px;
-  height: 44px;
-
-  display: grid;
-  place-items: center;
-
-  flex-shrink: 0;
-
-  border: 1px solid #333;
-  border-radius: 50%;
-
-  background: #1c1c1c;
-  color: #fff;
-
-  font-size: 22px;
-  cursor: pointer;
-
-  transition: 0.25s ease;
-}
-
-.app .discovery-result .topic-close:hover {
-  background: #c8f36a;
-  color: #101010;
-  border-color: #c8f36a;
-
-  transform: rotate(90deg);
-}
-
-/* Main two-column layout */
-
-.app .discovery-result .topic-card-body {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  align-items: stretch;
-
-  gap: 34px;
-}
-
-/* Left side */
-
-.app .discovery-result .topic-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-
-  min-width: 0;
-  padding: 15px 10px;
-}
-
-.app .discovery-result .topic-eyebrow {
-  color: #858585;
-
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-
-  margin-bottom: 14px;
-}
-
-.app .discovery-result .topic-main h2 {
-  max-width: 650px;
-
-  margin: 0 0 18px;
-
-  color: #f5f5f2;
-
-  font-size: clamp(38px, 5vw, 76px);
-  font-weight: 750;
-  line-height: 0.98;
-  letter-spacing: -3px;
-
-  overflow-wrap: anywhere;
-}
-
-.app .discovery-result .topic-hook {
-  max-width: 480px;
-
-  margin: 0;
-
-  color: #a5a5a5;
-
-  font-size: clamp(15px, 1.5vw, 20px);
-  line-height: 1.6;
-}
-
-/* Actions */
-
-.app .discovery-result .topic-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-
-  margin-top: 30px;
-}
-
-.app .discovery-result .topic-actions button {
-  min-height: 46px;
-  padding: 0 18px;
-
-  border-radius: 10px;
-
-  font-size: 13px;
-  font-weight: 600;
-
-  cursor: pointer;
-  transition: 0.25s ease;
-}
-
-.app .discovery-result .topic-save {
-  border: 1px solid #363636;
-  background: #202020;
-  color: #fff;
-}
-
-.app .discovery-result .topic-save:hover {
-  border-color: #c8f36a;
-  color: #c8f36a;
-}
-
-.app .discovery-result .topic-next {
-  border: 1px solid #c8f36a;
-  background: #c8f36a;
-  color: #101010;
-}
-
-.app .discovery-result .topic-next:hover {
-  background: #dcff9d;
-  transform: translateY(-2px);
-}
-
-/* Right side */
-
-.app .discovery-result .topic-resources {
-  min-width: 0;
-
-  padding: 20px;
-
-  border: 1px solid #292929;
-  border-radius: 16px;
-
-  background: #191919;
-}
-
-.app .discovery-result .topic-resources-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 10px;
-
-  margin-bottom: 15px;
-
-  color: #c8f36a;
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.5px;
-}
-
-.app .discovery-result .topic-resource-list {
-  display: grid;
-  gap: 7px;
-}
-
-/* Resource cards */
-
-.app .discovery-result .topic-resource {
-  display: grid;
-  grid-template-columns: 32px 1fr 24px;
-  align-items: center;
-
-  gap: 12px;
-
-  min-height: 58px;
-  padding: 9px 12px;
-
-  border: 1px solid #303030;
-  border-radius: 9px;
-
-  background: #202020;
-  color: #f4f4f4;
-
-  text-decoration: none;
-
-  transition: 0.22s ease;
-}
-
-.app .discovery-result .topic-resource:hover {
-  border-color: #c8f36a;
-  background: #252a20;
-
-  transform: translateX(4px);
-}
-
-.app .discovery-result .topic-resource-number {
-  color: #c8f36a;
-
-  font-size: 12px;
+  font-family: var(--museum-serif);
+  font-size: 30px;
   font-weight: 700;
+  letter-spacing: -0.07em;
 }
 
-.app .discovery-result .topic-resource h4 {
-  margin: 0 0 3px;
-
-  font-size: 14px;
-  font-weight: 650;
+.museum-footer .footer-logo span {
+  color: var(--museum-orange);
 }
 
-.app .discovery-result .topic-resource p {
-  margin: 0;
+.museum-footer p {
+  margin: 7px 0;
 
-  color: #8d8d8d;
+  color: var(--museum-muted);
 
-  font-size: 11px;
-  line-height: 1.35;
+  font-size: 12px;
 }
 
-.app .discovery-result .topic-resource-arrow {
-  color: #c8f36a;
-  font-size: 19px;
+.museum-footer .footer-note {
+  color: var(--museum-muted);
+
+  font-family: var(--museum-mono);
+  font-size: 10px;
+  line-height: 1.6;
+
   text-align: right;
-
-  transition: transform 0.2s ease;
-}
-
-.app .discovery-result .topic-resource:hover
-.topic-resource-arrow {
-  transform: translate(2px, -2px);
-}
-
-/* Compact desktop — normal laptop screens */
-
-@media (max-height: 850px) and (min-width: 801px) {
-  .app .discovery-result {
-    padding: 18px 30px;
-  }
-
-  .app .discovery-result .topic-card {
-    max-height: calc(100dvh - 36px);
-    padding: 20px 28px;
-  }
-
-  .app .discovery-result .topic-card-top {
-    margin-bottom: 18px;
-    padding-bottom: 12px;
-  }
-
-  .app .discovery-result .topic-card-body {
-    gap: 26px;
-  }
-
-  .app .discovery-result .topic-resources {
-    padding: 14px;
-  }
-
-  .app .discovery-result .topic-resource {
-    min-height: 49px;
-    padding: 7px 10px;
-  }
-
-  .app .discovery-result .topic-resource-list {
-    gap: 5px;
-  }
-
-  .app .discovery-result .topic-actions {
-    margin-top: 22px;
-  }
-
-  .app .discovery-result .topic-main h2 {
-    font-size: clamp(36px, 4.5vw, 60px);
-  }
-}
-
-/* Small laptop screens */
-
-@media (max-height: 700px) and (min-width: 801px) {
-  .app .discovery-result {
-    align-items: flex-start;
-    padding: 12px 24px;
-  }
-
-  .app .discovery-result .topic-card {
-    max-height: none;
-  }
-}
-
-/* Mobile and tablet */
-
-@media (max-width: 800px) {
-  .app .discovery-result {
-    align-items: flex-start;
-    padding: 12px;
-  }
-
-  .app .discovery-result .topic-card {
-    max-height: none;
-    min-height: calc(100dvh - 24px);
-
-    padding: 20px 16px;
-
-    border-radius: 18px;
-  }
-
-  .app .discovery-result .topic-card-body {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .app .discovery-result .topic-main {
-    padding: 10px 2px;
-  }
-
-  .app .discovery-result .topic-main h2 {
-    font-size: clamp(36px, 9vw, 54px);
-    letter-spacing: -1.8px;
-  }
-
-  .app .discovery-result .topic-resources {
-    padding: 13px;
-  }
-
-  .app .discovery-result .topic-resource {
-    min-height: 55px;
-  }
-
-  .app .discovery-result .topic-actions {
-    margin-top: 22px;
-  }
-}
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  .app .discovery-result,
-  .app .discovery-result * {
-    animation: none !important;
-    transition: none !important;
-  }
 }
 
 /* =========================================
-   CURIO — FULLSCREEN DISCOVERY EXPERIENCE
-========================================= */
+   DESKTOP — FIXED DISCOVERY DASHBOARD
+   ONE VIEWPORT / NO NORMAL PAGE SCROLL
+   ========================================= */
 
-.app .discovery-result {
-  position: fixed;
-  inset: 0;
+@media (min-width: 1001px) {
 
-  z-index: 9999;
-
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-
-  max-width: none;
-  margin: 0;
-  padding: 24px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  overflow-y: auto;
-  overflow-x: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at 15% 20%,
-      rgba(200, 243, 106, 0.055),
-      transparent 45%
-    ),
-    radial-gradient(
-      ellipse at 85% 80%,
-      rgba(200, 243, 106, 0.035),
-      transparent 40%
-    ),
-    #101010;
-
-  animation: discovery-enter 0.4s ease both;
-}
-
-.app .discovery-result .topic-card {
-  width: min(100%, 1600px);
-  min-height: min(650px, calc(100dvh - 48px));
-  max-width: none;
-  margin: auto;
-
-  border: 1px solid #292929;
-  border-radius: 28px;
-
-  background: #151515;
-
-  box-shadow:
-    0 0 100px rgba(0, 0, 0, 0.45),
-    inset 0 0 80px rgba(255, 255, 255, 0.01);
-
-  animation: discovery-card-enter 0.45s
-    cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Smooth entrance */
-
-@keyframes discovery-enter {
-  from {
-    opacity: 0;
-    backdrop-filter: blur(0);
-  }
-
-  to {
-    opacity: 1;
-    backdrop-filter: blur(20px);
-  }
-}
-
-@keyframes discovery-card-enter {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(0.975);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Desktop */
-
-@media (min-width: 1000px) {
-  .app .discovery-result {
-    padding: 30px 45px;
-  }
-
-  .app .discovery-result .topic-card {
-    min-height: min(
-      700px,
-      calc(100dvh - 60px)
-    );
-  }
-}
-
-/* Smaller laptop */
-
-@media (max-height: 800px) {
-  .app .discovery-result {
-    padding: 20px 35px;
-  }
-
-  .app .discovery-result .topic-card {
-    min-height: calc(100dvh - 40px);
-  }
-}
-
-/* Mobile */
-
-@media (max-width: 768px) {
-  .app .discovery-result {
-    align-items: flex-start;
-    padding: 12px;
-  }
-
-  .app .discovery-result .topic-card {
-    min-height: calc(100dvh - 24px);
-    border-radius: 20px;
-  }
-}
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  .app .discovery-result,
-  .app .discovery-result .topic-card {
-    animation: none;
-  }
-}
-
-/* =========================================
-   CURIO — FINAL MOBILE SCREEN FIT
-========================================= */
-
-@media (max-width: 768px) {
-
-  .app {
+  html,
+  body,
+  #root {
     width: 100%;
-    min-width: 0;
-    min-height: 100vh;
+    height: 100%;
   }
 
-  /* CATEGORY SECTION */
+  /*
+    Lock only Discover.
+    Library and Profile should not
+    inherit the dashboard height.
+  */
 
-  .app .categories-section {
-    width: 100%;
-    max-width: 100%;
-    padding: 48px 20px 60px;
-    box-sizing: border-box;
+  body:has(.museum-workspace) {
+    overflow: hidden;
   }
 
-  .app .categories-heading {
+  .museum-app:has(.museum-workspace) {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-
-    width: 100%;
-    min-width: 0;
-    margin-bottom: 30px;
-    gap: 16px;
-  }
-
-  .app .categories-heading h2 {
-    max-width: 100%;
-    margin-top: 14px;
-
-    font-size: clamp(34px, 8vw, 44px);
-    line-height: 1.05;
-    letter-spacing: -0.045em;
-
-    overflow-wrap: anywhere;
-  }
-
-  .app .categories-heading > p {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  /* ONE CARD PER ROW */
-
-  .app .categories-grid {
-    display: grid;
-
-    grid-template-columns: minmax(0, 1fr);
-
-    width: 100%;
-    min-width: 0;
-    gap: 12px;
-  }
-
-  .app .categories-grid .category-card {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-
-    padding: 20px;
-    box-sizing: border-box;
-  }
-
-  /* FULLSCREEN TOPIC PANEL */
-
-  .app .discovery-result {
-    position: fixed;
-    inset: 0;
 
     width: 100%;
     height: 100vh;
     height: 100dvh;
 
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
+    min-height: 0;
 
-    padding: 10px;
-    margin: 0;
+    overflow: hidden;
+  }
+
+  /*
+    Keep Navbar and command bar
+    at their natural height.
+  */
+
+  .museum-app:has(.museum-workspace) > :first-child {
+    flex-shrink: 0;
+  }
+
+  .museum-app:has(.museum-workspace) .museum-commandbar {
+    flex-shrink: 0;
+  }
+
+  /*
+    Main fills all remaining space.
+  */
+
+  .museum-main:has(.museum-workspace) {
+    flex: 1 1 auto;
+
+    width: min(100%, var(--museum-max));
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+  }
+
+  /*
+    Exactly three columns.
+    No extra 180px page height.
+  */
+
+  .museum-workspace {
+    display: grid;
+
+    grid-template-columns:
+      minmax(205px, 0.85fr)
+      minmax(480px, 2.5fr)
+      minmax(205px, 0.85fr);
+
+    align-items: stretch;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+
+    border-bottom: 0;
+  }
+
+  /*
+    LEFT — EXPLORER
+    Internal synchronized scrolling.
+  */
+
+  .museum-explorer {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
 
     overflow-x: hidden;
     overflow-y: auto;
 
-    box-sizing: border-box;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    scroll-behavior: auto;
+
+    overscroll-behavior: contain;
   }
 
-  .app .discovery-result .topic-card {
+  /*
+    RIGHT — DISCOVERY QUEUE
+    Internal synchronized scrolling.
+  */
+
+  .museum-queue {
+    position: relative;
+
     width: 100%;
-    max-width: 100%;
+    height: 100%;
+
     min-width: 0;
+    min-height: 0;
 
-    min-height: calc(100dvh - 20px);
-    max-height: none;
+    overflow-x: hidden;
+    overflow-y: auto;
 
-    padding: 16px;
-    margin: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    scroll-behavior: auto;
+
+    overscroll-behavior: contain;
+  }
+
+  .museum-explorer::-webkit-scrollbar,
+  .museum-queue::-webkit-scrollbar {
+    display: none;
+  }
+
+  /*
+    CENTER — STATIONARY.
+    Remove old sticky positioning.
+  */
+
+  .museum-paper-column {
+    position: relative;
+    top: auto;
+
+    align-self: stretch;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 16px 22px 12px;
+
+    overflow: hidden;
+  }
+
+  .museum-paper-status {
+    margin-bottom: 10px;
+  }
+
+  .museum-paper-index {
+    margin-top: 10px;
+  }
+
+  /*
+    Keep animation and diagonal layers.
+  */
+
+  .museum-paper-stage {
+    position: relative;
+
+    width: 100%;
+    height: auto;
+
+    min-width: 0;
+    min-height: 0;
 
     overflow: visible;
-    box-sizing: border-box;
-    border-radius: 16px;
   }
 
-  .app .discovery-result .topic-card-top {
+  /*
+    Research overlay remains embedded,
+    never becomes a fixed popup.
+  */
+
+  .museum-paper-stage .research-overlay {
+    position: static;
+    inset: auto;
+
+    display: block;
+
     width: 100%;
-    min-width: 0;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
+    height: auto;
+    max-height: none;
+
+    padding: 0;
+
+    background: transparent;
+
+    overflow: visible;
+
+    backdrop-filter: none;
   }
 
-  .app .discovery-result .topic-card-body {
+  /*
+    COMPACT PAPER ONLY.
+
+    Do not zoom the entire website.
+    Do not rotate the entire page.
+    Existing stack rotations remain.
+  */
+
+  .museum-paper-stage .research-paper {
+    zoom: 0.8;
+
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /*
+    Screenshot fix:
+    Footer was consuming dashboard height.
+    Hide only when workspace is present.
+  */
+
+  .museum-app:has(.museum-workspace)
+    .museum-footer {
+    display: none;
+  }
+}
+
+/* =========================================
+   LARGE DESKTOP
+   ========================================= */
+
+@media (min-width: 1450px) {
+
+  .museum-workspace {
+    grid-template-columns:
+      275px minmax(0, 1fr) 275px;
+  }
+
+  .museum-paper-column {
+    padding: 18px 32px 12px;
+  }
+
+  .museum-explorer .explorer-panel,
+  .museum-queue .discovery-queue {
+    padding: 26px 20px;
+  }
+}
+
+/* =========================================
+   SMALL LAPTOP
+   ========================================= */
+
+@media (min-width: 1001px)
+  and (max-width: 1200px) {
+
+  .museum-workspace {
+    grid-template-columns:
+      minmax(180px, 0.85fr)
+      minmax(430px, 2.3fr)
+      minmax(180px, 0.85fr);
+  }
+
+  .museum-paper-column {
+    padding: 14px 15px 12px;
+  }
+
+  .museum-paper-stage .research-paper {
+    zoom: 0.75;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP SCREENS
+   Fit the card vertically without
+   changing the diagonal structure.
+   ========================================= */
+
+@media (min-width: 1001px)
+  and (max-height: 850px) {
+
+  .museum-paper-column {
+    padding-top: 12px;
+    padding-bottom: 8px;
+  }
+
+  .museum-paper-status {
+    margin-bottom: 8px;
+  }
+
+  .museum-paper-index {
+    margin-top: 8px;
+  }
+
+  .museum-paper-stage .research-paper {
+    zoom: 0.72;
+  }
+}
+
+@media (min-width: 1001px)
+  and (max-height: 720px) {
+
+  .museum-paper-stage .research-paper {
+    zoom: 0.65;
+  }
+}
+
+/* =========================================
+   TABLET — RESPONSIVE PAGE FLOW
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+  .museum-workspace {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(190px, 0.38fr);
+
+    min-height: 0;
+
+    overflow: visible;
+  }
+
+  .museum-paper-column {
+    position: static;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    height: auto;
+    max-height: none;
+
+    padding: 20px;
+
+    overflow: visible;
+  }
+
+  .museum-paper-stage {
+    position: relative;
+
+    height: auto;
+    min-height: 0;
+
+    overflow: visible;
+  }
+
+  .museum-paper-stage .research-overlay {
+    position: static;
+
+    width: 100%;
+    height: auto;
+
+    padding: 0;
+
+    overflow: visible;
+  }
+
+  .museum-paper-stage .research-paper {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+  }
+
+  .museum-queue {
+    position: static;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    height: auto;
+    max-height: none;
+
+    overflow: visible;
+
+    border-left: 1px solid var(--museum-border);
+  }
+
+  .museum-explorer {
+    position: static;
+
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    height: auto;
+    max-height: none;
+
+    overflow: visible;
+
+    border-top: 1px solid var(--museum-border);
+    border-right: 0;
+  }
+
+  .museum-explorer .explorer-panel {
     display: grid;
 
-    grid-template-columns: minmax(0, 1fr);
-
-    width: 100%;
-    min-width: 0;
-    gap: 18px;
-  }
-
-  .app .discovery-result .topic-main {
-    width: 100%;
-    min-width: 0;
-    padding: 4px 0;
-    box-sizing: border-box;
-  }
-
-  .app .discovery-result .topic-main h2 {
-    width: 100%;
-    max-width: 100%;
-    margin-bottom: 14px;
-
-    font-size: clamp(30px, 8vw, 48px);
-    line-height: 1.05;
-    letter-spacing: -1px;
-
-    overflow-wrap: anywhere;
-  }
-
-  .app .discovery-result .topic-hook {
-    width: 100%;
-    max-width: 100%;
-
-    font-size: 15px;
-    line-height: 1.6;
-
-    overflow-wrap: anywhere;
-  }
-
-  /* TOPIC ACTION BUTTONS */
-
-  .app .discovery-result .topic-actions {
-    display: flex;
-    flex-wrap: wrap;
-
-    width: 100%;
-    min-width: 0;
-    margin-top: 18px;
-    gap: 8px;
-  }
-
-  .app .discovery-result .topic-actions button {
-    flex: 1 1 120px;
-
-    min-width: 0;
-    min-height: 44px;
-    padding: 8px 10px;
-
-    box-sizing: border-box;
-  }
-
-  /* RESOURCE LINKS */
-
-  .app .discovery-result .topic-resources {
-    width: 100%;
-    min-width: 0;
-    padding: 12px;
-
-    box-sizing: border-box;
-    border-radius: 12px;
-  }
-
-  .app .discovery-result .topic-resource-list {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .app .discovery-result .topic-resource {
     grid-template-columns:
-      24px minmax(0, 1fr) 20px;
+      repeat(2, minmax(0, 1fr));
 
+    align-items: start;
+
+    gap: 20px;
+
+    padding: 22px;
+  }
+
+  .museum-explorer .explorer-header {
+    grid-column: 1 / -1;
+  }
+
+  .museum-categories .categories-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 760px) {
+
+  .museum-commandbar {
+    min-height: 48px;
+
+    padding: 6px 12px;
+  }
+
+  .museum-command-info {
+    gap: 6px;
+
+    font-size: 8px;
+  }
+
+  .museum-session,
+  .museum-command-divider {
+    display: none;
+  }
+
+  .museum-surprise {
+    min-width: 128px;
+    min-height: 34px;
+
+    gap: 5px;
+
+    padding: 0 7px;
+
+    font-size: 9px;
+  }
+
+  .museum-surprise > span:first-child {
+    font-size: 14px;
+  }
+
+  .museum-surprise > span:last-child {
+    font-size: 13px;
+  }
+
+  .museum-workspace {
+    display: block;
+
+    min-height: 0;
+
+    overflow: visible;
+  }
+
+  .museum-explorer,
+  .museum-queue,
+  .museum-paper-column {
+    display: none;
+
+    min-height: 0;
+
+    border: 0;
+  }
+
+  .museum-explorer.mobile-visible,
+  .museum-queue.mobile-visible,
+  .museum-paper-column.mobile-visible {
+    display: block;
+  }
+
+  .museum-paper-column {
+    height: auto;
+
+    padding: 12px 10px 16px;
+  }
+
+  .museum-paper-status,
+  .museum-paper-index {
+    font-size: 8px;
+  }
+
+  .museum-paper-stage {
+    height: auto;
+
+    min-height: 0;
+  }
+
+  .museum-paper-stage .research-overlay {
     width: 100%;
-    min-width: 0;
+    height: auto;
+
+    padding: 0;
+
+    overflow: visible;
+  }
+
+  .museum-paper-stage .research-paper {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+
+    padding: 18px;
+  }
+
+  /*
+    Mobile tab navigation
+  */
+
+  .museum-mobile-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    background: var(--museum-slate);
+
+    border-top:
+      1px solid var(--museum-border-strong);
+
+    border-bottom:
+      1px solid var(--museum-border);
+  }
+
+  .museum-mobile-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
     min-height: 54px;
 
-    gap: 8px;
-    padding: 8px;
+    background: transparent;
 
-    box-sizing: border-box;
+    border: 0;
+
+    border-right:
+      1px solid var(--museum-border);
+
+    color: var(--museum-muted);
+
+    font-family: var(--museum-mono);
+    font-size: 9px;
+
+    cursor: pointer;
   }
 
-  .app .discovery-result .topic-resource h4,
-  .app .discovery-result .topic-resource p {
-    overflow-wrap: anywhere;
+  .museum-mobile-nav button:last-child {
+    border-right: 0;
   }
 
-  /* FOOTER */
+  .museum-mobile-nav button span {
+    font-size: 9px;
+  }
 
-  .footer-inner {
-    width: 100%;
-    min-height: auto;
-    padding: 30px 20px;
+  .museum-mobile-nav button.active {
+    color: var(--museum-orange);
 
+    background: #ff55000a;
+
+    box-shadow:
+      inset 0 2px var(--museum-orange);
+  }
+
+  /*
+    Categories
+  */
+
+  .museum-categories {
+    padding: 42px 15px;
+  }
+
+  .museum-categories .categories-heading {
+    display: block;
+  }
+
+  .museum-categories .categories-heading p {
+    margin-top: 14px;
+  }
+
+  .museum-categories .categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /*
+    Footer
+  */
+
+  .museum-footer {
+    padding: 20px 15px 65px;
+  }
+
+  .museum-footer .footer-inner {
+    align-items: flex-start;
+  }
+
+  .museum-footer .footer-note {
+    max-width: 120px;
+
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 370px) {
+
+  .museum-command-info {
+    font-size: 7px;
+  }
+
+  .museum-surprise {
+    min-width: 112px;
+
+    font-size: 8px;
+  }
+
+  .museum-paper-column {
+    padding-inline: 6px;
+  }
+
+  .museum-paper-stage .research-paper {
+    padding: 14px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .museum-app *,
+  .museum-app *::before,
+  .museum-app *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   CURIO — DISCOVER ARCHIVE EXPERIENCE
+   Does not modify research workspace
+   ========================================= */
+
+.museum-categories {
+  position: relative;
+
+  padding: 42px 28px 65px;
+
+  background:
+    radial-gradient(
+      circle at 95% 5%,
+      #ff550012,
+      transparent 28%
+    ),
+    #0d1117;
+
+  overflow: hidden;
+}
+
+/* Editorial heading */
+
+.museum-categories .categories-heading {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(200px, .6fr)
+    auto;
+
+  align-items: end;
+  gap: 28px;
+
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+
+  border-bottom: 1px solid #29303a;
+}
+
+.museum-categories .section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #ff6840;
+
+  font-family: var(--museum-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.museum-categories .section-eyebrow::before {
+  content: "";
+
+  width: 8px;
+  height: 8px;
+
+  background: #ff5500;
+  border-radius: 50%;
+
+  box-shadow: 0 0 14px #ff550080;
+}
+
+.museum-categories .categories-heading h2 {
+  max-width: 750px;
+
+  margin: 12px 0 0;
+
+  color: #f7f4eb;
+
+  font-family: var(--museum-serif);
+  font-size: clamp(43px, 5.2vw, 78px);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.07em;
+}
+
+.museum-categories .categories-heading h2 span {
+  color: #ff5500;
+}
+
+.museum-categories .categories-heading p {
+  max-width: 270px;
+
+  margin: 0;
+
+  color: #a8b1c0;
+
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Category collection grid */
+
+.museum-categories .categories-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 14px;
+}
+
+/* Subtle collection label */
+
+.museum-categories .categories-grid::before {
+  content: "THE COLLECTION — FOLLOW YOUR CURIOSITY";
+
+  grid-column: 1 / -1;
+
+  color: #858f9f;
+
+  font-family: var(--museum-mono);
+  font-size: 10px;
+  letter-spacing: 1.6px;
+
+  padding-bottom: 2px;
+}
+
+/* Optional buttons in archive heading */
+
+.museum-categories .categories-heading button {
+  min-height: 44px;
+
+  padding: 10px 16px;
+
+  background: transparent;
+
+  border: 1px solid #46505e;
+  border-radius: 5px;
+
+  color: #f7f4eb;
+
+  font-family: var(--museum-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .7px;
+
+  cursor: pointer;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.museum-categories .categories-heading button:hover {
+  background: #ff5500;
+  border-color: #ff5500;
+
+  color: #0d1117;
+
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .museum-categories {
+    padding: 35px 22px 50px;
+  }
+
+  .museum-categories .categories-heading {
+    grid-template-columns: 1fr auto;
+  }
+
+  .museum-categories .categories-heading p {
+    grid-column: 1;
+  }
+
+  .museum-categories .categories-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .museum-categories {
+    padding: 30px 15px 45px;
+  }
+
+  .museum-categories .categories-heading {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 
-    gap: 18px;
-    box-sizing: border-box;
+    gap: 16px;
+
+    margin-bottom: 24px;
+    padding-bottom: 20px;
   }
 
-  .footer-note {
-    max-width: 100%;
-    line-height: 1.6;
+  .museum-categories .categories-heading h2 {
+    font-size: clamp(40px, 10vw, 58px);
+  }
+
+  .museum-categories .categories-heading p {
+    font-size: 14px;
+  }
+
+  .museum-categories .categories-grid {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+}
+
+
+
+/* =========================================
+   CURIO — FINAL DISCOVERY DASHBOARD
+   FULL VIEWPORT RESEARCH EXPERIENCE
+   ========================================= */
+
+@media (min-width: 1001px) {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+  }
+
+  body:has(.museum-workspace) {
+    overflow: hidden;
+  }
+
+  .museum-app:has(.museum-workspace) {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Navbar + command bar */
+
+  .museum-app:has(.museum-workspace) > :first-child,
+  .museum-app:has(.museum-workspace) .museum-commandbar {
+    flex-shrink: 0;
+  }
+
+  /* Main workspace */
+
+  .museum-main:has(.museum-workspace) {
+    flex: 1 1 auto;
+
+    width: min(100%, var(--museum-max));
+
+    min-width: 0;
+    min-height: 0;
+
+    margin-inline: auto;
+
+    overflow: hidden;
+  }
+
+  /* Three-column dashboard */
+
+  .museum-workspace {
+    display: grid;
+
+    grid-template-columns:
+      minmax(200px, 0.8fr)
+      minmax(0, 3fr)
+      minmax(200px, 0.8fr);
+
+    align-items: stretch;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+    border-bottom: 0;
+  }
+
+  /* =========================================
+     SIDE PANELS
+     ========================================= */
+
+  .museum-explorer,
+  .museum-queue {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    scroll-behavior: auto;
+    overscroll-behavior: contain;
+  }
+
+  .museum-explorer::-webkit-scrollbar,
+  .museum-queue::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* =========================================
+     CENTER — MAXIMUM AVAILABLE SPACE
+     ========================================= */
+
+  .museum-paper-column {
+    position: relative;
+    top: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    align-self: stretch;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 14px 24px 12px;
+
+    overflow: hidden;
+  }
+
+  .museum-paper-status {
+    flex-shrink: 0;
+
+    margin-bottom: 10px;
+  }
+
+  .museum-paper-index {
+    flex-shrink: 0;
+
+    margin-top: 10px;
+  }
+
+  /* =========================================
+     RESEARCH STAGE
+     ========================================= */
+
+  .museum-paper-stage {
+    position: relative;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+    height: auto;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+
+    animation:
+      museum-file-enter
+      340ms cubic-bezier(.2, .7, .3, 1)
+      both;
+  }
+
+  /*
+    Entrance animation must finish
+    at exactly 0 degrees.
+  */
+
+  @keyframes museum-file-enter {
+    from {
+      opacity: 0;
+
+      transform:
+        translateY(12px)
+        rotate(-0.35deg);
+    }
+
+    to {
+      opacity: 1;
+
+      transform:
+        translateY(0)
+        rotate(0deg);
+    }
+  }
+
+  /* =========================================
+     EMBEDDED RESEARCH OVERLAY
+     ========================================= */
+
+  .museum-paper-stage .research-overlay {
+    position: relative;
+
+    inset: auto;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: transparent;
+
+    backdrop-filter: none;
+  }
+
+  /* =========================================
+     FRONT PAPER — STRAIGHT / FULL SIZE
+     ========================================= */
+
+  .museum-paper-stage .research-paper {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+
+    zoom: 1;
+
+    transform: rotate(0deg);
+    transform-origin: center;
+
+    align-content: start;
+
+    padding: clamp(22px, 2.4vw, 38px);
+
+    column-gap: clamp(18px, 2vw, 32px);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    border-radius: 0;
+
+    background: var(--museum-paper);
+    color: var(--museum-paper-dark);
+
+    box-shadow:
+      0 2px 2px #00000035,
+      0 14px 35px #00000055,
+      0 0 40px #f7f4eb08;
+  }
+
+  /* Internal paper scrollbar */
+
+  .museum-paper-stage
+  .research-paper::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .museum-paper-stage
+  .research-paper::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .museum-paper-stage
+  .research-paper::-webkit-scrollbar-thumb {
+    background: #c7bfb0;
+    border-radius: 10px;
+  }
+
+  /* =========================================
+     EDITORIAL RESEARCH GRID
+     ========================================= */
+
+  .museum-paper-stage .research-paper {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, 0.85fr);
+
+    grid-template-areas:
+      "header header"
+      "meta meta"
+      "index index"
+      "title title"
+      "intro intro"
+      "visual notes"
+      "investigation notes"
+      "footer footer"
+      "endnote endnote";
+  }
+
+  .museum-paper-stage .research-diagram,
+  .museum-paper-stage .research-visual {
+    min-height: 190px;
+  }
+
+  .museum-paper-stage .research-notes {
+    padding: 15px;
+
+    background: #ffd166;
+
+    border: 1px solid #242424;
+
+    color: #242424;
+  }
+
+  .museum-paper-stage .research-close {
+    color: #242424;
+  }
+
+  .museum-paper-stage .research-close:hover {
+    color: var(--museum-orange);
+  }
+
+  /* Footer only hidden in dashboard */
+
+  .museum-app:has(.museum-workspace)
+  .museum-footer {
+    display: none;
+  }
+}
+
+/* =========================================
+   SMALL LAPTOP
+   ========================================= */
+
+@media (min-width: 1001px)
+and (max-width: 1200px) {
+
+  .museum-workspace {
+    grid-template-columns:
+      minmax(180px, 0.8fr)
+      minmax(0, 3fr)
+      minmax(180px, 0.8fr);
+  }
+
+  .museum-paper-column {
+    padding: 12px 15px 10px;
+  }
+
+  .museum-paper-stage .research-paper {
+    padding: 22px;
+
+    column-gap: 18px;
+
+    zoom: 1;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP SCREENS
+   NO WEBSITE OR CARD ZOOM
+   ========================================= */
+
+@media (min-width: 1001px)
+and (max-height: 850px) {
+
+  .museum-paper-column {
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+
+  .museum-paper-status {
+    margin-bottom: 8px;
+  }
+
+  .museum-paper-index {
+    margin-top: 8px;
+  }
+
+  .museum-paper-stage .research-paper {
+    padding-block: 22px;
+
+    zoom: 1;
+  }
+}
+
+@media (min-width: 1001px)
+and (max-height: 720px) {
+
+  .museum-paper-column {
+    padding-top: 8px;
+    padding-bottom: 6px;
+  }
+
+  .museum-paper-status {
+    margin-bottom: 6px;
+  }
+
+  .museum-paper-index {
+    margin-top: 6px;
+  }
+
+  .museum-paper-stage .research-paper {
+    padding: 20px 24px;
+
+    zoom: 1;
+  }
+}
+
+/* =========================================
+   LARGE DESKTOP
+   ========================================= */
+
+@media (min-width: 1450px) {
+
+  .museum-workspace {
+    grid-template-columns:
+      275px minmax(0, 1fr) 275px;
+  }
+
+  .museum-paper-column {
+    padding: 18px 32px 14px;
+  }
+
+  .museum-explorer .explorer-panel,
+  .museum-queue .discovery-queue {
+    padding: 26px 20px;
+  }
+}
+
+/* =========================================
+   CURIO — PERFECT FIT DASHBOARD
+   NO SCROLLBAR / FULL VIEWPORT
+   ========================================= */
+
+@media (min-width: 1001px) {
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .museum-app:has(.museum-workspace) {
+    display: flex;
+    flex-direction: column;
+
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+
+    overflow: hidden;
+  }
+
+  .museum-app:has(.museum-workspace) > :first-child,
+  .museum-commandbar {
+    flex: 0 0 auto;
+  }
+
+  .museum-main:has(.museum-workspace) {
+    flex: 1 1 0;
+
+    height: 0;
+    min-height: 0;
+
+    overflow: hidden;
+  }
+
+  .museum-workspace {
+    display: grid;
+
+    grid-template-columns:
+      minmax(200px, 0.85fr)
+      minmax(0, 2.5fr)
+      minmax(200px, 0.85fr);
+
+    height: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+  }
+
+  /* LEFT AND RIGHT PANELS */
+
+  .museum-explorer,
+  .museum-queue {
+    height: 100%;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+  }
+
+  .museum-explorer::-webkit-scrollbar,
+  .museum-queue::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* CENTER COLUMN */
+
+  .museum-paper-column {
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+    min-height: 0;
+
+    padding: 12px 18px;
+
+    overflow: hidden;
+  }
+
+  .museum-paper-status,
+  .museum-paper-index {
+    flex: 0 0 auto;
+  }
+
+  /* PAPER STAGE */
+
+  .museum-paper-stage {
+    position: relative;
+
+    flex: 1 1 0;
+
+    width: 100%;
+    height: 0;
+    min-height: 0;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+
+    transform: none;
+  }
+
+  .museum-paper-stage .research-overlay {
+    position: static;
+
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    background: transparent;
+  }
+
+  /* ACTUAL RESEARCH PAPER */
+
+  .museum-paper-stage .research-paper {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 18px;
+
+    overflow: hidden;
+
+    zoom: 1;
+    transform: rotate(0deg);
+
+    border-radius: 0;
+
+    box-shadow:
+      0 2px 2px #00000035,
+      0 14px 35px #00000055,
+      0 0 40px #f7f4eb08;
+  }
+
+  /* DIAGRAM AND CONTENT COMPACT */
+
+  .museum-paper-stage .research-diagram,
+  .museum-paper-stage .research-visual {
+    min-height: 0;
+  }
+
+  .museum-paper-stage .research-paper p {
+    margin-block: 5px;
+  }
+
+  .museum-paper-stage .research-paper h1,
+  .museum-paper-stage .research-paper h2,
+  .museum-paper-stage .research-paper h3 {
+    margin-block: 7px;
+  }
+
+  /* NO FOOTER IN DISCOVER DASHBOARD */
+
+  .museum-app:has(.museum-workspace)
+    .museum-footer {
+    display: none;
+  }
+}
+
+/* SHORT LAPTOP SCREENS */
+
+@media (min-width: 1001px)
+  and (max-height: 800px) {
+
+  .museum-paper-column {
+    padding: 8px 14px;
+  }
+
+  .museum-paper-status {
+    margin-bottom: 5px;
+  }
+
+  .museum-paper-index {
+    margin-top: 5px;
+  }
+
+  .museum-paper-stage .research-paper {
+    padding: 14px;
+
+    column-gap: 14px;
+    row-gap: 3px;
+  }
+
+  .museum-paper-stage .research-paper p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .museum-paper-stage .research-paper h1 {
+    font-size: clamp(24px, 3vw, 42px);
+  }
+
+  .museum-paper-stage .research-diagram,
+  .museum-paper-stage .research-visual {
+    min-height: 0;
+    max-height: 125px;
+  }
+}
+
+/* =========================================
+   CURIO — DISCOVER ARCHIVE SCROLL FIX
+   ONLY NAVBAR DISCOVER PAGE
+   ========================================= */
+
+.museum-app.museum-category-page {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Navbar stays fixed in layout */
+
+.museum-category-page > :first-child {
+  flex: 0 0 auto;
+}
+
+/* Main fills remaining viewport */
+
+.museum-category-page > .museum-category-main {
+  display: flex;
+
+  flex: 1 1 0;
+  flex-direction: column;
+
+  width: min(100%, var(--museum-max));
+  height: 0;
+  min-height: 0;
+
+  margin-inline: auto;
+
+  overflow: hidden;
+}
+
+/* Actual category archive scrollbar */
+
+.museum-category-page
+.museum-category-main
+.museum-category-view {
+  display: block;
+
+  flex: 1 1 0;
+
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  max-height: none;
+
+  overflow-x: hidden;
+  overflow-y: scroll;
+
+  scrollbar-width: thin;
+  scrollbar-color: #ff5500 #121821;
+
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+}
+
+/* Chrome / Edge scrollbar */
+
+.museum-category-page
+.museum-category-view::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+}
+
+.museum-category-page
+.museum-category-view::-webkit-scrollbar-track {
+  background: #121821;
+}
+
+.museum-category-page
+.museum-category-view::-webkit-scrollbar-thumb {
+  background: #ff5500;
+  border-radius: 10px;
+}
+
+.museum-category-page
+.museum-category-view::-webkit-scrollbar-thumb:hover {
+  background: #ff7938;
+}
+
+/* Footer must not consume archive height */
+
+.museum-category-page > .museum-footer {
+  display: none;
+}
+
+/* ==========================================================================
+   CURIO — FINAL 2-ZONE MASTER-DETAIL OVERRIDE
+   Left Rail (Explorer + Queue) + Wide Right Layered Golden Card Stack
+========================================================================== */
+
+@media (min-width: 1001px) {
+  .museum-workspace {
+    display: grid !important;
+    grid-template-columns: 325px minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    grid-template-areas:
+      "explorer paper"
+      "queue    paper" !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Top-Left: Explorer Desk */
+  .museum-explorer {
+    grid-area: explorer !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 310px !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    border-right: 1px solid var(--museum-border) !important;
+    border-bottom: 1px solid var(--museum-border) !important;
+  }
+
+  /* Bottom-Left: Discovery Queue directly underneath */
+  .museum-queue {
+    grid-area: queue !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    border-left: 0 !important;
+    border-right: 1px solid var(--museum-border) !important;
+  }
+
+  /* Right Wide Stage: Full Remaining Width */
+  .museum-paper-column {
+    grid-area: paper !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 16px 32px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  /* Allow Golden Stack Peek Sheets to Render Above Card */
+  .museum-paper-stage.museum-layered-stack {
+    position: relative !important;
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    max-width: 1080px !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding-top: 24px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: visible !important;
+  }
+
+  .museum-stack-sheet-back {
+    position: absolute;
+    top: 2px;
+    left: 28px;
+    right: 28px;
+    height: 34px;
+    background: var(--museum-raised);
+    border: 1px solid var(--museum-border-strong);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .museum-stack-sheet-gold {
+    position: absolute;
+    top: 11px;
+    left: 14px;
+    right: 14px;
+    height: 44px;
+    background: var(--museum-gold);
+    border: 1px solid var(--museum-paper-dark);
+    z-index: 2;
+    padding: 3px 14px;
+    font-family: var(--museum-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--museum-midnight);
+    pointer-events: none;
+  }
+
+  .museum-paper-stage.museum-layered-stack .research-overlay {
+    position: relative !important;
+    z-index: 3 !important;
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    display: block !important;
+    overflow: hidden !important;
+  }
+
+  .museum-paper-stage.museum-layered-stack .research-paper {
+    position: relative !important;
+    z-index: 3 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    border-top: 4px solid var(--museum-gold) !important;
+    box-shadow: 10px 10px 0px #070a0e !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* Stack Top-Right Controls */
+.museum-stack-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.museum-prev-btn {
+  background: transparent;
+  border: 1px solid var(--museum-border-strong);
+  color: var(--museum-muted);
+  font-family: var(--museum-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.museum-prev-btn:hover:not(:disabled) {
+  border-color: var(--museum-gold);
+  color: var(--museum-gold);
+}
+
+.museum-prev-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+
+.explorer-trails {
+  display: none !important;
+}
+
+
+/* CONTINUE EXPLORING */
+
+.museum-continue-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  gap: 9px;
+  padding: 15px 18px;
+  margin: 12px 0;
+  border: 1px solid #2a3039;
+  border-left: 3px solid #ff5500;
+  border-radius: 0;
+  background: #121821;
+  color: #f7f4eb;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.museum-continue-card:hover {
+  border-color: #ffd166;
+  background: #171e28;
+}
+
+.museum-continue-card span:first-child {
+  color: #ffd166;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+}
+
+.museum-continue-card strong {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.museum-continue-card span:last-child {
+  color: #969da8;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   RESTORE RIGHT-EDGE ORANGE SCROLLBAR ON LIBRARY & PROFILE
+========================================================================== */
+
+.museum-app.museum-inner-page {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.museum-inner-page > :first-child {
+  flex: 0 0 auto !important;
+}
+
+.museum-inner-page > .museum-main {
+  display: block !important;
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: scroll !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #ff5500 #121821 !important;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+}
+
+.museum-inner-page > .museum-main::-webkit-scrollbar {
+  display: block !important;
+  width: 8px !important;
+}
+
+.museum-inner-page > .museum-main::-webkit-scrollbar-track {
+  background: #121821 !important;
+}
+
+.museum-inner-page > .museum-main::-webkit-scrollbar-thumb {
+  background: #ff5500 !important;
+  border-radius: 10px !important;
+}
+
+.museum-inner-page > .museum-main::-webkit-scrollbar-thumb:hover {
+  background: #ff7938 !important;
+}
+
+.museum-inner-page > .museum-footer {
+  display: none !important;
+}
+
+/* ==========================================================================
+   CURIO — APP.CSS
+   FINAL MOBILE-ONLY RESPONSIVE POLISH
+   Desktop: completely unchanged
+========================================================================== */
+
+/* =========================================
+   MOBILE BASE
+========================================= */
+
+@media screen and (max-width: 760px) {
+
+  html {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  #root {
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    overflow-x: clip;
+  }
+
+  .museum-app {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .museum-main {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow: visible;
+  }
+
+  /* =========================================
+     COMMAND BAR
+  ========================================= */
+
+  .museum-commandbar {
+    width: 100%;
+    min-height: 46px;
+    padding: 6px 12px;
+    gap: 8px;
+  }
+
+  .museum-command-info {
+    min-width: 0;
+    gap: 6px;
+    font-size: 8px;
+    letter-spacing: 0.045em;
+  }
+
+  .museum-live-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .museum-surprise {
+    flex-shrink: 0;
+    min-width: 0;
+    min-height: 34px;
+    gap: 8px;
+    padding: 0 9px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .museum-surprise > span:first-child {
+    font-size: 15px;
+  }
+
+  .museum-surprise > span:last-child {
+    font-size: 13px;
+  }
+
+  /* =========================================
+     WORKSPACE
+  ========================================= */
+
+  .museum-workspace {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    overflow: visible !important;
+    border-bottom: 1px solid var(--museum-border);
+  }
+
+  .museum-explorer,
+  .museum-queue,
+  .museum-paper-column {
+    min-width: 0;
+    min-height: 0;
+    border: 0;
+  }
+
+  /* Preserve React-controlled mobile tabs */
+
+  .museum-explorer,
+  .museum-queue,
+  .museum-paper-column {
+    display: none;
+  }
+
+  .museum-explorer.mobile-visible,
+  .museum-queue.mobile-visible,
+  .museum-paper-column.mobile-visible {
+    display: block;
+  }
+
+  /* =========================================
+     RESEARCH COLUMN
+  ========================================= */
+
+  .museum-paper-column {
+    width: 100%;
+    height: auto;
+    padding: 12px 10px 20px;
+    overflow: visible;
+    background: var(--museum-midnight);
+  }
+
+  .museum-paper-status,
+  .museum-paper-index {
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+    font-size: 8px;
+    line-height: 1.5;
     overflow-wrap: anywhere;
+  }
+
+  .museum-paper-status {
+    margin-bottom: 12px;
+  }
+
+  .museum-paper-index {
+    margin-top: 12px;
+  }
+
+  .museum-paper-stage {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    animation: none;
+  }
+
+  .museum-paper-stage .research-overlay {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  /* =========================================
+     RESEARCH PAPER
+  ========================================= */
+
+  .museum-paper-stage .research-paper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: none;
+
+    margin: 0;
+    padding: 20px 16px;
+
+    overflow: visible;
+    zoom: 1;
+
+    transform: none;
+    border-radius: 0;
+
+    background: var(--museum-paper);
+    color: var(--museum-paper-dark);
+
+    box-shadow:
+      0 2px 2px #00000035,
+      0 10px 26px #00000045;
+  }
+
+  .museum-paper-stage .research-paper > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .museum-paper-stage .research-paper h1,
+  .museum-paper-stage .research-paper h2,
+  .museum-paper-stage .research-paper h3 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .museum-paper-stage .research-paper p {
+    max-width: 100%;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .museum-paper-stage .research-paper img,
+  .museum-paper-stage .research-paper video,
+  .museum-paper-stage .research-paper canvas {
+    max-width: 100%;
+  }
+
+  .museum-paper-stage .research-paper img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .museum-paper-stage .research-diagram,
+  .museum-paper-stage .research-visual {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+  }
+
+  /* =========================================
+     MOBILE STACK DECORATION
+  ========================================= */
+
+  .museum-paper-stage.museum-layered-stack {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    padding-top: 18px;
+    overflow: visible;
+  }
+
+  .museum-stack-sheet-back {
+    top: 2px;
+    left: 18px;
+    right: 18px;
+    height: 26px;
+  }
+
+  .museum-stack-sheet-gold {
+    top: 9px;
+    left: 9px;
+    right: 9px;
+    height: 32px;
+    padding: 3px 10px;
+    font-size: 8px;
+  }
+
+  .museum-paper-stage.museum-layered-stack .research-overlay {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .museum-paper-stage.museum-layered-stack .research-paper {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    border-top: 4px solid var(--museum-gold);
+  }
+
+  /* =========================================
+     STACK CONTROLS
+  ========================================= */
+
+  .museum-stack-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .museum-prev-btn {
+    min-height: 32px;
+    padding: 6px 9px;
+    font-size: 9px;
+  }
+
+  /* =========================================
+     EMPTY STATE
+  ========================================= */
+
+  .museum-empty {
+    width: 100%;
+    min-height: 360px;
+    padding: 25px 18px;
+  }
+
+  .museum-empty h2 {
+    font-size: clamp(38px, 11vw, 58px);
+  }
+
+  /* =========================================
+     MOBILE TAB BAR
+  ========================================= */
+
+  .museum-mobile-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 50;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+    min-height: 56px;
+
+    background: rgba(18, 24, 33, 0.97);
+    border-top: 1px solid var(--museum-border-strong);
+
+    backdrop-filter: blur(12px);
+  }
+
+  .museum-mobile-nav button {
+    min-width: 0;
+    min-height: 54px;
+    padding: 7px 3px;
+
+    gap: 5px;
+
+    font-size: 9px;
+    letter-spacing: 0.04em;
+
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .museum-mobile-nav button.active {
+    color: var(--museum-orange);
+    background: #ff55000a;
+    box-shadow: inset 0 2px var(--museum-orange);
+  }
+
+  /* =========================================
+     EXPLORER PANEL
+  ========================================= */
+
+  .museum-explorer .explorer-panel {
+    display: block;
+    width: 100%;
+    padding: 20px 15px;
+  }
+
+  .museum-explorer .explorer-header {
+    width: 100%;
+  }
+
+  .museum-explorer button,
+  .museum-queue button {
+    max-width: 100%;
+    touch-action: manipulation;
+  }
+
+  /* =========================================
+     DISCOVERY QUEUE
+  ========================================= */
+
+  .museum-queue {
+    width: 100%;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .museum-queue .discovery-queue {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 15px;
+  }
+
+  /* =========================================
+     CONTINUE EXPLORING
+  ========================================= */
+
+  .museum-continue-card {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    margin: 10px 0;
+  }
+
+  .museum-continue-card strong {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  /* =========================================
+     CATEGORY ARCHIVE
+  ========================================= */
+
+  .museum-categories {
+    width: 100%;
+    padding: 34px 15px 42px;
+    overflow: hidden;
+  }
+
+  .museum-categories .categories-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+
+    width: 100%;
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+  }
+
+  .museum-categories .categories-heading h2 {
+    max-width: 100%;
+    font-size: clamp(38px, 10vw, 56px);
+    line-height: 0.98;
+    overflow-wrap: anywhere;
+  }
+
+  .museum-categories .categories-heading p {
+    max-width: 100%;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .museum-categories .categories-heading button {
+    max-width: 100%;
+    min-height: 42px;
+  }
+
+  .museum-categories .categories-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .museum-categories .categories-grid::before {
+    font-size: 9px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* =========================================
+     FOOTER
+  ========================================= */
+
+  .museum-footer {
+    width: 100%;
+    padding: 22px 15px 28px;
+  }
+
+  .museum-footer .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .museum-footer .footer-logo {
+    font-size: 27px;
+  }
+
+  .museum-footer .footer-note {
+    max-width: 100%;
+    text-align: left;
+    font-size: 9px;
+  }
+
+  /* =========================================
+     CATEGORY PAGE SCROLL
+  ========================================= */
+
+  .museum-app.museum-category-page {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: visible;
+  }
+
+  .museum-category-page > .museum-category-main {
+    display: block;
+    flex: 1 0 auto;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    overflow: visible;
+  }
+
+  .museum-category-page
+  .museum-category-main
+  .museum-category-view {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+
+    overflow-x: hidden;
+    overflow-y: visible;
+
+    scrollbar-width: none;
+  }
+
+  .museum-category-page > .museum-footer {
+    display: block;
+  }
+
+  /* =========================================
+     LIBRARY & PROFILE PAGE SCROLL
+  ========================================= */
+
+  .museum-app.museum-inner-page {
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    height: auto !important;
+
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+
+    overflow: visible !important;
+  }
+
+  .museum-inner-page > .museum-main {
+    display: block !important;
+    flex: 1 0 auto !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    overflow: visible !important;
+
+    scrollbar-width: none !important;
+  }
+
+  .museum-inner-page > .museum-main::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .museum-inner-page > .museum-footer {
+    display: block !important;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+  .museum-commandbar {
+    padding-inline: 9px;
+  }
+
+  .museum-command-info {
+    font-size: 7px;
+  }
+
+  .museum-paper-column {
+    padding-inline: 7px;
+  }
+
+  .museum-paper-stage .research-paper {
+    padding: 17px 13px;
+    gap: 15px;
+  }
+
+  .museum-paper-stage .research-paper h1 {
+    font-size: clamp(25px, 8vw, 36px);
+    line-height: 1.12;
+  }
+
+  .museum-paper-stage .research-paper h2 {
+    font-size: clamp(20px, 6vw, 26px);
+  }
+
+  .museum-categories {
+    padding-inline: 12px;
+  }
+
+  .museum-mobile-nav button {
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL PHONES
+========================================= */
+
+@media screen and (max-width: 360px) {
+
+  .museum-commandbar {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+
+  .museum-surprise {
+    padding-inline: 7px;
+    font-size: 8px;
+  }
+
+  .museum-paper-column {
+    padding-inline: 5px;
+  }
+
+  .museum-paper-stage .research-paper {
+    padding: 14px 11px;
+  }
+
+  .museum-mobile-nav button {
+    min-height: 50px;
+    padding-inline: 2px;
+  }
+}
+
+/* =========================================
+   MOBILE ACCESSIBILITY
+========================================= */
+
+@media screen and (max-width: 760px) and (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .museum-app *,
+  .museum-app *::before,
+  .museum-app *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   CURIO — COMPACT FOOTER
+   Smaller editorial footer | Desktop + Mobile
+========================================================================== */
+
+.museum-footer {
+  padding: 16px 24px !important;
+}
+
+.museum-footer .footer-inner {
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.museum-footer .footer-logo {
+  font-size: 24px !important;
+  line-height: 1 !important;
+}
+
+.museum-footer p {
+  margin: 4px 0 !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+
+.museum-footer .footer-note {
+  font-size: 9px !important;
+  line-height: 1.4 !important;
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+
+  .museum-footer {
+    padding: 13px 15px 18px !important;
+  }
+
+  .museum-footer .footer-inner {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .museum-footer .footer-logo {
+    font-size: 21px !important;
+  }
+
+  .museum-footer p {
+    margin: 3px 0 !important;
+    font-size: 10px !important;
+  }
+
+  .museum-footer .footer-note {
+    max-width: 135px !important;
+    font-size: 8px !important;
+    line-height: 1.4 !important;
+    text-align: right !important;
   }
 }
 
 /* EXTRA SMALL PHONES */
+@media (max-width: 380px) {
 
-@media (max-width: 360px) {
-  .app .categories-section {
-    padding: 38px 14px 50px;
+  .museum-footer {
+    padding: 12px 11px 15px !important;
   }
 
-  .app .categories-grid .category-card {
-    padding: 16px;
+  .museum-footer .footer-logo {
+    font-size: 19px !important;
   }
 
-  .app .discovery-result {
-    padding: 6px;
+  .museum-footer p {
+    font-size: 9px !important;
   }
 
-  .app .discovery-result .topic-card {
-    min-height: calc(100dvh - 12px);
-    padding: 12px;
-  }
-
-  .footer-inner {
-    padding: 25px 14px;
+  .museum-footer .footer-note {
+    max-width: 115px !important;
+    font-size: 7px !important;
   }
 }
 
-.footer-credit {
-  margin-top: 8px;
-  font-size: 12px;
-  opacity: 0.6;
-}
+/* =========================================
+   CURIO — MOBILE FIXED PANEL NAVIGATION
+   DESK / RESEARCH / QUEUE
+========================================= */
 
-/* CURIO — DEVELOPER CREDIT */
+@media (max-width: 1000px) {
 
-.footer-inner .footer-credit {
-  margin-top: 10px;
-  color: #c8f36a;
-  font-size: 12px;
-  font-weight: 500;
-  opacity: 1;
-  display: block;
-  visibility: visible;
-}
+  .museum-mobile-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
 
-.footer-inner .footer-credit {
-  display: block;
-  margin-top: 10px;
-  color: #c8f36a;
-  font-size: 12px;
-  font-weight: 500;
-  opacity: 1;
+    width: 100% !important;
+    height: 64px !important;
+
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    padding: 0 8px env(safe-area-inset-bottom) !important;
+
+    background: #0D1117 !important;
+    border-top: 1px solid #2A3039 !important;
+
+    z-index: 9998 !important;
+    box-sizing: border-box;
+  }
+
+  .museum-mobile-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    min-width: 0;
+    padding: 7px 4px;
+
+    border: none;
+    border-top: 2px solid transparent;
+
+    background: transparent;
+    color: #969DA8;
+
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .museum-mobile-nav button span {
+    font-size: 9px;
+    color: #747D89;
+    letter-spacing: 1px;
+  }
+
+  .museum-mobile-nav button.active {
+    color: #FF5500;
+    border-top-color: #FF5500;
+  }
+
+  .museum-mobile-nav button.active span {
+    color: #FFD166;
+  }
+
+  /* Reserve space AFTER the copyright footer.
+     This lets the footer scroll completely above
+     the fixed navigation instead of hiding behind it. */
+
+  .museum-app {
+    padding-bottom: calc(
+      64px + env(safe-area-inset-bottom)
+    ) !important;
+  }
+
+  /* Copyright footer remains in normal document flow */
+
+  .museum-footer {
+    position: relative !important;
+    z-index: 1;
+    margin-bottom: 0 !important;
+  }
 }

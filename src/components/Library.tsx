@@ -46,13 +46,6 @@ function Library({
   onDiscover,
   initialTab,
 }: LibraryProps) {
-  const [activeTab, setActiveTab] =
-    useState<LibraryTab>(initialTab);
-
-  useEffect(() => {
-    setActiveTab(initialTab);
-  }, [initialTab]);
-
   const [notes, setNotes] = useState<Note[]>([]);
   const [editingId, setEditingId] =
     useState<string | null>(null);
@@ -70,6 +63,25 @@ function Library({
         (category) => category.id === categoryId
       )?.name || categoryId
     );
+  }
+
+  function handleCardKeyDown(
+    event: React.KeyboardEvent<HTMLElement>,
+    topic: Topic
+  ) {
+    if (
+      event.target !== event.currentTarget
+    ) {
+      return;
+    }
+
+    if (
+      event.key === "Enter" ||
+      event.key === " "
+    ) {
+      event.preventDefault();
+      onOpen(topic);
+    }
   }
 
   function editNote(note: Note) {
@@ -95,6 +107,8 @@ function Library({
         )
       );
 
+      window.dispatchEvent(new Event("curio-notes-changed"));
+
       setEditingId(null);
       setDraft("");
       setStorageError(false);
@@ -116,6 +130,8 @@ function Library({
           (note) => note.topic.id !== topicId
         )
       );
+
+      window.dispatchEvent(new Event("curio-notes-changed"));
 
       setEditingId(null);
       setDraft("");
@@ -143,33 +159,8 @@ function Library({
         </p>
       </div>
 
-      <div className="library-tabs">
-        <button
-          className={activeTab === "saved" ? "active" : ""}
-          onClick={() => setActiveTab("saved")}
-        >
-          Saved Topics
-          <span>{savedTopics.length}</span>
-        </button>
-
-        <button
-          className={activeTab === "notes" ? "active" : ""}
-          onClick={() => setActiveTab("notes")}
-        >
-          My Notes
-          <span>{notes.length}</span>
-        </button>
-
-        <button
-          className={activeTab === "history" ? "active" : ""}
-          onClick={() => setActiveTab("history")}
-        >
-          History
-          <span>{historyTopics.length}</span>
-        </button>
-      </div>
-
-      {activeTab === "saved" && (
+      {/* SAVED TOPICS */}
+      {initialTab === "saved" && (
         <div className="library-content">
           <div className="library-content-heading">
             <h2>Saved discoveries.</h2>
@@ -184,7 +175,7 @@ function Library({
                 Bookmark ideas you want
                 to return to later.
               </p>
-              <button onClick={onDiscover}>
+              <button type="button" onClick={onDiscover}>
                 Explore topics →
               </button>
             </div>
@@ -194,6 +185,12 @@ function Library({
                 <article
                   className="library-card"
                   key={topic.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onOpen(topic)}
+                  onKeyDown={(event) =>
+                    handleCardKeyDown(event, topic)
+                  }
                 >
                   <div className="library-card-top">
                     <span>
@@ -201,8 +198,12 @@ function Library({
                     </span>
 
                     <button
+                      type="button"
                       className="library-remove"
-                      onClick={() => onRemove(topic.id)}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onRemove(topic.id);
+                      }}
                       aria-label="Remove topic"
                     >
                       ×
@@ -212,8 +213,12 @@ function Library({
                   <h3>{topic.title}</h3>
 
                   <button
+                    type="button"
                     className="library-card-action"
-                    onClick={() => onOpen(topic)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onOpen(topic);
+                    }}
                   >
                     Revisit topic →
                   </button>
@@ -224,7 +229,8 @@ function Library({
         </div>
       )}
 
-      {activeTab === "notes" && (
+      {/* MY NOTES */}
+      {initialTab === "notes" && (
         <div className="library-content">
           <div className="library-content-heading">
             <h2>Thoughts worth keeping.</h2>
@@ -232,7 +238,7 @@ function Library({
           </div>
 
           {storageError && (
-            <p role="alert">
+            <p className="library-notes-error" role="alert">
               Couldn't update notes. Try again.
             </p>
           )}
@@ -245,91 +251,136 @@ function Library({
                 Explore a topic and save
                 your personal takeaways.
               </p>
-              <button onClick={onDiscover}>
+              <button type="button" onClick={onDiscover}>
                 Discover something →
               </button>
             </div>
           ) : (
             <div className="library-notes-grid">
-              {notes.map((note) => (
-                <article
-                  className="library-note-card"
-                  key={note.topic.id}
-                >
-                  <div className="library-note-top">
-                    <span>
-                      {getCategoryName(
-                        note.topic.category
-                      )}
-                    </span>
-                    <span>✦ FIELD NOTE</span>
-                  </div>
+              {notes.map((note) => {
+                const isEditing =
+                  editingId === note.topic.id;
 
-                  <h3>{note.topic.title}</h3>
+                return (
+                  <article
+                    className={`library-note-card ${
+                      isEditing
+                        ? "is-editing"
+                        : "library-note-card-clickable"
+                    }`}
+                    key={note.topic.id}
+                    role={isEditing ? undefined : "button"}
+                    tabIndex={isEditing ? undefined : 0}
+                    onClick={
+                      isEditing
+                        ? undefined
+                        : () => onOpen(note.topic)
+                    }
+                    onKeyDown={
+                      isEditing
+                        ? undefined
+                        : (event) =>
+                            handleCardKeyDown(
+                              event,
+                              note.topic
+                            )
+                    }
+                  >
+                    <div className="library-note-top">
+                      <span>
+                        {getCategoryName(
+                          note.topic.category
+                        )}
+                      </span>
+                      <span>✦ FIELD NOTE</span>
+                    </div>
 
-                  {editingId === note.topic.id ? (
-                    <>
-                      <textarea
-                        className="library-note-editor"
-                        value={draft}
-                        onChange={(event) =>
-                          setDraft(event.target.value)
-                        }
-                        rows={8}
-                      />
+                    <h3>{note.topic.title}</h3>
 
-                      <div className="library-note-actions">
-                        <button
-                          className="library-note-primary"
-                          disabled={!draft.trim()}
-                          onClick={() => saveNote(note)}
-                        >
-                          Save changes ✓
-                        </button>
-
-                        <button
-                          onClick={() => {
-                            setEditingId(null);
-                            setDraft("");
-                          }}
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <p className="library-note-text">
-                        {note.content}
-                      </p>
-
-                      <div className="library-note-actions">
-                        <button
-                          className="library-note-primary"
-                          onClick={() => editNote(note)}
-                        >
-                          Edit note ↗
-                        </button>
-
-                        <button
-                          className="library-note-delete"
-                          onClick={() =>
-                            deleteNote(note.topic.id)
+                    {isEditing ? (
+                      <>
+                        <textarea
+                          className="library-note-editor"
+                          value={draft}
+                          onChange={(event) =>
+                            setDraft(event.target.value)
                           }
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </>
-                  )}
-                </article>
-              ))}
+                          rows={6}
+                        />
+
+                        <div className="library-note-actions">
+                          <button
+                            type="button"
+                            className="library-note-primary"
+                            disabled={!draft.trim()}
+                            onClick={() => saveNote(note)}
+                          >
+                            Save changes ✓
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingId(null);
+                              setDraft("");
+                              setStorageError(false);
+                            }}
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <p className="library-note-text">
+                          {note.content}
+                        </p>
+
+                        <div className="library-note-actions">
+                          <button
+                            type="button"
+                            className="library-note-primary"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              onOpen(note.topic);
+                            }}
+                          >
+                            Open topic →
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              editNote(note);
+                            }}
+                          >
+                            Edit note ↗
+                          </button>
+
+                          <button
+                            type="button"
+                            className="library-note-delete"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              deleteNote(note.topic.id);
+                            }}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>
       )}
 
-      {activeTab === "history" && (
+      {/* HISTORY */}
+      {initialTab === "history" && (
         <div className="library-content">
           <div className="library-content-heading">
             <h2>Down the rabbit hole.</h2>
@@ -344,7 +395,7 @@ function Library({
                 Your explored topics
                 will appear here.
               </p>
-              <button onClick={onDiscover}>
+              <button type="button" onClick={onDiscover}>
                 Start discovering →
               </button>
             </div>
@@ -354,6 +405,12 @@ function Library({
                 <article
                   className="library-card"
                   key={topic.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onOpen(topic)}
+                  onKeyDown={(event) =>
+                    handleCardKeyDown(event, topic)
+                  }
                 >
                   <div className="library-card-top">
                     <span>
@@ -365,8 +422,12 @@ function Library({
                   <h3>{topic.title}</h3>
 
                   <button
+                    type="button"
                     className="library-card-action"
-                    onClick={() => onOpen(topic)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onOpen(topic);
+                    }}
                   >
                     Explore again →
                   </button>

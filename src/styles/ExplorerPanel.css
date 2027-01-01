@@ -1,0 +1,503 @@
+/* ==========================================================================
+   CURIO — ULTRA-COMPACT EXPLORER DESK (~115px TOTAL HEIGHT)
+========================================================================== */
+
+.explorer-panel {
+  --ep-bg: #121821;
+  --ep-dark: #0d1117;
+  --ep-ink: #f7f4eb;
+  --ep-muted: #969da8;
+  --ep-line: #252d38;
+  --ep-orange: #ff5500;
+  --ep-gold: #ffd166;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ep-ink);
+  padding: 12px 14px;
+}
+
+/* Single-row compact header */
+.explorer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.explorer-header > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.explorer-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ep-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.explorer-eyebrow::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--ep-gold);
+}
+
+.explorer-header h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.explorer-header h2 span {
+  color: var(--ep-gold);
+}
+
+.explorer-radio {
+  color: var(--ep-gold);
+  transform: scale(0.78);
+  animation: explorer-pulse 2.8s ease-in-out infinite;
+}
+
+/* Inline Streak Pill */
+.explorer-streak {
+  padding: 6px 10px;
+  background: var(--ep-dark);
+  border: 1px solid var(--ep-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.explorer-streak-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.explorer-streak-top > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ep-gold);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.explorer-status,
+.explorer-streak p {
+  display: none;
+}
+
+.explorer-streak-number {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ep-ink);
+}
+
+.explorer-streak-number span {
+  color: var(--ep-gold);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 0;
+}
+
+.explorer-streak-track {
+  width: 68px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.explorer-streak-track span {
+  height: 4px;
+  background: #1d2430;
+}
+
+.explorer-streak-track span.filled {
+  background: var(--ep-gold);
+}
+
+/* Micro 3-Cell Metric Row */
+.explorer-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.explorer-stats button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 36px;
+  padding: 5px 7px;
+  background: var(--ep-dark);
+  border: 1px solid var(--ep-line);
+  color: var(--ep-muted);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.explorer-stats button:hover {
+  border-color: var(--ep-gold);
+  background: #161d28;
+}
+
+.explorer-stats button svg {
+  display: none;
+}
+
+.explorer-stats button > span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.explorer-stats button strong {
+  color: var(--ep-ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.explorer-stats button:hover strong {
+  color: var(--ep-gold);
+}
+
+/* Hide Curiosity Trails & Quote on Desktop */
+.explorer-trails,
+.explorer-field-note {
+  display: none !important;
+}
+
+
+/* Compact Horizontal Curiosity Trails */
+.explorer-trails {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.explorer-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ep-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.explorer-section-title span:last-child {
+  color: var(--ep-gold);
+  font-weight: 700;
+}
+
+.explorer-trail-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 76px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ep-line) transparent;
+}
+
+.explorer-trail-list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 4px 8px;
+  border: 1px solid var(--ep-line);
+  background: var(--ep-dark);
+  color: var(--ep-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.explorer-trail-list button:hover {
+  color: var(--ep-ink);
+  border-color: #3a4454;
+  background: #18202c;
+}
+
+.explorer-trail-list button.active {
+  background: var(--ep-gold);
+  border-color: var(--ep-gold);
+  color: var(--ep-dark);
+  font-weight: 700;
+}
+
+.trail-index {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+.explorer-trail-list button.active .trail-index {
+  color: var(--ep-dark);
+  opacity: 1;
+}
+
+.trail-name {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.explorer-trail-list button svg:last-child {
+  display: none;
+}
+
+/* Hide redundant bottom quote in compact desktop desk to give Queue full height */
+.explorer-field-note {
+  display: none;
+}
+
+.explorer-panel button:focus-visible {
+  outline: 2px solid var(--ep-gold);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESTORATION (<= 1000px)
+========================================================================== */
+
+@media (max-width: 1000px) {
+  .explorer-panel {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .explorer-streak p {
+    display: block;
+    color: var(--ep-muted);
+    font-size: 11px;
+    line-height: 1.45;
+    margin: 2px 0;
+  }
+
+  .explorer-trail-list {
+    max-height: none;
+  }
+
+  .explorer-field-note {
+    display: block;
+    padding: 14px;
+    border: 1px solid var(--ep-line);
+    background: var(--ep-bg);
+  }
+
+  .explorer-field-note > span {
+    color: var(--ep-gold);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9px;
+  }
+
+  .explorer-field-note p {
+    color: var(--ep-ink);
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.45;
+    margin: 8px 0;
+  }
+
+  .explorer-field-note small {
+    color: var(--ep-muted);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 8px;
+    line-height: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer-radio {
+    animation: none;
+  }
+
+  .explorer-panel * {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================
+   CURIO — EXPLORER DESK
+   MOBILE & TABLET FINAL FIX
+========================================================== */
+
+@media (max-width: 1000px) {
+
+  .explorer-panel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .explorer-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .explorer-header > div {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .explorer-streak {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .explorer-streak-track {
+    max-width: 100%;
+  }
+
+  .explorer-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .explorer-stats button {
+    min-width: 0;
+    padding: 9px;
+    min-height: 48px;
+  }
+
+  .explorer-stats button > span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Restore hidden sections */
+  .explorer-trails {
+    display: flex !important;
+    min-width: 0;
+  }
+
+  .explorer-trail-list {
+    max-height: none;
+    overflow: visible;
+    flex-wrap: wrap;
+  }
+
+  .explorer-field-note {
+    display: block !important;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+
+  .explorer-panel {
+    padding: 15px;
+    gap: 14px;
+  }
+
+  .explorer-header h2 {
+    font-size: 15px;
+  }
+
+  .explorer-eyebrow {
+    font-size: 8px;
+  }
+
+  .explorer-streak {
+    padding: 9px;
+  }
+
+  .explorer-streak-track {
+    width: 58px;
+  }
+
+  .explorer-stats {
+    gap: 5px;
+  }
+
+  .explorer-stats button {
+    padding: 7px 5px;
+  }
+
+  .explorer-stats button > span {
+    font-size: 7px;
+  }
+
+  .explorer-stats button strong {
+    font-size: 10px;
+  }
+
+  .explorer-trail-list {
+    gap: 6px;
+  }
+
+  .explorer-trail-list button {
+    min-height: 30px;
+    max-width: 100%;
+  }
+
+  .trail-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .explorer-field-note {
+    padding: 12px;
+  }
+}
+
+/* Extra narrow screens */
+
+@media (max-width: 350px) {
+
+  .explorer-panel {
+    padding: 12px;
+  }
+
+  .explorer-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .explorer-stats button {
+    min-height: 42px;
+  }
+}
